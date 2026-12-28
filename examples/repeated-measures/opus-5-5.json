@@ -1,0 +1,2047 @@
+{
+ "results": {
+  "version": 3,
+  "results": [
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-000"
+     }
+    },
+    "success": false,
+    "score": 0.554,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-001"
+     }
+    },
+    "success": true,
+    "score": 0.724,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-002"
+     }
+    },
+    "success": false,
+    "score": 0.548,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-003"
+     }
+    },
+    "success": true,
+    "score": 0.722,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-004"
+     }
+    },
+    "success": false,
+    "score": 0.324,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-005"
+     }
+    },
+    "success": false,
+    "score": 0.539,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-006"
+     }
+    },
+    "success": true,
+    "score": 0.742,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-007"
+     }
+    },
+    "success": false,
+    "score": 0.401,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-008"
+     }
+    },
+    "success": false,
+    "score": 0.596,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-009"
+     }
+    },
+    "success": true,
+    "score": 0.833,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-010"
+     }
+    },
+    "success": true,
+    "score": 0.61,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-011"
+     }
+    },
+    "success": true,
+    "score": 0.851,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-012"
+     }
+    },
+    "success": true,
+    "score": 0.732,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-013"
+     }
+    },
+    "success": true,
+    "score": 0.679,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-014"
+     }
+    },
+    "success": false,
+    "score": 0.561,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-015"
+     }
+    },
+    "success": false,
+    "score": 0.551,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-016"
+     }
+    },
+    "success": true,
+    "score": 0.617,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-017"
+     }
+    },
+    "success": true,
+    "score": 0.864,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-018"
+     }
+    },
+    "success": true,
+    "score": 0.836,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-019"
+     }
+    },
+    "success": true,
+    "score": 0.678,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-020"
+     }
+    },
+    "success": true,
+    "score": 0.609,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-021"
+     }
+    },
+    "success": true,
+    "score": 0.627,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-022"
+     }
+    },
+    "success": true,
+    "score": 0.956,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-023"
+     }
+    },
+    "success": true,
+    "score": 0.793,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-024"
+     }
+    },
+    "success": true,
+    "score": 0.83,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-025"
+     }
+    },
+    "success": true,
+    "score": 0.912,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-026"
+     }
+    },
+    "success": false,
+    "score": 0.592,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-027"
+     }
+    },
+    "success": true,
+    "score": 0.761,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-028"
+     }
+    },
+    "success": true,
+    "score": 0.914,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-029"
+     }
+    },
+    "success": true,
+    "score": 0.62,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-030"
+     }
+    },
+    "success": true,
+    "score": 0.787,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-031"
+     }
+    },
+    "success": true,
+    "score": 0.841,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-032"
+     }
+    },
+    "success": true,
+    "score": 0.696,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-033"
+     }
+    },
+    "success": true,
+    "score": 0.729,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-034"
+     }
+    },
+    "success": true,
+    "score": 0.76,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-035"
+     }
+    },
+    "success": true,
+    "score": 0.87,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-036"
+     }
+    },
+    "success": true,
+    "score": 0.624,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-037"
+     }
+    },
+    "success": true,
+    "score": 0.754,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-038"
+     }
+    },
+    "success": true,
+    "score": 0.637,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-039"
+     }
+    },
+    "success": true,
+    "score": 0.676,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-040"
+     }
+    },
+    "success": false,
+    "score": 0.512,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-041"
+     }
+    },
+    "success": false,
+    "score": 0.419,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-042"
+     }
+    },
+    "success": true,
+    "score": 0.932,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-043"
+     }
+    },
+    "success": true,
+    "score": 0.834,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-044"
+     }
+    },
+    "success": true,
+    "score": 0.626,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-045"
+     }
+    },
+    "success": true,
+    "score": 0.699,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-046"
+     }
+    },
+    "success": false,
+    "score": 0.599,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-047"
+     }
+    },
+    "success": true,
+    "score": 0.921,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-048"
+     }
+    },
+    "success": false,
+    "score": 0.553,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-049"
+     }
+    },
+    "success": true,
+    "score": 1.0,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-050"
+     }
+    },
+    "success": true,
+    "score": 0.905,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-051"
+     }
+    },
+    "success": true,
+    "score": 0.748,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-052"
+     }
+    },
+    "success": true,
+    "score": 0.9,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-053"
+     }
+    },
+    "success": false,
+    "score": 0.577,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-054"
+     }
+    },
+    "success": false,
+    "score": 0.535,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-055"
+     }
+    },
+    "success": true,
+    "score": 0.65,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-056"
+     }
+    },
+    "success": true,
+    "score": 0.666,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-057"
+     }
+    },
+    "success": true,
+    "score": 0.74,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-058"
+     }
+    },
+    "success": true,
+    "score": 0.71,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-059"
+     }
+    },
+    "success": true,
+    "score": 0.772,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-060"
+     }
+    },
+    "success": false,
+    "score": 0.47,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-061"
+     }
+    },
+    "success": true,
+    "score": 0.738,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-062"
+     }
+    },
+    "success": true,
+    "score": 0.723,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-063"
+     }
+    },
+    "success": true,
+    "score": 0.893,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-064"
+     }
+    },
+    "success": false,
+    "score": 0.55,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-065"
+     }
+    },
+    "success": true,
+    "score": 0.806,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-066"
+     }
+    },
+    "success": true,
+    "score": 0.697,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-067"
+     }
+    },
+    "success": false,
+    "score": 0.522,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-068"
+     }
+    },
+    "success": true,
+    "score": 0.623,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-069"
+     }
+    },
+    "success": true,
+    "score": 0.714,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-070"
+     }
+    },
+    "success": true,
+    "score": 0.716,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-071"
+     }
+    },
+    "success": true,
+    "score": 0.736,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-072"
+     }
+    },
+    "success": true,
+    "score": 1.0,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-073"
+     }
+    },
+    "success": true,
+    "score": 0.817,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-074"
+     }
+    },
+    "success": true,
+    "score": 0.709,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-075"
+     }
+    },
+    "success": false,
+    "score": 0.473,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-076"
+     }
+    },
+    "success": true,
+    "score": 0.658,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-077"
+     }
+    },
+    "success": true,
+    "score": 0.786,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-078"
+     }
+    },
+    "success": true,
+    "score": 0.856,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-079"
+     }
+    },
+    "success": false,
+    "score": 0.599,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-080"
+     }
+    },
+    "success": true,
+    "score": 0.635,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-081"
+     }
+    },
+    "success": true,
+    "score": 0.666,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-082"
+     }
+    },
+    "success": true,
+    "score": 0.79,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-083"
+     }
+    },
+    "success": false,
+    "score": 0.527,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-084"
+     }
+    },
+    "success": true,
+    "score": 0.685,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-085"
+     }
+    },
+    "success": false,
+    "score": 0.559,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-086"
+     }
+    },
+    "success": true,
+    "score": 1.0,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-087"
+     }
+    },
+    "success": true,
+    "score": 0.767,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-088"
+     }
+    },
+    "success": true,
+    "score": 0.831,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-089"
+     }
+    },
+    "success": false,
+    "score": 0.513,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-090"
+     }
+    },
+    "success": true,
+    "score": 0.69,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-091"
+     }
+    },
+    "success": true,
+    "score": 0.726,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-092"
+     }
+    },
+    "success": false,
+    "score": 0.562,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-093"
+     }
+    },
+    "success": true,
+    "score": 0.777,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-094"
+     }
+    },
+    "success": true,
+    "score": 0.796,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-095"
+     }
+    },
+    "success": false,
+    "score": 0.491,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-096"
+     }
+    },
+    "success": true,
+    "score": 0.704,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-097"
+     }
+    },
+    "success": true,
+    "score": 0.694,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-098"
+     }
+    },
+    "success": true,
+    "score": 0.736,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-099"
+     }
+    },
+    "success": true,
+    "score": 0.664,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-100"
+     }
+    },
+    "success": false,
+    "score": 0.531,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-101"
+     }
+    },
+    "success": true,
+    "score": 0.727,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-102"
+     }
+    },
+    "success": true,
+    "score": 0.74,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-103"
+     }
+    },
+    "success": false,
+    "score": 0.573,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-104"
+     }
+    },
+    "success": true,
+    "score": 0.955,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-105"
+     }
+    },
+    "success": true,
+    "score": 0.832,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-106"
+     }
+    },
+    "success": false,
+    "score": 0.593,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-107"
+     }
+    },
+    "success": false,
+    "score": 0.592,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-108"
+     }
+    },
+    "success": true,
+    "score": 0.678,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-109"
+     }
+    },
+    "success": true,
+    "score": 0.668,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-110"
+     }
+    },
+    "success": true,
+    "score": 0.674,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-111"
+     }
+    },
+    "success": false,
+    "score": 0.547,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-112"
+     }
+    },
+    "success": true,
+    "score": 0.835,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-113"
+     }
+    },
+    "success": false,
+    "score": 0.585,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-114"
+     }
+    },
+    "success": true,
+    "score": 0.748,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-115"
+     }
+    },
+    "success": true,
+    "score": 0.754,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-116"
+     }
+    },
+    "success": false,
+    "score": 0.568,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-117"
+     }
+    },
+    "success": true,
+    "score": 0.838,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-118"
+     }
+    },
+    "success": true,
+    "score": 0.937,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-119"
+     }
+    },
+    "success": true,
+    "score": 0.893,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:opus-5-5"
+    },
+    "response": {
+     "cached": false
+    }
+   }
+  ]
+ }
+}

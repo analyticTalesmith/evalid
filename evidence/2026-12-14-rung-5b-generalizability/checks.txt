@@ -1,0 +1,10 @@
+$ uv run pytest -q
+929 passed in 53.66s
+$ uv run pytest tests/test_generalizability.py tests/test_generalizability_cli.py -q
+75 passed in 30.51s
+$ uv run ruff check .
+All checks passed!
+$ uv run ruff format --check .
+302 files already formatted
+$ uv run pyright
+0 errors, 0 warnings, 0 informations

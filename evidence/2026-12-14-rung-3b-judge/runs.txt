@@ -1,0 +1,7 @@
+$ uv run eval-platform judge --holdout examples/judge/holdout.csv --calibration examples/judge/calibration.csv --judge judge-v1 --reference adjudicated --positive fail --judge-version "synthetic judge v1 (example)" --rubric examples/judge/allergen-rubric.md --prompt examples/judge/judge-prompt.txt --order-check judge-v1-swapped --output evidence/2026-12-14-rung-3b-judge/judge-report.md
+Wrote local judge calibration report (path omitted).
+Held-out (120 cases): hit rate 88.9%, false-alarm rate 7.1%; 4 missed, 6 false alarms.
+
+$ (same, with --calibration examples/judge/holdout.csv)
+eval-platform: The calibration and holdout files share 120 case ID(s) (in any dimension, ignoring letter case), for example 'hold-001'; held-out cases must not be used for calibration.
+exit 2

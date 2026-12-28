@@ -1,0 +1,13 @@
+$ uv run eval-platform categorical --data examples/categorical/tickets.csv --group baseline --group terse --group friendly --output evidence/2026-12-14-us-34-categorical/tickets-report.md
+Wrote local categorical report to evidence\2026-12-14-us-34-categorical\tickets-report.md.
+3 groups, 4 outcomes, 600 units (0 in other groups left out).
+Pearson chi-square 16.06, df 6, p 0.0135
+Cramer's V 0.116 [0.075, 0.172]
+exit 0
+
+$ uv run eval-platform categorical --data examples/categorical/pilot.csv --group baseline --group terse --output evidence/2026-12-14-us-34-categorical/pilot-report.md
+Wrote local categorical report to evidence\2026-12-14-us-34-categorical\pilot-report.md.
+2 groups, 3 outcomes, 16 units (0 in other groups left out).
+Fisher-Freeman-Halton exact (expected counts too sparse for chi-square: 6 of 6 below 5), p 1
+Cramer's V 0.000 [0.000, 0.354]
+exit 0

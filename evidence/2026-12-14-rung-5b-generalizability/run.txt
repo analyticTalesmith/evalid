@@ -1,0 +1,5 @@
+$ uv run eval-platform generalizability --scores examples/generalizability/scores.csv --d-raters 1,2,3 --d-runs 1,3,5 --output evidence/2026-12-14-rung-5b-generalizability/generalizability-report.md
+Wrote local generalizability report to evidence\2026-12-14-rung-5b-generalizability\generalizability-report.md.
+cases \xd7 raters \xd7 runs: 50 complete cases, 2 raters, 3 runs.
+E\u03c1\xb2 0.764 [0.609, 0.850], \u03a6 0.724 [0.496, 0.834] as scored.
+exit 0

@@ -1,0 +1,10 @@
+$ uv run pytest -q
+1319 passed in 105.04s (0:01:45)
+$ uv run pytest tests/test_guidance.py tests/test_advise_example.py -q
+42 passed in 0.95s
+$ uv run ruff check .
+All checks passed!
+$ uv run ruff format --check .
+415 files already formatted
+$ uv run pyright
+0 errors, 0 warnings, 0 informations

@@ -1,0 +1,18 @@
+$ uv run python scripts/smoke_wheel.py
+ok   wheel carries the labelling page
+ok   wheel carries no tests
+ok   sdist is small: 158 files
+ok   sdist leaves out evidence, docs, examples, caches
+ok   sdist carries the labelling page
+ok   --version matches the metadata: eval-platform 0.2.0.dev0
+ok   --help lists the commands
+ok   the core install has no dependencies: 1 package(s) installed
+ok   compare writes a report
+ok   a missing input exits 2
+ok   the demo names its extra
+ok   the installed page is in place
+ok   a fresh clone has no built page
+ok   an editable install works without the page (uv sync)
+ok   a wheel build without the page is refused
+All smoke checks passed.
+(exit 0)

@@ -1,0 +1,24 @@
+# Kind: rubric. A judge applies written criteria to the output.
+# Use only when no deterministic check covers the quality: say why in metadata.deterministic_gap.
+# The judge must be calibrated against human labels before it is trusted (rung 3).
+# The judge provider here is a placeholder; private data goes only to local models.
+description: Rubric starter (synthetic)
+prompts:
+  - "Reply to this customer: {{message}}"
+providers:
+  - echo
+defaultTest:
+  options:
+    provider: ollama:chat:llama3.2
+tests:
+  - vars:
+      message: My order arrived damaged and I am upset.
+    assert:
+      - type: llm-rubric
+        value: "Acknowledges the problem, apologises once, and offers a concrete next step."
+    metadata:
+      case_id: damaged-order-tone
+      eval_kind: rubric
+      rubric: support-tone-v1
+      deterministic_gap: Tone and appropriateness cannot be checked by string or schema rules.
+      error_cost_profile: balanced

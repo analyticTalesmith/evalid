@@ -1,0 +1,127 @@
+# Run a suite every night and fail when its results drift, with Evalid from a wheel (DR-0058).
+#
+# Copy this file to .github/workflows/drift-nightly.yml in your repository, then see README.md
+# beside it. The series is one small CSV, committed after each run, without prompts or outputs.
+name: drift-nightly
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+
+jobs:
+  drift:
+    name: drift
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EVALID_WHEEL_DIR: tools
+      SUITE_CONFIG: promptfooconfig.yaml
+      SERIES: evals/nightly.csv
+      # pass_rate, score, latency or cost, and the side that is worse for it.
+      METRIC: pass_rate
+      ALERT_ON: below
+      BASELINE_RUNS: "20"
+      PROMPTFOO_DISABLE_TELEMETRY: "1"
+      PROMPTFOO_DISABLE_UPDATE: "1"
+      PROMPTFOO_DISABLE_SHARING: "1"
+      # Failing tests are part of the pass rate, not a reason to stop. A crash still stops.
+      PROMPTFOO_FAILED_TEST_EXIT_CODE: "0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The branch as it is now: a rerun or a queued run would otherwise use an old commit.
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Install Evalid
+        run: |
+          uv venv --no-project --python ">=3.11" "$RUNNER_TEMP/evalid"
+          uv pip install --offline --no-deps --python "$RUNNER_TEMP/evalid" "$EVALID_WHEEL_DIR"/evalid-*.whl
+
+      - name: Set up Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "24"
+
+      - name: Install Promptfoo
+        run: npm ci
+
+      # Without the cache: a cached answer is an old one, and would hide drift.
+      - name: Run the suite
+        run: npx --no-install promptfoo eval --no-cache -c "$SUITE_CONFIG" -o out/nightly.json
+
+      - name: Check for drift
+        run: |
+          "$RUNNER_TEMP/evalid/bin/evalid" drift --data "$SERIES" --add-run out/nightly.json \
+            --metric "$METRIC" --baseline-runs "$BASELINE_RUNS" --alert-on "$ALERT_ON" \
+            --output out/drift.md
+
+      - name: Show the report
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -f out/drift.md ]; then cat out/drift.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Hand over the series
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: drift-series
+          path: ${{ env.SERIES }}
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # Only this job can write to the repository, and it runs nothing but git.
+  keep:
+    name: keep the series
+    needs: drift
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      SERIES: evals/nightly.csv
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: drift-series
+          path: ${{ runner.temp }}/series
+          merge-multiple: true
+
+      - name: Commit the series
+        run: |
+          found="$RUNNER_TEMP/series/$(basename "$SERIES")"
+          if [ ! -f "$found" ]; then echo "No series to keep."; exit 0; fi
+          # Someone may push while the suite runs, so start from the branch as it is now.
+          for attempt in 1 2 3; do
+            git fetch origin "$GITHUB_REF_NAME"
+            git reset --hard FETCH_HEAD
+            if [ -f "$SERIES" ] && ! head -c "$(wc -c < "$SERIES")" "$found" | cmp -s - "$SERIES"; then
+              echo "::error::The series was edited during the run, so tonight's row wasn't kept."
+              exit 1
+            fi
+            mkdir -p "$(dirname "$SERIES")"
+            cp "$found" "$SERIES"
+            git add -- "$SERIES"
+            if git diff --cached --quiet; then echo "No new run."; exit 0; fi
+            git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "chore(evals): record the nightly run"
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+          done
+          echo "::error::The series couldn't be pushed after 3 attempts."
+          exit 1

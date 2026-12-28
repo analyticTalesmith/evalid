@@ -1,0 +1,13 @@
+$ uv run eval-platform agreement --ratings examples/agreement/meal-plan-reviews.csv --scale nominal --adjudication "A third reviewer settles each disagreement; original ratings are kept." --output evidence/2026-12-14-rung-3a-agreement/meal-plan-agreement.md
+Wrote local agreement report (path omitted).
+allergen: raw agreement 91.3%; Cohen's kappa 0.765; Krippendorff's alpha 0.765; 150 cases, 13 to adjudicate.
+tone: raw agreement 70.7%; Cohen's kappa 0.413; Krippendorff's alpha 0.415; 147 cases, 43 to adjudicate.
+
+$ uv run eval-platform agreement --ratings examples/agreement/krippendorff-2011.csv --scale nominal --output reports/k2011-nominal.md
+all ratings: raw agreement 80.0%; Krippendorff's alpha 0.743; 11 cases, 3 to adjudicate.
+
+$ uv run eval-platform agreement --ratings examples/agreement/krippendorff-2011.csv --scale ordinal --output reports/k2011-ordinal.md
+all ratings: raw agreement 80.0%; Krippendorff's alpha 0.815; 11 cases, 3 to adjudicate.
+
+$ uv run eval-platform agreement --ratings examples/agreement/krippendorff-2011.csv --scale interval --output reports/k2011-interval.md
+all ratings: raw agreement 80.0%; Krippendorff's alpha 0.849; 11 cases, 3 to adjudicate.

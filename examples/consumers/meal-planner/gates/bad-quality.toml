@@ -1,0 +1,9 @@
+# The bad change on the 120 servings cases (kind: exact).
+name = "meal-planner-bad-quality"
+
+[gate]
+baseline = "../evals/baseline-quality.json"
+candidate = "../evals/bad-quality.json"
+report = "../out/bad-quality-report.md"
+summary = "../out/bad-quality-summary.json"
+margin = 0.05

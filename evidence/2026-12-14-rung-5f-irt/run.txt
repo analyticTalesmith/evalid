@@ -1,0 +1,6 @@
+$ uv run eval-platform irt --scores examples/irt/scores.csv --output evidence/2026-12-14-rung-5f-irt/irt-report.md
+Wrote local IRT report to evidence\2026-12-14-rung-5f-irt\irt-report.md.
+10 items, 500 subjects.
+2PL vs Rasch: chi2 77.83 on 9 df, p 4.35e-13
+polite-tone: low discrimination (< 0.65)
+exit 0

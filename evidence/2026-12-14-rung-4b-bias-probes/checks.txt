@@ -1,0 +1,10 @@
+$ uv run pytest -q
+792 passed
+$ uv run pytest tests/test_bias.py tests/test_bias_cli.py -q
+96 passed
+$ uv run ruff check .
+All checks passed!
+$ uv run ruff format --check .
+275 files already formatted
+$ uv run pyright
+0 errors, 0 warnings, 0 informations

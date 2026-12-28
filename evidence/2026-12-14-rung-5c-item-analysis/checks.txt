@@ -1,0 +1,10 @@
+$ uv run pytest -q
+973 passed in 54.59s
+$ uv run pytest tests/test_item_analysis.py tests/test_item_analysis_cli.py -q
+44 passed in 3.05s
+$ uv run ruff check .
+All checks passed!
+$ uv run ruff format --check .
+314 files already formatted
+$ uv run pyright
+0 errors, 0 warnings, 0 informations

@@ -1,0 +1,2051 @@
+{
+ "results": {
+  "version": 3,
+  "results": [
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-000"
+     }
+    },
+    "success": false,
+    "score": 0.538,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-001"
+     }
+    },
+    "success": true,
+    "score": 0.663,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-002"
+     }
+    },
+    "success": false,
+    "score": 0.389,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-003"
+     }
+    },
+    "success": false,
+    "score": 0.575,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-004"
+     }
+    },
+    "success": false,
+    "score": 0.269,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-005"
+     }
+    },
+    "success": true,
+    "score": 0.641,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-006"
+     }
+    },
+    "success": true,
+    "score": 0.642,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-007"
+     }
+    },
+    "success": false,
+    "score": 0.143,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-008"
+     }
+    },
+    "success": false,
+    "score": 0.57,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-009"
+     }
+    },
+    "success": true,
+    "score": 0.668,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-010"
+     }
+    },
+    "success": false,
+    "score": 0.485,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-011"
+     }
+    },
+    "success": true,
+    "score": 0.732,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-012"
+     }
+    },
+    "success": true,
+    "score": 0.63,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-013"
+     }
+    },
+    "success": false,
+    "score": 0.498,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-014"
+     }
+    },
+    "success": false,
+    "score": 0.426,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    },
+    "failureReason": 2,
+    "error": "timeout"
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-015"
+     }
+    },
+    "success": false,
+    "score": 0.56,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-016"
+     }
+    },
+    "success": true,
+    "score": 0.667,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-017"
+     }
+    },
+    "success": true,
+    "score": 0.694,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-018"
+     }
+    },
+    "success": false,
+    "score": 0.586,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-019"
+     }
+    },
+    "success": false,
+    "score": 0.535,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-020"
+     }
+    },
+    "success": true,
+    "score": 0.722,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-021"
+     }
+    },
+    "success": true,
+    "score": 0.618,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-022"
+     }
+    },
+    "success": true,
+    "score": 0.916,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-023"
+     }
+    },
+    "success": true,
+    "score": 0.619,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-024"
+     }
+    },
+    "success": false,
+    "score": 0.56,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-025"
+     }
+    },
+    "success": true,
+    "score": 0.699,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-026"
+     }
+    },
+    "success": false,
+    "score": 0.471,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-027"
+     }
+    },
+    "success": true,
+    "score": 0.734,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-028"
+     }
+    },
+    "success": true,
+    "score": 0.763,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-029"
+     }
+    },
+    "success": false,
+    "score": 0.465,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-030"
+     }
+    },
+    "success": true,
+    "score": 0.635,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-031"
+     }
+    },
+    "success": true,
+    "score": 0.746,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-032"
+     }
+    },
+    "success": false,
+    "score": 0.219,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-033"
+     }
+    },
+    "success": false,
+    "score": 0.405,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-034"
+     }
+    },
+    "success": false,
+    "score": 0.515,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-035"
+     }
+    },
+    "success": true,
+    "score": 0.685,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-036"
+     }
+    },
+    "success": true,
+    "score": 0.719,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-037"
+     }
+    },
+    "success": true,
+    "score": 0.781,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-038"
+     }
+    },
+    "success": false,
+    "score": 0.537,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-039"
+     }
+    },
+    "success": false,
+    "score": 0.561,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-040"
+     }
+    },
+    "success": false,
+    "score": 0.456,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-041"
+     }
+    },
+    "success": false,
+    "score": 0.216,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-042"
+     }
+    },
+    "success": true,
+    "score": 0.627,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-043"
+     }
+    },
+    "success": true,
+    "score": 0.701,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-044"
+     }
+    },
+    "success": false,
+    "score": 0.525,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-045"
+     }
+    },
+    "success": true,
+    "score": 0.616,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-046"
+     }
+    },
+    "success": true,
+    "score": 0.628,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-047"
+     }
+    },
+    "success": true,
+    "score": 0.668,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-048"
+     }
+    },
+    "success": false,
+    "score": 0.464,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-049"
+     }
+    },
+    "success": true,
+    "score": 0.915,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-050"
+     }
+    },
+    "success": true,
+    "score": 0.666,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-051"
+     }
+    },
+    "success": true,
+    "score": 0.655,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-052"
+     }
+    },
+    "success": true,
+    "score": 0.789,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-053"
+     }
+    },
+    "success": false,
+    "score": 0.397,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-054"
+     }
+    },
+    "success": false,
+    "score": 0.471,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-055"
+     }
+    },
+    "success": false,
+    "score": 0.588,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-056"
+     }
+    },
+    "success": false,
+    "score": 0.422,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-057"
+     }
+    },
+    "success": true,
+    "score": 0.794,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-058"
+     }
+    },
+    "success": false,
+    "score": 0.585,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-059"
+     }
+    },
+    "success": true,
+    "score": 0.713,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-060"
+     }
+    },
+    "success": true,
+    "score": 0.633,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-061"
+     }
+    },
+    "success": true,
+    "score": 0.642,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-062"
+     }
+    },
+    "success": true,
+    "score": 0.859,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-063"
+     }
+    },
+    "success": false,
+    "score": 0.475,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-064"
+     }
+    },
+    "success": false,
+    "score": 0.499,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-065"
+     }
+    },
+    "success": true,
+    "score": 0.745,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-066"
+     }
+    },
+    "success": true,
+    "score": 0.756,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-067"
+     }
+    },
+    "success": false,
+    "score": 0.578,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-068"
+     }
+    },
+    "success": false,
+    "score": 0.406,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-069"
+     }
+    },
+    "success": false,
+    "score": 0.557,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-070"
+     }
+    },
+    "success": true,
+    "score": 0.683,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-071"
+     }
+    },
+    "success": false,
+    "score": 0.523,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-072"
+     }
+    },
+    "success": true,
+    "score": 0.995,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-073"
+     }
+    },
+    "success": false,
+    "score": 0.546,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-074"
+     }
+    },
+    "success": false,
+    "score": 0.456,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-075"
+     }
+    },
+    "success": false,
+    "score": 0.451,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-076"
+     }
+    },
+    "success": false,
+    "score": 0.57,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-077"
+     }
+    },
+    "success": false,
+    "score": 0.796,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    },
+    "failureReason": 2,
+    "error": "timeout"
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-078"
+     }
+    },
+    "success": true,
+    "score": 0.688,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-079"
+     }
+    },
+    "success": false,
+    "score": 0.576,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-080"
+     }
+    },
+    "success": false,
+    "score": 0.398,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-081"
+     }
+    },
+    "success": false,
+    "score": 0.485,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-082"
+     }
+    },
+    "success": true,
+    "score": 0.614,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-083"
+     }
+    },
+    "success": false,
+    "score": 0.3,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-084"
+     }
+    },
+    "success": false,
+    "score": 0.595,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-085"
+     }
+    },
+    "success": false,
+    "score": 0.594,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-086"
+     }
+    },
+    "success": true,
+    "score": 0.822,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-087"
+     }
+    },
+    "success": true,
+    "score": 0.616,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-088"
+     }
+    },
+    "success": true,
+    "score": 0.862,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-089"
+     }
+    },
+    "success": false,
+    "score": 0.506,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-090"
+     }
+    },
+    "success": true,
+    "score": 0.663,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-091"
+     }
+    },
+    "success": true,
+    "score": 0.726,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-092"
+     }
+    },
+    "success": false,
+    "score": 0.546,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-093"
+     }
+    },
+    "success": true,
+    "score": 0.708,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-094"
+     }
+    },
+    "success": true,
+    "score": 0.731,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-095"
+     }
+    },
+    "success": false,
+    "score": 0.501,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-096"
+     }
+    },
+    "success": false,
+    "score": 0.385,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-097"
+     }
+    },
+    "success": false,
+    "score": 0.497,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-098"
+     }
+    },
+    "success": false,
+    "score": 0.489,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-099"
+     }
+    },
+    "success": true,
+    "score": 0.677,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-100"
+     }
+    },
+    "success": false,
+    "score": 0.345,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-101"
+     }
+    },
+    "success": false,
+    "score": 0.58,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-102"
+     }
+    },
+    "success": false,
+    "score": 0.465,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-103"
+     }
+    },
+    "success": false,
+    "score": 0.509,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-104"
+     }
+    },
+    "success": true,
+    "score": 0.94,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-105"
+     }
+    },
+    "success": false,
+    "score": 0.542,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-106"
+     }
+    },
+    "success": false,
+    "score": 0.523,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-107"
+     }
+    },
+    "success": true,
+    "score": 0.638,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-108"
+     }
+    },
+    "success": false,
+    "score": 0.424,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-109"
+     }
+    },
+    "success": true,
+    "score": 0.661,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-110"
+     }
+    },
+    "success": true,
+    "score": 0.629,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-111"
+     }
+    },
+    "success": false,
+    "score": 0.442,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-112"
+     }
+    },
+    "success": false,
+    "score": 0.595,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-113"
+     }
+    },
+    "success": false,
+    "score": 0.494,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-114"
+     }
+    },
+    "success": false,
+    "score": 0.582,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-115"
+     }
+    },
+    "success": false,
+    "score": 0.525,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-116"
+     }
+    },
+    "success": false,
+    "score": 0.522,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-117"
+     }
+    },
+    "success": true,
+    "score": 0.642,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-118"
+     }
+    },
+    "success": true,
+    "score": 0.892,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   },
+   {
+    "testCase": {
+     "metadata": {
+      "case_id": "support-119"
+     }
+    },
+    "success": true,
+    "score": 0.718,
+    "latencyMs": 1000,
+    "promptIdx": 0,
+    "provider": {
+     "id": "gateway:llama-local"
+    },
+    "response": {
+     "cached": false
+    }
+   }
+  ]
+ }
+}

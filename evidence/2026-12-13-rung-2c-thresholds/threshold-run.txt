@@ -1,0 +1,4 @@
+Wrote local threshold report to evidence\2026-12-13-rung-2c-thresholds\cacao-report.md.
+Declared profile must-never-miss: flag when score >= 0.48.
+eval-platform: The holdout shares 120 case IDs with the run (for example 'tuning-recipe-000'). A holdout must be cases that were not used to choose the threshold.
+exit 2

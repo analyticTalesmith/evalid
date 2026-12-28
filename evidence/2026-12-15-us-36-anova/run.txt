@@ -1,0 +1,22 @@
+$ uv run eval-platform anova --data examples/anova/scores.csv --group baseline --group friendly --group structured --group terse --metric "quality score" --output evidence/2026-12-15-us-36-anova/scores-report.md
+Wrote local multi-group mean comparison report to evidence\2026-12-15-us-36-anova\scores-report.md.
+quality score: 200 units in 4 groups analysed; left out: rows in other groups: 12.
+Welch's ANOVA: F 8.242 on 3 and 104.2 df, p 5.67e-05
+eta squared 0.192, 90% interval [0.077, 0.290]; this test does not say which groups differ.
+exit 0
+
+$ uv run eval-platform anova --data examples/anova/pilot.csv --group round-robin --group skills-based --group load-aware --metric "minutes to resolution" --output evidence/2026-12-15-us-36-anova/pilot-report.md
+Wrote local multi-group mean comparison report to evidence\2026-12-15-us-36-anova\pilot-report.md.
+minutes to resolution: 24 units in 3 groups analysed; left out: none.
+Welch's ANOVA: F 3.183 on 2 and 13.38 df, p 0.074
+eta squared 0.322, 90% interval [0.000, 0.564]; this test does not say which groups differ.
+Warning: Only 8 units in group 'round-robin': too few to check whether its values are roughly normal, which the test assumes.
+Warning: Only 8 units in group 'skills-based': too few to check whether its values are roughly normal, which the test assumes.
+Warning: Only 8 units in group 'load-aware': too few to check whether its values are roughly normal, which the test assumes.
+Warning: Group 'skills-based' is skewed (skewness +1.67): its mean is pulled by the long tail, as latency and cost often are, so compare the medians in the table too. A rank-based test (Kruskal-Wallis) is ticketed.
+exit 0
+
+$ uv run eval-platform anova --data examples/anova/scores.csv --group baseline --group terse
+eval-platform: Name at least 3 groups; for two groups use `eval-platform means`.
+exit 2
+

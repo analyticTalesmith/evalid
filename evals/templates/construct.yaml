@@ -1,0 +1,23 @@
+# Kind: construct. A defined quality, measured by a stated procedure.
+# Reference evidence: metadata.construct and metadata.operationalization.
+# The operationalization needs validity evidence (rung 3); this platform does not produce it yet.
+description: Operationalized-construct starter (synthetic)
+prompts:
+  - "Explain to a beginner: {{topic}}"
+providers:
+  - echo
+tests:
+  - vars:
+      topic: what a confidence interval is
+    assert:
+      - type: javascript
+        value: |
+          const words = output.trim().split(/\s+/).map(w => w.replace(/[^\p{L}]/gu, '')).filter(w => w);
+          const short = words.filter(w => w.length <= 12).length;
+          return { pass: true, score: words.length ? short / words.length : 0, reason: `${short}/${words.length} short words` };
+    metadata:
+      case_id: beginner-explanation-clarity
+      eval_kind: construct
+      construct: clarity for a beginner
+      operationalization: share of words with 12 letters or fewer, punctuation ignored (proxy; not validated)
+      error_cost_profile: balanced

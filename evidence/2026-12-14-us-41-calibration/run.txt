@@ -1,0 +1,16 @@
+$ uv run eval-platform calibration --run examples/calibration/judge-probabilities.json --positive correct --output evidence/2026-12-14-us-41-calibration/calibration-report.md
+Wrote local calibration report to evidence\2026-12-14-us-41-calibration\calibration-report.md.
+400 cases (252 correct); 5 left out (errors, not numbers or outside the scale).
+Brier 0.2212; log loss 0.6562.
+Calibration slope 0.51 [0.35, 0.66] (1 is ideal); in-the-large +0.48 (0 is ideal).
+ROC AUC 0.710 (discrimination, reported separately).
+exit 0
+
+$ uv run eval-platform calibration --run examples/calibration/judge-probabilities.json --positive correct --scale percent --output reports/calibration-wrong-scale.md
+Wrote local calibration report to reports\calibration-wrong-scale.md.
+401 cases (253 correct); 4 left out (errors, not numbers or outside the scale).
+Brier 0.6231; log loss 3.2995.
+Calibration slope 0.88 [0.58, 1.18] (1 is ideal); in-the-large +5.97 (0 is ideal).
+ROC AUC 0.711 (discrimination, reported separately).
+Warning: 400 of 401 values are at most 1 on the percent scale (a probability of at most 1%); if the outputs are 0-1 probabilities, use --scale probability.
+exit 0

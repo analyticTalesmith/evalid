@@ -1,0 +1,10 @@
+$ uv run pytest -q
+1185 passed in 95.13s (0:01:35)
+$ uv run pytest tests/test_categorical.py tests/test_categorical_example.py -q
+27 passed in 20.05s
+$ uv run ruff check .
+All checks passed!
+$ uv run ruff format --check .
+380 files already formatted
+$ uv run pyright
+0 errors, 0 warnings, 0 informations

@@ -1,0 +1,10 @@
+$ uv run pytest -q
+511 passed
+$ uv run pytest tests/test_agreement.py tests/test_agreement_cli.py -q
+57 passed
+$ uv run ruff check .
+All checks passed!
+$ uv run ruff format --check .
+221 files already formatted
+$ uv run pyright
+0 errors, 0 warnings, 0 informations

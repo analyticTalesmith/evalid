@@ -1,0 +1,38 @@
+```mermaid
+C4Component
+  title Evalid: local evaluation application
+  Container_Boundary(app, "evalid modular monolith") {
+    Component(cli, "CLI", "argparse", "User commands and composition root")
+    Component(service, "Comparison service", "Python", "Aligns runs and coordinates analysis")
+    Component(classificationService, "Classification comparison service", "Python", "Aligns reference-labeled runs")
+    Component(readerPort, "Run reader port", "Protocol", "Stable evaluation-run contract")
+    Component(promptfooReader, "Promptfoo JSON adapter", "Python", "Maps pinned export fields into domain records")
+    Component(classificationReaderPort, "Classification reader port", "Protocol", "Reference and prediction label contract")
+    Component(analyzerPort, "Analyzer port", "Protocol", "Replaceable comparison strategy")
+    Component(analyzer, "Default analyzer", "Python", "Coordinates statistics methods")
+    Component(classificationReader, "Classification reader", "Python", "Reads explicit reference and predicted labels")
+    Component(classificationAnalyzer, "Classification analyzer", "Python", "Confusion matrices and per-class SDT")
+    Component(stats, "Statistics", "Pure Python", "Wilson, McNemar, paired bootstrap, classification SDT")
+    Component(reportPort, "Report writer port", "Protocol", "Stable report-output contract")
+    Component(classificationReportPort, "Classification report port", "Protocol", "Classification summary output contract")
+    Component(markdown, "Markdown adapter", "Python", "Writes local human-readable report")
+    Component(classificationMarkdown, "Classification Markdown adapter", "Python", "Writes aggregate class metrics locally")
+  }
+  Rel(cli, service, "Composes and invokes")
+  Rel(cli, classificationService, "Composes and invokes")
+  Rel(service, readerPort, "Reads through")
+  Rel(promptfooReader, readerPort, "Implements")
+  Rel(service, analyzerPort, "Analyzes through")
+  Rel(analyzer, analyzerPort, "Implements")
+  Rel(analyzer, stats, "Calls pure methods")
+  Rel(classificationReader, classificationReaderPort, "Implements")
+  Rel(classificationService, classificationReaderPort, "Reads through")
+  Rel(classificationService, classificationAnalyzer, "Analyzes through")
+  Rel(classificationAnalyzer, stats, "Calls pure classification methods")
+  Rel(classificationService, classificationReportPort, "Writes through")
+  Rel(classificationMarkdown, classificationReportPort, "Implements")
+  Rel(service, reportPort, "Writes through")
+  Rel(markdown, reportPort, "Implements")
+```
+
+The CLI is the composition root. No statistics module imports Promptfoo, filesystem access, command-line code, or Markdown rendering. Implementations can be replaced at the ports without adding a DI framework.

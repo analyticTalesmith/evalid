@@ -1,0 +1,10 @@
+examples/consumers/meal-planner/evals/*.json -diff linguist-generated
+# Internal files: kept in the private repository, left out of a published copy (`git archive`).
+docs/autonomy/tiers.md export-ignore
+docs/discovery/interview.md export-ignore
+docs/discovery/project-dossier.md export-ignore
+docs/product/brand-notes.md export-ignore
+docs/runbooks/going-public.md export-ignore
+docs/runbooks/private-names.txt export-ignore
+evidence/cost-log.md export-ignore
+evidence/time-log.md export-ignore

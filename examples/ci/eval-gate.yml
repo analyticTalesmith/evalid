@@ -1,0 +1,76 @@
+# Gate every pull request with Evalid, installed from a wheel in this repository (DR-0056).
+#
+# Copy this file to .github/workflows/eval-gate.yml in your repository, then see README.md
+# beside it. It needs no access to the Evalid repository, no package index and no token.
+name: eval-gate
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    name: gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      EVALID_WHEEL_DIR: tools
+      GATE_CONFIG: eval-gate.toml
+      SUITE_CONFIG: promptfooconfig.yaml
+      CANDIDATE: out/candidate.json
+      PROMPTFOO_DISABLE_TELEMETRY: "1"
+      PROMPTFOO_DISABLE_UPDATE: "1"
+      PROMPTFOO_DISABLE_SHARING: "1"
+      # Failing tests must reach the gate instead of stopping the job; a crash still stops it.
+      PROMPTFOO_FAILED_TEST_EXIT_CODE: "0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Install Evalid
+        run: |
+          uv venv --no-project --python ">=3.11" "$RUNNER_TEMP/evalid"
+          uv pip install --offline --no-deps --python "$RUNNER_TEMP/evalid" "$EVALID_WHEEL_DIR"/evalid-*.whl
+
+      - name: Set up Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "24"
+
+      - name: Install Promptfoo
+        run: npm ci
+
+      - name: Run the suite
+        run: npx --no-install promptfoo eval --no-cache -c "$SUITE_CONFIG" -o "$CANDIDATE"
+
+      - name: Gate
+        id: gate
+        run: |
+          "$RUNNER_TEMP/evalid/bin/evalid" gate --config "$GATE_CONFIG" --json out/gate.json
+
+      - name: Write the pull-request comment
+        if: ${{ always() && steps.gate.outputs.report != '' }}
+        run: |
+          "$RUNNER_TEMP/evalid/bin/evalid" comment --result out/gate.json --output out/comment.md
+
+      - name: Upload the gate report
+        if: ${{ always() && steps.gate.outputs.report != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: eval-gate-report
+          path: |
+            ${{ steps.gate.outputs.report }}
+            ${{ steps.gate.outputs.summary }}
+            out/comment.md
+          if-no-files-found: warn
+          retention-days: 14

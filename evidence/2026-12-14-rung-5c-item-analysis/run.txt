@@ -1,0 +1,9 @@
+$ uv run eval-platform item-analysis --scores examples/item-analysis/item-scores.csv --output evidence/2026-12-14-rung-5c-item-analysis/item-analysis-report.md
+Wrote local item analysis report to evidence\2026-12-14-rung-5c-item-analysis\item-analysis-report.md.
+Cronbach's alpha 0.767 [0.679, 0.837] over 7 items and 80 complete subjects.
+length: weak, raises alpha
+safe: weak, raises alpha, near ceiling
+exit 0
+$ uv run eval-platform item-analysis --scores examples/item-analysis/item-scores.csv --exclude-item length --exclude-item safe --output (scratch)
+Cronbach's alpha 0.840 [0.776, 0.889] over 5 items and 80 complete subjects.
+exit 0

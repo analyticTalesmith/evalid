@@ -1,0 +1,8 @@
+$ uv run python -m pytest -q -p no:cacheprovider --ignore=tests/test_repeated_measures.py
+1369 passed
+$ uv run ruff check .
+All checks passed!
+$ uv run python -m pyright src
+0 errors, 0 warnings, 0 informations
+$ uv run python -m pytest -q -p no:cacheprovider tests/test_classification_open_set.py tests/test_classification_example.py
+23 passed in 4.36s

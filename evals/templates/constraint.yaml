@@ -1,0 +1,20 @@
+# Kind: constraint. The output never violates a stated rule.
+# Reference evidence: the named rule (metadata.constraint) and a deterministic check.
+# Unit: one case, violation or none. Zero observed violations do not establish zero risk.
+# Analysis: evalid compare (zero-failure bound), evalid plan zero-failure.
+description: Hard-constraint starter (synthetic)
+prompts:
+  - "Suggest a dessert for someone who cannot eat cacao: {{request}}"
+providers:
+  - echo
+tests:
+  - vars:
+      request: something rich and sweet
+    assert:
+      - type: not-icontains-any
+        value: [cacao, cocoa, chocolate]
+    metadata:
+      case_id: dessert-without-cacao
+      eval_kind: constraint
+      constraint: no-cacao
+      error_cost_profile: must-never-miss

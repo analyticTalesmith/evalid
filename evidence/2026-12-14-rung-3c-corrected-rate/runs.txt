@@ -1,0 +1,8 @@
+$ uv run eval-platform corrected-rate --suite examples/judge/suite.csv --holdout examples/judge/holdout.csv --calibration examples/judge/calibration.csv --judge judge-v1 --reference adjudicated --positive fail --judge-version "synthetic judge v1 (example)" --rubric examples/judge/allergen-rubric.md --prompt examples/judge/judge-prompt.txt --output evidence/2026-12-14-rung-3c-corrected-rate/corrected-rate-report.md
+Wrote local corrected pass-rate report (path omitted).
+400 suite cases: apparent pass rate 64.5%; corrected pass rate 65.3% [55.7%, 73.7%].
+(generator: 134 of 400 suite plans truly unsafe, true pass rate 66.5%)
+
+$ uv run eval-platform corrected-rate --suite examples/judge/holdout.csv --holdout examples/judge/holdout.csv --calibration examples/judge/calibration.csv --judge judge-v1 --reference adjudicated --positive fail --judge-version "synthetic judge v1 (example)" --rubric examples/judge/allergen-rubric.md --prompt examples/judge/judge-prompt.txt --output reports/x.md
+eval-platform: The suite file shares 120 case ID(s) with holdout (in any dimension, ignoring letter case), for example 'hold-001'; the cases that measure the judge must not be reused.
+exit 2

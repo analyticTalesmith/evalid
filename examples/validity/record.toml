@@ -1,0 +1,67 @@
+# Validity evidence record (DR-0023) for a synthetic support-answer judge.
+# Describe prompts and rubrics; do not paste their text here, so it cannot reach reports.
+# Artifacts point at the platform's other synthetic examples as stand-ins for real reports.
+
+version = 1
+instrument = "Support-answer helpfulness judge: 7-item rubric, judge prompt v3"
+interpretation = "A higher summed rubric score means an answer more likely to resolve the customer's problem"
+use = "Block a prompt change when mean helpfulness on the regression suite drops by more than 0.3"
+population = "English support questions from the billing and account queues"
+updated = 2026-12-14
+
+[[evidence]]
+source = "content"
+status = "collected"
+summary = "Two support leads mapped each rubric item to the escalation guide; length and safety do not belong in the sum"
+artifact = "reviews/rubric-review.md"
+date = 2026-12-01
+
+[[evidence]]
+source = "content"
+status = "missing"
+summary = "No rubric item covers whether the answer follows the refund policy"
+
+[[evidence]]
+source = "response-processes"
+status = "collected"
+summary = "Position, verbosity, self-preference and central-tendency probes on the judge"
+artifact = "../bias/README.md"
+date = 2026-12-10
+
+[[evidence]]
+source = "response-processes"
+status = "planned"
+summary = "Repeat the position probe after the judge prompt changed to v3"
+due = 2026-11-30
+
+[[evidence]]
+source = "internal-structure"
+status = "collected"
+summary = "Item analysis: alpha 0.767 [0.679, 0.837]; length does not track the other items"
+artifact = "../item-analysis/README.md"
+date = 2026-12-14
+
+[[evidence]]
+source = "internal-structure"
+status = "collected"
+summary = "G study: run-to-run noise is the largest error; two judges by three runs gives E rho squared 0.764"
+artifact = "../generalizability/README.md"
+date = 2026-12-14
+
+[[evidence]]
+source = "relations-to-other-variables"
+status = "collected"
+summary = "Judge calibrated against an adjudicated human reference on held-out cases"
+artifact = "../judge/README.md"
+date = 2026-12-12
+
+[[evidence]]
+source = "relations-to-other-variables"
+status = "missing"
+summary = "No comparison yet with customers' own satisfaction ratings"
+
+[[evidence]]
+source = "consequences"
+status = "planned"
+summary = "Review every blocked prompt change for a month: was the block right, and did teams work around the gate?"
+due = 2027-02-01

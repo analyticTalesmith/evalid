@@ -1,0 +1,4 @@
+Wrote local reliability report (path omitted).
+one rater: ICC(A,1) 0.498 [0.286, 0.665], SEM 0.711
+mean of 3 raters: ICC(A,k) 0.748 [0.546, 0.856], SEM 0.411
+60 complete cases, 1 dropped.

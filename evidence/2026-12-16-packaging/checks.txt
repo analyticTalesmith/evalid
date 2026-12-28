@@ -1,0 +1,10 @@
+$ uv run python -m pytest -q -p no:hypothesispytest (excluding the three files that import hypothesis; see README)
+1461 passed, 3 skipped in 114.08s (0:01:54)
+$ uv run ruff check .
+All checks passed!
+$ uv run ruff format --check .
+482 files already formatted
+$ uv run pyright
+0 errors, 0 warnings, 0 informations
+$ uv lock --check --offline
+Resolved 80 packages in 0.99ms

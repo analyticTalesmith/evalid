@@ -1,0 +1,13 @@
+true change       cases  strict  default  any extra failure
+no real change       60     82%       2%                42%
+no real change      200     38%       2%                44%
+no real change      500      8%       3%                49%
+5-point decline      60     98%      15%                79%
+5-point decline     200     97%      43%                95%
+5-point decline     500     98%      82%               100%
+10-point decline     60    100%      41%                96%
+10-point decline    200    100%      91%               100%
+10-point decline    500    100%     100%               100%
+20-point decline     60    100%      85%               100%
+20-point decline    200    100%     100%               100%
+20-point decline    500    100%     100%               100%

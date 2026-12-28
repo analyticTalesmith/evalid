@@ -1,0 +1,20 @@
+before Counter({'killed': 4125, 'survived': 1019, 'timeout': 33, 'no tests': 11})
+after  Counter({'killed': 4600, 'survived': 552, 'timeout': 36})
+module           total  before  after
+analyzer           487   76.6%   91.4%  survived 114->42
+anova              434   72.1%   77.0%  survived 117->96
+bounds             202   82.7%   90.6%  survived 35->19
+categorical        920   82.7%   90.5%  survived 150->77
+decision           267   83.1%   89.5%  survived 45->28
+distributions      872   85.0%   92.2%  survived 110->59
+gate_config        323   77.1%   91.0%  survived 74->29
+gate_outputs       196   59.2%   81.1%  survived 80->37
+independent        273   86.4%   95.6%  survived 35->10
+markdown_text      147   77.6%   93.2%  survived 33->10
+means              743   76.2%   83.4%  survived 169->112
+multiplicity        28   96.4%   96.4%  survived 1->1
+paired             197   82.2%   89.3%  survived 35->21
+pass_rate           92   80.4%   91.3%  survived 18->8
+report_text          7   57.1%   57.1%  survived 3->3
+still not killed, by first-run category: Counter({'wording-prose': 288, 'logic': 164, 'zip-strict': 64, 'timeout': 29, 'wording-identifier': 12, 'platform-default': 10, 'message': 10, 'wording-structure': 8, 'wording-fstring-expression': 1})
+newly surviving: [] 0

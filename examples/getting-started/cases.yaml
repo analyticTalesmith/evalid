@@ -1,0 +1,602 @@
+# Synthetic support tickets, fifteen per class, of which five sit near a boundary between teams. Every case is its own test.
+# The reference label is metadata.actual_label; the assertion checks the routed label exactly.
+- vars:
+    ticket: "I was charged twice for my subscription this month."
+  assert:
+    - type: equals
+      value: billing
+  metadata:
+    case_id: ticket-01
+    actual_label: billing
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "Can I get a refund for the annual plan I bought yesterday?"
+  assert:
+    - type: equals
+      value: billing
+  metadata:
+    case_id: ticket-02
+    actual_label: billing
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "My invoice shows the wrong company name for tax purposes."
+  assert:
+    - type: equals
+      value: billing
+  metadata:
+    case_id: ticket-03
+    actual_label: billing
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "Why did my monthly price go up without notice?"
+  assert:
+    - type: equals
+      value: billing
+  metadata:
+    case_id: ticket-04
+    actual_label: billing
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "The discount code was not applied to my last payment."
+  assert:
+    - type: equals
+      value: billing
+  metadata:
+    case_id: ticket-05
+    actual_label: billing
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "Please switch me from monthly to yearly billing."
+  assert:
+    - type: equals
+      value: billing
+  metadata:
+    case_id: ticket-06
+    actual_label: billing
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "I need a copy of every receipt from last year."
+  assert:
+    - type: equals
+      value: billing
+  metadata:
+    case_id: ticket-07
+    actual_label: billing
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "My card was declined but the money left my account."
+  assert:
+    - type: equals
+      value: billing
+  metadata:
+    case_id: ticket-08
+    actual_label: billing
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "How do I change the credit card you charge?"
+  assert:
+    - type: equals
+      value: billing
+  metadata:
+    case_id: ticket-09
+    actual_label: billing
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "You billed me after I canceled."
+  assert:
+    - type: equals
+      value: billing
+  metadata:
+    case_id: ticket-10
+    actual_label: billing
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "The app crashes every time I open the settings page."
+  assert:
+    - type: equals
+      value: technical
+  metadata:
+    case_id: ticket-11
+    actual_label: technical
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "Export to CSV produces an empty file."
+  assert:
+    - type: equals
+      value: technical
+  metadata:
+    case_id: ticket-12
+    actual_label: technical
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "Pages take over a minute to load since the last update."
+  assert:
+    - type: equals
+      value: technical
+  metadata:
+    case_id: ticket-13
+    actual_label: technical
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "The sync between my phone and laptop stopped working."
+  assert:
+    - type: equals
+      value: technical
+  metadata:
+    case_id: ticket-14
+    actual_label: technical
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "I get error 502 when I upload a photo."
+  assert:
+    - type: equals
+      value: technical
+  metadata:
+    case_id: ticket-15
+    actual_label: technical
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "Notifications arrive hours late on Android."
+  assert:
+    - type: equals
+      value: technical
+  metadata:
+    case_id: ticket-16
+    actual_label: technical
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "The search box returns no results for words I know are there."
+  assert:
+    - type: equals
+      value: technical
+  metadata:
+    case_id: ticket-17
+    actual_label: technical
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "Dark mode makes the text unreadable in the editor."
+  assert:
+    - type: equals
+      value: technical
+  metadata:
+    case_id: ticket-18
+    actual_label: technical
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "The integration with my calendar duplicates every event."
+  assert:
+    - type: equals
+      value: technical
+  metadata:
+    case_id: ticket-19
+    actual_label: technical
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "The desktop app will not start after installing the update."
+  assert:
+    - type: equals
+      value: technical
+  metadata:
+    case_id: ticket-20
+    actual_label: technical
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "I cannot log in even after resetting my password."
+  assert:
+    - type: equals
+      value: account
+  metadata:
+    case_id: ticket-21
+    actual_label: account
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "Please delete my account and all my data."
+  assert:
+    - type: equals
+      value: account
+  metadata:
+    case_id: ticket-22
+    actual_label: account
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "How do I change the email address on my profile?"
+  assert:
+    - type: equals
+      value: account
+  metadata:
+    case_id: ticket-23
+    actual_label: account
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "Someone else logged into my account from another country."
+  assert:
+    - type: equals
+      value: account
+  metadata:
+    case_id: ticket-24
+    actual_label: account
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "I want to add a second admin to our team workspace."
+  assert:
+    - type: equals
+      value: account
+  metadata:
+    case_id: ticket-25
+    actual_label: account
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "My two-factor codes are not being accepted."
+  assert:
+    - type: equals
+      value: account
+  metadata:
+    case_id: ticket-26
+    actual_label: account
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "How do I merge two accounts I created by mistake?"
+  assert:
+    - type: equals
+      value: account
+  metadata:
+    case_id: ticket-27
+    actual_label: account
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "I never received the verification email."
+  assert:
+    - type: equals
+      value: account
+  metadata:
+    case_id: ticket-28
+    actual_label: account
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "Can I change my username?"
+  assert:
+    - type: equals
+      value: account
+  metadata:
+    case_id: ticket-29
+    actual_label: account
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "My account says it is locked."
+  assert:
+    - type: equals
+      value: account
+  metadata:
+    case_id: ticket-30
+    actual_label: account
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "My order has not arrived after three weeks."
+  assert:
+    - type: equals
+      value: shipping
+  metadata:
+    case_id: ticket-31
+    actual_label: shipping
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "The package was delivered to the wrong address."
+  assert:
+    - type: equals
+      value: shipping
+  metadata:
+    case_id: ticket-32
+    actual_label: shipping
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "Can I change the delivery address for an order I just placed?"
+  assert:
+    - type: equals
+      value: shipping
+  metadata:
+    case_id: ticket-33
+    actual_label: shipping
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "The tracking number you sent does not work."
+  assert:
+    - type: equals
+      value: shipping
+  metadata:
+    case_id: ticket-34
+    actual_label: shipping
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "My parcel arrived damaged."
+  assert:
+    - type: equals
+      value: shipping
+  metadata:
+    case_id: ticket-35
+    actual_label: shipping
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "Do you ship to Canada?"
+  assert:
+    - type: equals
+      value: shipping
+  metadata:
+    case_id: ticket-36
+    actual_label: shipping
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "Only two of the three items in my order arrived."
+  assert:
+    - type: equals
+      value: shipping
+  metadata:
+    case_id: ticket-37
+    actual_label: shipping
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "How long does express delivery take?"
+  assert:
+    - type: equals
+      value: shipping
+  metadata:
+    case_id: ticket-38
+    actual_label: shipping
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "The courier left the box in the rain."
+  assert:
+    - type: equals
+      value: shipping
+  metadata:
+    case_id: ticket-39
+    actual_label: shipping
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "I need to return an item that came in the wrong size."
+  assert:
+    - type: equals
+      value: shipping
+  metadata:
+    case_id: ticket-40
+    actual_label: shipping
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "You charged me a shipping fee twice on one order."
+  assert:
+    - type: equals
+      value: billing
+  metadata:
+    case_id: ticket-41
+    actual_label: billing
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "The checkout says my order is free but my bank shows a charge."
+  assert:
+    - type: equals
+      value: billing
+  metadata:
+    case_id: ticket-42
+    actual_label: billing
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "I was billed for a seat after removing that user from my team."
+  assert:
+    - type: equals
+      value: billing
+  metadata:
+    case_id: ticket-43
+    actual_label: billing
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "Can you refund the express delivery fee? The parcel came late."
+  assert:
+    - type: equals
+      value: billing
+  metadata:
+    case_id: ticket-44
+    actual_label: billing
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "My company needs invoices sent to our accounts payable email."
+  assert:
+    - type: equals
+      value: billing
+  metadata:
+    case_id: ticket-45
+    actual_label: billing
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "The payment page shows error 500 when I click Pay."
+  assert:
+    - type: equals
+      value: technical
+  metadata:
+    case_id: ticket-46
+    actual_label: technical
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "Password reset emails contain a broken link."
+  assert:
+    - type: equals
+      value: technical
+  metadata:
+    case_id: ticket-47
+    actual_label: technical
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "The tracking page on your site never finishes loading."
+  assert:
+    - type: equals
+      value: technical
+  metadata:
+    case_id: ticket-48
+    actual_label: technical
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "The invoice PDF downloads as a blank page."
+  assert:
+    - type: equals
+      value: technical
+  metadata:
+    case_id: ticket-49
+    actual_label: technical
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "Login works on the website but the mobile app spins forever."
+  assert:
+    - type: equals
+      value: technical
+  metadata:
+    case_id: ticket-50
+    actual_label: technical
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "I can't log in to download my invoices."
+  assert:
+    - type: equals
+      value: account
+  metadata:
+    case_id: ticket-51
+    actual_label: account
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "Please remove my old phone number from my profile."
+  assert:
+    - type: equals
+      value: account
+  metadata:
+    case_id: ticket-52
+    actual_label: account
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "I left my company; transfer my workspace to my manager."
+  assert:
+    - type: equals
+      value: account
+  metadata:
+    case_id: ticket-53
+    actual_label: account
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "I got an email saying my password was changed, but I didn't change it."
+  assert:
+    - type: equals
+      value: account
+  metadata:
+    case_id: ticket-54
+    actual_label: account
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "How do I stop other team members from seeing my billing details?"
+  assert:
+    - type: equals
+      value: account
+  metadata:
+    case_id: ticket-55
+    actual_label: account
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "I never got the return label for my refund."
+  assert:
+    - type: equals
+      value: shipping
+  metadata:
+    case_id: ticket-56
+    actual_label: shipping
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "The box arrived but it was empty."
+  assert:
+    - type: equals
+      value: shipping
+  metadata:
+    case_id: ticket-57
+    actual_label: shipping
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "Can I pick up my order at a local store instead?"
+  assert:
+    - type: equals
+      value: shipping
+  metadata:
+    case_id: ticket-58
+    actual_label: shipping
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "My order says delivered but my neighbor has it."
+  assert:
+    - type: equals
+      value: shipping
+  metadata:
+    case_id: ticket-59
+    actual_label: shipping
+    eval_kind: exact
+    error_cost_profile: balanced
+- vars:
+    ticket: "Customs is holding my parcel and asking for documents."
+  assert:
+    - type: equals
+      value: shipping
+  metadata:
+    case_id: ticket-60
+    actual_label: shipping
+    eval_kind: exact
+    error_cost_profile: balanced

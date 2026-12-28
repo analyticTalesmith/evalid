@@ -1,0 +1,9 @@
+# The fixed change on the 120 servings cases.
+name = "meal-planner-fixed-quality"
+
+[gate]
+baseline = "../evals/baseline-quality.json"
+candidate = "../evals/fixed-quality.json"
+report = "../out/fixed-quality-report.md"
+summary = "../out/fixed-quality-summary.json"
+margin = 0.05

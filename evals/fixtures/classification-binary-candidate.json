@@ -1,0 +1,136 @@
+{
+  "evalId": "classification-binary-candidate",
+  "results": {
+    "version": 3,
+    "results": [
+      {
+        "testIdx": 0,
+        "promptIdx": 0,
+        "success": true,
+        "failureReason": 0,
+        "score": 1.0,
+        "testCase": {
+          "metadata": {
+            "case_id": "case-01",
+            "actual_label": "positive"
+          }
+        },
+        "response": {
+          "output": "positive"
+        }
+      },
+      {
+        "testIdx": 1,
+        "promptIdx": 0,
+        "success": true,
+        "failureReason": 0,
+        "score": 1.0,
+        "testCase": {
+          "metadata": {
+            "case_id": "case-02",
+            "actual_label": "positive"
+          }
+        },
+        "response": {
+          "output": "positive"
+        }
+      },
+      {
+        "testIdx": 2,
+        "promptIdx": 0,
+        "success": true,
+        "failureReason": 0,
+        "score": 1.0,
+        "testCase": {
+          "metadata": {
+            "case_id": "case-03",
+            "actual_label": "positive"
+          }
+        },
+        "response": {
+          "output": "positive"
+        }
+      },
+      {
+        "testIdx": 3,
+        "promptIdx": 0,
+        "success": false,
+        "failureReason": 1,
+        "score": 0.0,
+        "testCase": {
+          "metadata": {
+            "case_id": "case-04",
+            "actual_label": "positive"
+          }
+        },
+        "response": {
+          "output": "negative"
+        }
+      },
+      {
+        "testIdx": 4,
+        "promptIdx": 0,
+        "success": true,
+        "failureReason": 0,
+        "score": 1.0,
+        "testCase": {
+          "metadata": {
+            "case_id": "case-05",
+            "actual_label": "negative"
+          }
+        },
+        "response": {
+          "output": "negative"
+        }
+      },
+      {
+        "testIdx": 5,
+        "promptIdx": 0,
+        "success": true,
+        "failureReason": 0,
+        "score": 1.0,
+        "testCase": {
+          "metadata": {
+            "case_id": "case-06",
+            "actual_label": "negative"
+          }
+        },
+        "response": {
+          "output": "negative"
+        }
+      },
+      {
+        "testIdx": 6,
+        "promptIdx": 0,
+        "success": true,
+        "failureReason": 0,
+        "score": 1.0,
+        "testCase": {
+          "metadata": {
+            "case_id": "case-07",
+            "actual_label": "negative"
+          }
+        },
+        "response": {
+          "output": "negative"
+        }
+      },
+      {
+        "testIdx": 7,
+        "promptIdx": 0,
+        "success": false,
+        "failureReason": 1,
+        "score": 0.0,
+        "testCase": {
+          "metadata": {
+            "case_id": "case-08",
+            "actual_label": "negative"
+          }
+        },
+        "response": {
+          "output": "positive"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+$ eval-platform plan zero-failure --max-rate 0.05
+59 cases with zero failures bound the failure rate at or below 5.0% with 95% confidence (exact one-sided).
+
+$ eval-platform plan pass-rate --expected 0.8 --half-width 0.05
+245 cases give a 95% Wilson interval of about +/-5.0 points around a 80% pass rate.
+
+$ eval-platform plan paired --discordant-rate 0.2 --difference 0.1
+155 cases for a paired superiority check. Method: Connor (1987) paired superiority.
+Assumes discordant rate 20% (share of cases whose outcome differs between versions); expected difference +10.0 points; 80% power; 95% two-sided interval.
+
+$ eval-platform plan paired --discordant-rate 0.2 --margin 0.05
+628 cases for a paired non-inferiority check. Method: paired non-inferiority (normal approximation).
+Assumes discordant rate 20% (share of cases whose outcome differs between versions); expected difference +0.0 points; 80% power; 95% two-sided interval; margin 5.0 points; approximation; at low discordance (under about 5%) it can undershoot the target power, so add a margin of cases.
+
+$ eval-platform plan detectable --cases 12 --discordant-rate 0.3
+With 12 cases and a 30% discordant rate, no difference is reliably detectable at 80% power. Add cases or repeated runs.
+
+$ eval-platform plan detectable --cases 200 --discordant-rate 0.2
+With 200 cases and a 20% discordant rate, improvements of about 8.8 points or more are detectable at 80% power.
+

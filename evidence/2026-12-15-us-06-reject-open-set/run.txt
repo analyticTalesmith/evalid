@@ -1,0 +1,16 @@
+$ uv run eval-platform classification report --run examples/classification/router-open-set.json --task multiclass --classes billing,technical,sales,legal --reject-label human --unknown-label out-of-scope --output evidence/2026-12-15-us-06-reject-open-set/router-open-set-report.md
+Accuracy: 215 of 280 (76.8%); kappa 0.703; MCC 0.710; invalid predictions 9; run errors 0.
+Report: evidence\2026-12-15-us-06-reject-open-set\router-open-set-report.md
+exit 0
+
+$ ... --reject-label billing (a declared class)
+eval-platform: The reject label 'billing' is also a declared class; it must differ from every class.
+exit 2
+
+$ ... --reject-label out-of-scope --unknown-label out-of-scope
+eval-platform: The reject label and the unknown label must differ: abstaining is not the same as answering that a case belongs to no class (DR-0033).
+exit 2
+
+$ ... --reject-label out-of-scope (a reference label)
+eval-platform: A reference label in router-open-set equals the reject label 'out-of-scope'. A rejection is a prediction (the classifier abstained), never a case's true class. For a case that belongs to no class, declare --unknown-label (DR-0033).
+exit 2

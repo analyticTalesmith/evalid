@@ -1,0 +1,10 @@
+$ uv run pytest -q
+1348 passed in 107.31s (0:01:47)
+$ uv run pytest tests/test_classification_task.py tests/test_classification_example.py tests/test_statistics.py tests/test_bounds.py tests/test_cycle_zero.py -q
+87 passed in 5.59s
+$ uv run ruff check .
+All checks passed!
+$ uv run ruff format --check .
+427 files already formatted
+$ uv run pyright
+0 errors, 0 warnings, 0 informations

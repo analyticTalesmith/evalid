@@ -1,0 +1,9 @@
+# Anti-pattern: the bad change gated on all 320 cases pooled into one pass rate. It passes.
+name = "meal-planner-bad-pooled"
+
+[gate]
+baseline = "../evals/baseline-all.json"
+candidate = "../evals/bad-all.json"
+report = "../out/bad-pooled-report.md"
+summary = "../out/bad-pooled-summary.json"
+margin = 0.02

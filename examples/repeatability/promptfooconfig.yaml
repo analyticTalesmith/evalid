@@ -1,0 +1,10 @@
+# Prompt v1 of the ticket router (from the getting-started example) on a local model at
+# temperature 0.8 with no fixed seed, run 5 times per case to measure run-to-run noise.
+description: Ticket router, prompt v1, sampled
+prompts:
+  - file://../getting-started/prompt-v1.txt
+providers:
+  - id: ollama:chat:phi4-mini
+    config:
+      temperature: 0.8
+tests: file://../getting-started/cases.yaml

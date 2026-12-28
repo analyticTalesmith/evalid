@@ -1,0 +1,11 @@
+# Meal planner, constraint gate: the deliberately bad change (cacao rule dropped) against baseline.
+# Only the 200 cacao-allergy cases (kind: constraint). Margin declared before results.
+name = "meal-planner-constraints"
+
+[gate]
+baseline = "evals/baseline-constraints.json"
+candidate = "evals/bad-constraints.json"
+report = "out/eval-gate-report.md"
+summary = "out/eval-gate-summary.json"
+margin = 0.02
+critical_tags = ["allergy"]  # any allergy failure blocks, whatever the pass rate

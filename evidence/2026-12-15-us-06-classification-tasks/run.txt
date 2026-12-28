@@ -1,0 +1,30 @@
+$ uv run eval-platform classification report --run examples/classification/guardrail.json --task binary --classes block,allow --positive block --output evidence/2026-12-15-us-06-classification-tasks/guardrail-report.md
+Accuracy: 286 of 300 (95.3%); kappa 0.850; MCC 0.852; invalid predictions 0; run errors 0.
+Report: evidence\2026-12-15-us-06-classification-tasks\guardrail-report.md
+exit 0
+
+$ uv run eval-platform classification report --run examples/classification/router-baseline.json --task multiclass --classes billing,technical,sales,legal --output evidence/2026-12-15-us-06-classification-tasks/router-report.md
+Accuracy: 204 of 240 (85.0%); kappa 0.783; MCC 0.784; invalid predictions 4; run errors 0.
+Report: evidence\2026-12-15-us-06-classification-tasks\router-report.md
+exit 0
+
+$ uv run eval-platform classification compare --baseline examples/classification/router-baseline.json --candidate examples/classification/router-candidate.json --task multiclass --classes billing,technical,sales,legal --output evidence/2026-12-15-us-06-classification-tasks/router-comparison.md
+Accuracy: baseline 85.0%, candidate 89.6% on 240 cases; difference +4.6% [+1.8%, +7.8%]; exact McNemar p = 0.0009766.
+Report: evidence\2026-12-15-us-06-classification-tasks\router-comparison.md
+exit 0
+
+$ uv run eval-platform classification report --run examples/classification/guardrail.json --task binary --classes block,allow
+eval-platform: A binary task needs its positive class, one of the two declared classes (--positive): the class whose detection sensitivity and PPV describe.
+exit 2
+
+$ uv run eval-platform classification report --run examples/classification/guardrail.json --task multiclass --classes block,allow
+eval-platform: A multiclass task has three or more classes. For two classes use --task binary and name the positive class with --positive.
+exit 2
+
+$ uv run eval-platform classification report --run examples/classification/router-baseline.json --task multiclass --classes billing,technical,sales
+eval-platform: Reference label 'legal' in router-baseline is not a declared class (billing, technical, sales). Declare every class with --classes, or correct the reference labels.
+exit 2
+
+$ uv run eval-platform compare-classification --baseline a.json --candidate b.json
+compare-classification was replaced by `eval-platform classification compare`, which needs the task declared: --task binary|multiclass --classes A,B[,...] and, for a binary task, --positive (DR-0032).
+exit 2

@@ -1,0 +1,10 @@
+$ uv run pytest -q --ignore tests/test_calibration.py   # the next slice's untracked test file
+1135 passed in 76.79s (0:01:16)
+$ uv run pytest tests/test_invariance.py -q
+21 passed in 13.82s
+$ uv run ruff check .
+All checks passed!
+$ uv run ruff format --check .
+364 files already formatted
+$ uv run pyright $(git ls-files '*.py')
+0 errors, 0 warnings, 0 informations

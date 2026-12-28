@@ -1,0 +1,24 @@
+# Kind: threshold. A numeric score clears a stated cut-off.
+# Reference evidence: metadata.threshold on the unit in metadata.unit, set before results.
+# The assertion reads the cut-off from metadata, so it is stated once. The score is the word count.
+# Analysis: evalid compare (pass/fail against the fixed cut-off).
+description: Threshold starter (synthetic)
+prompts:
+  - "Rewrite for a general reader: {{text}}"
+providers:
+  - echo
+tests:
+  - vars:
+      text: The aforementioned remuneration shall be disbursed forthwith.
+    assert:
+      - type: javascript
+        value: |
+          const words = output.trim().split(/\s+/).length;
+          const limit = context.test.metadata.threshold;
+          return { pass: words <= limit, score: words, reason: `${words} words (limit ${limit})` };
+    metadata:
+      case_id: plain-language-length
+      eval_kind: threshold
+      threshold: 12
+      unit: words in the rewrite (at most)
+      error_cost_profile: balanced

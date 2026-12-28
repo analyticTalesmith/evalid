@@ -1,0 +1,10 @@
+$ uv run pytest -q
+1231 passed in 103.39s (0:01:43)
+$ uv run pytest tests/test_means.py tests/test_means_example.py -q
+46 passed in 10.25s
+$ uv run ruff check .
+All checks passed!
+$ uv run ruff format --check .
+394 files already formatted
+$ uv run pyright
+0 errors, 0 warnings, 0 informations

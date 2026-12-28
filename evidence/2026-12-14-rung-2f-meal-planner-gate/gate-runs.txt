@@ -1,0 +1,26 @@
+# Report: <path> lines removed (local paths).
+$ eval-platform gate --config examples/consumers/meal-planner/eval-gate.toml
+Gate: blocked.
+Gate meal-planner-constraints: verdict regressed. The 95% interval lies entirely below no change: the data indicate the candidate is worse.
+exit 1
+
+$ eval-platform gate --config examples/consumers/meal-planner/gates/bad-quality.toml
+Gate meal-planner-bad-quality: verdict improved. The 95% interval lies entirely above no change: the data indicate the candidate is better.
+exit 0
+
+$ eval-platform gate --config examples/consumers/meal-planner/gates/bad-pooled.toml
+Gate meal-planner-bad-pooled: verdict non_inferior. The 95% interval rules out a decline larger than the predeclared margin of 2.0 percentage points: the candidate is not worse by more than the margin.
+exit 0
+
+$ eval-platform gate --config examples/consumers/meal-planner/gates/fixed-constraints.toml
+Gate meal-planner-fixed-constraints: verdict non_inferior. The 95% interval rules out a decline larger than the predeclared margin of 2.0 percentage points: the candidate is not worse by more than the margin.
+exit 0
+
+$ eval-platform gate --config examples/consumers/meal-planner/gates/fixed-quality.toml
+Gate meal-planner-fixed-quality: verdict improved. The 95% interval lies entirely above no change: the data indicate the candidate is better.
+exit 0
+
+$ eval-platform kinds check --run examples/consumers/meal-planner/evals/bad-all.json
+exact: 120 cases. Analysis: eval-platform compare; eval-platform gate.
+constraint: 200 cases. Analysis: eval-platform compare (zero-failure bound); eval-platform plan zero-failure.
+This run mixes evaluation kinds; analyze each kind separately rather than pooling them into one pass rate.

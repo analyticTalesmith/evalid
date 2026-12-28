@@ -1,0 +1,14 @@
+$ uv run pytest -q
+601 passed
+$ uv run pytest tests/test_labelling.py tests/test_labelling_api.py -q
+35 passed
+$ uv run ruff check .
+All checks passed!
+$ uv run ruff format --check .
+252 files already formatted
+$ uv run pyright
+0 errors, 0 warnings, 0 informations
+$ npm run build --prefix labelling-ui (tsc --noEmit strict, then vite build)
+✓ built in 121ms
+$ npm audit --prefix labelling-ui
+found 0 vulnerabilities

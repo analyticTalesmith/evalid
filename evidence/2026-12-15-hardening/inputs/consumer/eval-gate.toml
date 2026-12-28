@@ -1,0 +1,7 @@
+name = "demo & echo GATE-NAME-INJECTION ![n](https://attacker.example/n.png)"
+[gate]
+baseline = "evals/b.json"
+candidate = "evals/c.json"
+report = "../../../../../../escaped/outside-consumer.md"
+summary = "out/s.json"
+margin = 0.05

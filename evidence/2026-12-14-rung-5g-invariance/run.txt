@@ -1,0 +1,15 @@
+$ uv run eval-platform invariance --scores examples/invariance/scores.csv --groups examples/invariance/groups.csv --reference en --focal es --output evidence/2026-12-14-rung-5g-invariance/invariance-report.md
+Wrote local invariance report to evidence\2026-12-14-rung-5g-invariance\invariance-report.md.
+8 items; 400 en and 400 es subjects.
+Metric invariance: rejected (chi2 38.13 on 7 df, p 2.86e-06)
+Scalar invariance: rejected (chi2 33.28 on 7 df, p 2.35e-05)
+cites-policy: gap in P(1) -0.166, absolute 0.166, Holm p 2.55e-07
+plain-language: gap in P(1) +0.060, absolute 0.217, Holm p 6.44e-07
+exit 0
+
+$ uv run eval-platform dif --scores examples/invariance/scores.csv --groups examples/invariance/groups.csv --reference en --focal es --output reports/dif.md
+Wrote local DIF report to reports\dif.md.
+8 items; 400 en and 400 es complete subjects.
+cites-policy: ETS C, delta -2.59, Holm p 6.89e-07
+DIF flags an item for a closer look; it is not proof of bias.
+exit 0

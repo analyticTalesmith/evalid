@@ -1,0 +1,8 @@
+Wrote local position probe report (path omitted).
+42 of 80 pairs consistent across orders; 25 followed the first slot, 3 the second.
+Wrote local verbosity probe report (path omitted).
+padded higher on 19, same on 37, lower on 4 of 60 items; shift +0.267 [+0.090, +0.444]
+Wrote local self-preference probe report (path omitted).
+self-preference +0.287 [-0.054, +0.629]
+Wrote local central-tendency probe report (path omitted).
+SD ratio 0.664 [0.571, 0.772]; mean shift +0.283 [+0.126, +0.441]

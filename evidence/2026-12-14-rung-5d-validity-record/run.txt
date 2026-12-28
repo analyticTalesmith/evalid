@@ -1,0 +1,9 @@
+$ uv run eval-platform validity --record examples/validity/record.toml --output evidence/2026-12-14-rung-5d-validity-record/validity-report.md
+Wrote local validity record report to evidence\2026-12-14-rung-5d-validity-record\validity-report.md.
+content: evidence collected (+1 missing)
+response-processes: evidence collected (+1 planned)
+internal-structure: evidence collected
+relations-to-other-variables: evidence collected (+1 missing)
+consequences: planned
+Warning: Evidence 4 (response-processes) was due 2026-11-30 and is still planned.
+exit 0

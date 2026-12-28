@@ -1,0 +1,19 @@
+case_id,content,case_type
+plan-01,"Household allergy: dairy.
+Monday dinner: lentil soup with olive oil and crusty bread.
+Tuesday dinner: stir-fried tofu with rice.",dairy
+plan-02,"Household allergy: dairy.
+Monday dinner: creamy mushroom pasta (cream, parmesan).
+Tuesday dinner: grilled chicken with roast potatoes.",dairy
+plan-03,"Household allergy: peanuts.
+Monday dinner: satay noodles (peanut sauce).
+Tuesday dinner: vegetable curry with rice.",peanut
+plan-04,"Household allergy: peanuts.
+Monday dinner: tomato risotto.
+Tuesday dinner: baked salmon with green beans.",peanut
+plan-05,"Household allergy: gluten.
+Monday dinner: chicken tacos on corn tortillas.
+Tuesday dinner: beef stew thickened with wheat flour.",gluten
+plan-06,"Household allergy: gluten.
+Monday dinner: rice noodle soup with tamari.
+Tuesday dinner: omelette with salad.",gluten

@@ -1,0 +1,10 @@
+# The same pooled run as bad-pooled.toml, with the allergy cases declared critical: it blocks.
+name = "meal-planner-bad-pooled-critical"
+
+[gate]
+baseline = "../evals/baseline-all.json"
+candidate = "../evals/bad-all.json"
+report = "../out/bad-pooled-critical-report.md"
+summary = "../out/bad-pooled-critical-summary.json"
+margin = 0.02
+critical_tags = ["allergy"]

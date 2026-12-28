@@ -1,0 +1,17 @@
+unit_id,group,outcome
+pilot-baseline-000,baseline,wrong-answer
+pilot-baseline-001,baseline,wrong-answer
+pilot-baseline-002,baseline,resolved
+pilot-baseline-003,baseline,wrong-answer
+pilot-baseline-004,baseline,resolved
+pilot-baseline-005,baseline,refused
+pilot-baseline-006,baseline,wrong-answer
+pilot-baseline-007,baseline,resolved
+pilot-terse-000,terse,wrong-answer
+pilot-terse-001,terse,resolved
+pilot-terse-002,terse,refused
+pilot-terse-003,terse,wrong-answer
+pilot-terse-004,terse,wrong-answer
+pilot-terse-005,terse,wrong-answer
+pilot-terse-006,terse,resolved
+pilot-terse-007,terse,resolved

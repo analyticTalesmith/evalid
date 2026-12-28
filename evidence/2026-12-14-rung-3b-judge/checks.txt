@@ -1,0 +1,10 @@
+$ uv run pytest -q
+539 passed
+$ uv run pytest tests/test_judge.py tests/test_judge_cli.py -q
+28 passed
+$ uv run ruff check .
+All checks passed!
+$ uv run ruff format --check .
+234 files already formatted
+$ uv run pyright
+0 errors, 0 warnings, 0 informations

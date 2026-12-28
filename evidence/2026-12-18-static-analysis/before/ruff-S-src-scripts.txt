@@ -1,0 +1,25 @@
+scripts/smoke_wheel.py:28:14: S603 `subprocess` call: check for execution of untrusted input
+scripts/smoke_wheel.py:66:9: S607 Starting a process with a partial executable path
+src/eval_platform/adapters/markdown_classification_report.py:438:9: S101 Use of `assert` detected
+src/eval_platform/adapters/markdown_classification_report.py:465:9: S101 Use of `assert` detected
+src/eval_platform/adapters/promptfoo_json.py:180:21: S101 Use of `assert` detected
+src/eval_platform/adapters/promptfoo_runner.py:25:25: S603 `subprocess` call: check for execution of untrusted input
+src/eval_platform/adapters/text_advice.py:22:5: S101 Use of `assert` detected
+src/eval_platform/application/labelling.py:106:9: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+src/eval_platform/ollama.py:34:19: S310 Audit URL open for permitted schemes. Allowing use of `file:` or custom schemes is often unexpected.
+src/eval_platform/ollama.py:41:18: S310 Audit URL open for permitted schemes. Allowing use of `file:` or custom schemes is often unexpected.
+src/eval_platform/statistics/agreement.py:376:11: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+src/eval_platform/statistics/bias.py:133:5: S101 Use of `assert` detected
+src/eval_platform/statistics/bias.py:174:9: S101 Use of `assert` detected
+src/eval_platform/statistics/bias.py:268:5: S101 Use of `assert` detected
+src/eval_platform/statistics/bias.py:328:5: S101 Use of `assert` detected
+src/eval_platform/statistics/bias.py:335:9: S101 Use of `assert` detected
+src/eval_platform/statistics/categorical.py:181:11: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+src/eval_platform/statistics/generalizability.py:253:11: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+src/eval_platform/statistics/invariance.py:340:5: S101 Use of `assert` detected
+src/eval_platform/statistics/invariance.py:399:9: S101 Use of `assert` detected
+src/eval_platform/statistics/invariance.py:456:9: S101 Use of `assert` detected
+src/eval_platform/statistics/judge.py:241:5: S101 Use of `assert` detected
+src/eval_platform/statistics/judge.py:342:5: S101 Use of `assert` detected
+src/eval_platform/statistics/paired.py:53:11: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+Found 3006 errors.

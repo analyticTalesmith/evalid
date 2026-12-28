@@ -1,0 +1,10 @@
+$ uv run --offline pytest -q
+................................                                         [100%]
+32 passed in 1.27s
+
+$ uv run --offline ruff check .
+All checks passed!
+$ uv run --offline ruff format --check .
+110 files already formatted
+$ uv run --offline pyright
+0 errors, 0 warnings, 0 informations

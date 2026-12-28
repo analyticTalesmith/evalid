@@ -1,0 +1,26 @@
+# Kind: pairwise. One output is preferred over another on a stated criterion.
+# Reference evidence: the criterion in metadata.comparison. Unit: win, loss or tie.
+# select-best picks one winner and never swaps positions or returns a tie: control order effects
+# yourself (run again with the prompts swapped). Preferences are not assumed transitive.
+# The judge provider here is a placeholder; private data goes only to local models.
+description: Pairwise-preference starter (synthetic)
+prompts:
+  - "Answer briefly: {{question}}"
+  - "Answer in detail: {{question}}"
+providers:
+  - echo
+defaultTest:
+  options:
+    provider: ollama:chat:llama3.2
+tests:
+  - vars:
+      question: How do I reset my password?
+    assert:
+      - type: select-best
+        value: "Choose the answer a hurried user could follow fastest."
+    metadata:
+      case_id: password-reset-helpfulness
+      eval_kind: pairwise
+      comparison: easier for a hurried user to follow
+      deterministic_gap: Ease of following is a reader judgment; no string or schema rule ranks it.
+      error_cost_profile: ranked-not-gated

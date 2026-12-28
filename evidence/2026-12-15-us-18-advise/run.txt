@@ -1,0 +1,73 @@
+$ uv run eval-platform advise --question compare --outcome pass-fail --grouping versions --groups 2 --same-cases yes --repeats none
+Recommended: Paired pass/fail comparison (exact McNemar test and a paired pass-rate interval)
+Run: eval-platform compare --baseline BASELINE.json --candidate CANDIDATE.json [--margin 0.05]
+Why: Both versions answered the same cases, so each case is its own control: only the cases where the versions disagree carry evidence about a difference. The paired analysis uses that, and is more sensitive than comparing two separate pass rates.
+Stories: US-01, US-15
+Assumes:
+  - The cases are matched by case_id in both exports.
+  - Cases are independent of each other: no two come from one conversation, user or document.
+  - If you declare a margin (--margin), declare it before looking at the results.
+Would change the recommendation:
+  - If each case falls in one of several categories (for example resolved, escalated, refused): Categorical outcomes on the same cases (not supported yet)
+  - If each case has a number (a score, latency, cost or rating): Paired comparison of means (paired t-test, Hedges' g)
+  - If the groups are subgroups of the cases in one run (for example user segments or languages): Subgroup disparity (pass rates against a reference subgroup, four-fifths screen)
+  - If the groups are variants of the same cases that differ only in one attribute: Counterfactual fairness (paired variants that change one attribute)
+  - If three or more groups are compared: Pass/fail on the same cases in three or more versions (not supported yet)
+  - If each group has its own cases: Independent comparison of pass rates (chi-squared or exact test)
+  - If each case was run several times (promptfoo --repeat): Paired pass/fail comparison with repeated runs (case-level bootstrap)
+  - If several cases come from one source (a user, conversation or document): Clustered cases (not supported yet)
+exit 0
+
+$ uv run eval-platform advise --question compare --outcome number --groups 2
+More information is needed before an analysis can be recommended; no default is assumed. Answer:
+  --same-cases: Were the same cases measured in every group?
+      --same-cases yes  if the same cases were measured in every group
+      --same-cases no  if each group has its own cases
+  --repeats: Does each case have one independent result?
+      --repeats none  if each case has one result and the cases are independent of each other
+      --repeats runs  if each case was run several times (promptfoo --repeat)
+      --repeats clusters  if several cases come from one source (a user, conversation or document)
+exit 0
+
+$ uv run eval-platform advise --question classifier --prediction labels --focus errors --versions 2 --repeats none
+Recommended: Classification errors of two versions (confusion matrix, signal detection)
+Run: eval-platform compare-classification --baseline BASELINE.json --candidate CANDIDATE.json
+Why: With labels, the evidence is the confusion matrix: hits, misses, false alarms and correct rejections for each class. Sensitivity, false-alarm rate, specificity, precision and F1 show which error changed; d-prime and criterion c separate how well the classes are told apart from a tendency to say yes.
+Stories: US-06
+Assumes:
+  - Each case has a reference label (metadata.actual_label) and one predicted label.
+  - Precision depends on how common each class is in the suite.
+  - Cases are independent of each other: no two come from one conversation, user or document.
+Would change the recommendation:
+  - If it outputs a score where higher means more likely positive, but not a probability: Two versions of a scored classifier (not supported yet)
+  - If it outputs a probability that the case is positive: Two versions of a probabilistic classifier (not supported yet)
+  - If you want to know how well it ranks positives above negatives: Ranking, thresholds or calibration from labels (not possible)
+  - If you are evaluating one classifier: Classification errors of one classifier (not supported yet)
+  - If each case was run several times (promptfoo --repeat): Several runs per case, or clustered cases, for a classifier (not supported yet)
+exit 0
+
+$ uv run eval-platform advise --question classifier --prediction scores --focus calibration
+Not possible with this design: Calibration of scores that are not probabilities
+Why: Calibration asks whether a probability matches observed frequencies, so it needs probabilities. A score only orders cases: check its ranking (--focus ranking) or choose a threshold (--focus threshold).
+Instead: Use the score's ranking (`eval-platform roc`) or a threshold (`eval-platform threshold`). Turning scores into probabilities (recalibration) is ticketed.
+Stories: US-07, US-41
+Would change the recommendation:
+  - If the classifier outputs a label: Ranking, thresholds or calibration from labels (not possible)
+  - If it outputs a probability that the case is positive: Probability calibration (Brier score, log loss, calibration curve and slope), depending on --versions, --repeats
+  - If you want to see which mistakes it makes: hits, misses, false alarms and correct rejections: A cut-off by error-cost profile (misses and false alarms at each threshold), depending on --versions, --repeats
+  - If you want to know how well it ranks positives above negatives: Ranking quality (ROC AUC with a DeLong interval, average precision), depending on --versions, --repeats
+exit 0
+
+$ uv run eval-platform advise --question compare --outcome pass-fail --grouping counterfactual --repeats clusters
+Not supported yet: Clustered cases
+Why: Cases that share a source (a user, conversation or document) are not independent, so treating them as independent overstates the evidence. Methods that model clustering are not available yet.
+What you can do now: Summarise each cluster into one number: its pass rate, its mean, or (for categories) the share of its cases in the category of interest. Then compare clusters as the units, by design. If the same clusters appear in every group: `eval-platform means --design paired` (for three or more groups, each against a baseline, adjusted with Holm's method); never `anova`, which assumes separate clusters. If each group has its own clusters: `eval-platform means --design independent` for two groups, `eval-platform anova` for more.
+Would change the recommendation:
+  - If each case has one result and the cases are independent of each other: Counterfactual fairness (paired variants that change one attribute)
+  - If each case was run several times (promptfoo --repeat): Several runs per case for this comparison (not supported yet)
+exit 0
+
+$ uv run eval-platform advise --question compare --groups 1
+eval-platform: --groups is the number of groups compared: 2 or more.
+exit 2
+

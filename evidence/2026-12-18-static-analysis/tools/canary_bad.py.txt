@@ -1,0 +1,15 @@
+import pickle
+import subprocess
+import urllib.request
+
+import yaml
+
+
+def run(user: str) -> None:
+    subprocess.run(f"echo {user}", shell=True)
+    eval(user)
+    pickle.loads(user.encode())
+    yaml.load(user)
+    urllib.request.urlopen(user)
+    password = "hunter2-real"
+    assert user, "validated"

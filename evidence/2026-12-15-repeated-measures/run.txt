@@ -1,0 +1,38 @@
+$ uv run eval-platform repeated-measures --promptfoo opus-5-5=examples/repeated-measures/opus-5-5.json --promptfoo opus-5-6=examples/repeated-measures/opus-5-6.json --promptfoo vendor-x=examples/repeated-measures/vendor-x.json --promptfoo llama-local=examples/repeated-measures/llama-local.json --file-factor model --factor model --outcome pass-fail --reference opus-5-5 --output evidence/2026-12-15-repeated-measures/models-pass.md
+Wrote local repeated-measures report to evidence\2026-12-15-repeated-measures\models-pass.md.
+pass rate: 118 complete cases under 4 levels of model; left out: error rows: 2; cases missing a condition: 2.
+Cochran's Q 50.629 on 3 df, p 5.87e-11
+opus-5-6 - opus-5-5: +0.05932 [-0.02839, +0.1466], Holm p 0.496 (no difference detected)
+vendor-x - opus-5-5: -0.02542 [-0.1157, +0.06532], Holm p 0.711 (no difference detected)
+llama-local - opus-5-5: -0.2712 [-0.3602, -0.1737], Holm p 5.57e-07 (difference detected)
+exit 0
+
+$ uv run eval-platform repeated-measures --data examples/repeated-measures/quality.csv --factor model --outcome number --metric rubric score --reference opus-5-5 --better higher --margin 0.02 --output evidence/2026-12-15-repeated-measures/models-score.md
+Wrote local repeated-measures report to evidence\2026-12-15-repeated-measures\models-score.md.
+rubric score: 120 complete cases under 4 levels of model; left out: none.
+RM ANOVA F 58.335 on 3 and 357 df, Greenhouse-Geisser p 3.92e-30 (epsilon 0.979); generalized eta squared 0.102
+Friedman chi-squared 98.463 on 3 df, p 3.33e-21; Kendall's W 0.274
+opus-5-6 - opus-5-5: +0.0091 [-0.01073, +0.02893], Holm p 0.365 (no difference detected)
+vendor-x - opus-5-5: -0.02302 [-0.04216, -0.003877], Holm p 0.0377 (difference detected)
+llama-local - opus-5-5: -0.1118 [-0.1325, -0.09122], Holm p 9.65e-19 (difference detected)
+exit 0
+
+$ uv run eval-platform repeated-measures --data examples/interaction/scores.csv --factor model --factor asset --reference no-skill --outcome number --metric rubric score --better higher --output evidence/2026-12-15-repeated-measures/skill-by-model.md
+Wrote local two-factor report to evidence\2026-12-15-repeated-measures\skill-by-model.md.
+rubric score: 100 complete cases; model x asset interaction F 6.834, Greenhouse-Geisser p 0.0103 (detected)
+asset effect on opus-5-5: +0.06927 [+0.05229, +0.08625], Holm p 3.03e-12 (difference detected)
+asset effect on opus-5-6: +0.03162 [+0.00918, +0.05406], Holm p 0.00622 (difference detected)
+exit 0
+
+$ uv run eval-platform repeated-measures --promptfoo first=examples/repeated-measures/opus-5-5.json --promptfoo second=examples/repeated-measures/opus-5-5.json --file-factor model --factor provider --outcome pass-fail --output x.md
+eval-platform: 'model' in opus-5-5 vs opus-5-5 takes 2 values ('first', 'second') for case 'support-000' under gateway:opus-5-5, but is not a declared factor, so those results would be pooled (DR-0034). Declare it with --factor model if every case ran under each of its values, or filter the input to one value.
+exit 2
+
+$ uv run eval-platform repeated-measures --promptfoo examples/repeated-measures/opus-5-5.json --file-factor model --factor model --outcome pass-fail --output x.md
+eval-platform: --file-factor model needs two or more exports, each given as LEVEL=PATH.
+exit 2
+
+$ uv run eval-platform repeated-measures --data examples/repeated-measures/quality.csv --factor model --outcome pass-fail --better lower --output x.md
+eval-platform: For a pass rate, higher is better; --better cannot reverse it.
+exit 2
+

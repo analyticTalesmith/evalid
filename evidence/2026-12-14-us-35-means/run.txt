@@ -1,0 +1,27 @@
+$ uv run eval-platform means --baseline examples/means/baseline.json --candidate examples/means/candidate.json --metric score --output evidence/2026-12-14-us-35-means/score-report.md
+Wrote local mean comparison report to evidence\2026-12-14-us-35-means\score-report.md.
+score: 59 pairs analysed; left out: error rows: 1; values left without a pair: 1.
+paired t-test: candidate - baseline = 0.04385 [0.01458, 0.07311], t 2.999, df 58, p 0.00398
+Hedges' g 0.385 [0.122, 0.645]
+exit 0
+
+$ uv run eval-platform means --baseline examples/means/baseline.json --candidate examples/means/candidate.json --metric latency --output evidence/2026-12-14-us-35-means/latency-report.md
+Wrote local mean comparison report to evidence\2026-12-14-us-35-means\latency-report.md.
+latency (ms): 56 pairs analysed; left out: cached responses: 3; error rows: 1; values left without a pair: 4.
+paired t-test: candidate - baseline = 248.9 [10.19, 487.6], t 2.090, df 55, p 0.0413
+Hedges' g 0.275 [0.011, 0.538]
+Warning: Group 'baseline' is skewed (skewness +1.80): its mean is pulled by the long tail, as latency and cost often are, so a difference in means may come from a few extreme cases; compare the medians in the table. The test itself relies on the differences. A median or rank-based comparison is ticketed.
+Warning: Group 'candidate' is skewed (skewness +1.54): its mean is pulled by the long tail, as latency and cost often are, so a difference in means may come from a few extreme cases; compare the medians in the table. The test itself relies on the differences. A median or rank-based comparison is ticketed.
+exit 0
+
+$ uv run eval-platform means --data examples/means/ratings.csv --group new-users --group returning-users --design independent --metric "helpfulness rating" --output evidence/2026-12-14-us-35-means/ratings-report.md
+Wrote local mean comparison report to evidence\2026-12-14-us-35-means\ratings-report.md.
+helpfulness rating: 85 units analysed; left out: none.
+Welch's t-test: returning-users - new-users = 0.08889 [-0.3702, 0.548], t 0.385, df 82.99, p 0.701
+Hedges' g 0.082 [-0.340, 0.504]
+Warning: The values are whole numbers on what looks like a rating scale of 5 levels: a mean difference treats every step as equal. A rank-based test is ticketed.
+exit 0
+
+$ uv run eval-platform means --data examples/means/ratings.csv --group new-users --group returning-users
+eval-platform: Declare --design paired (each unit measured in both groups) or --design independent (each unit in one group).
+exit 2

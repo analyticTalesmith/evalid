@@ -1,0 +1,4 @@
+1526 passed, 3 skipped in 115.30s (0:01:55)
+All checks passed!
+477 files already formatted
+0 errors, 0 warnings, 0 informations

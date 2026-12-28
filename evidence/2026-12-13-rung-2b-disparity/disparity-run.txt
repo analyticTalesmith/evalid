@@ -1,0 +1,5 @@
+$ eval-platform disparity --run examples/fairness/dialect-groups.json --attribute dialect --reference group-a
+Wrote local disparity report to dialect-groups-report.md.
+group-b: four-fifths screen below_four_fifths; Holm-adjusted p = 1.76e-05.
+group-c: four-fifths screen cleared; Holm-adjusted p = 1.76e-05.
+group-d: four-fifths screen under_powered; Holm-adjusted p = 1.

@@ -1,0 +1,11 @@
+$ uv run python -m pytest -q -p no:cacheprovider
+1481 passed in 118.88s (0:01:58)
+
+$ uv run ruff check .
+All checks passed!
+
+$ uv run ruff format --check .
+466 files already formatted
+
+$ uv run python -m pyright
+0 errors, 0 warnings, 0 informations

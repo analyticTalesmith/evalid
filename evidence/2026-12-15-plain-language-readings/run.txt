@@ -1,0 +1,42 @@
+$ uv run eval-platform categorical --data examples/categorical/tickets.csv --group baseline --group terse --group friendly --output evidence/2026-12-15-plain-language-readings/categorical.md
+Wrote local categorical report to evidence\2026-12-15-plain-language-readings\categorical.md.
+3 groups, 4 outcomes, 600 units (0 in other groups left out).
+Pearson chi-square 16.06, df 6, p 0.0135
+Cramer's V 0.116 [0.075, 0.172]
+exit 0
+
+$ uv run eval-platform categorical --data examples/categorical/pilot.csv --group baseline --group terse --output evidence/2026-12-15-plain-language-readings/categorical-pilot.md
+Wrote local categorical report to evidence\2026-12-15-plain-language-readings\categorical-pilot.md.
+2 groups, 3 outcomes, 16 units (0 in other groups left out).
+Fisher-Freeman-Halton exact (expected counts too sparse for chi-square: 6 of 6 below 5), p 1
+Cramer's V 0.000 [0.000, 0.354]
+exit 0
+
+$ uv run eval-platform anova --data examples/anova/scores.csv --group baseline --group friendly --group structured --group terse --metric quality score --output evidence/2026-12-15-plain-language-readings/anova.md
+Wrote local multi-group mean comparison report to evidence\2026-12-15-plain-language-readings\anova.md.
+quality score: 200 units in 4 groups analysed; left out: rows in other groups: 12.
+Welch's ANOVA: F 8.242 on 3 and 104.2 df, p 5.67e-05
+eta squared 0.192, 90% interval [0.077, 0.290]; this test does not say which groups differ.
+exit 0
+
+$ uv run eval-platform classification report --run examples/classification/router-open-set.json --task multiclass --classes billing,technical,sales,legal --reject-label human --unknown-label out-of-scope --output evidence/2026-12-15-plain-language-readings/router-open-set.md
+Accuracy: 215 of 280 (76.8%); kappa 0.703; MCC 0.710; invalid predictions 9; run errors 0.
+Report: evidence\2026-12-15-plain-language-readings\router-open-set.md
+exit 0
+
+$ uv run eval-platform classification compare --baseline examples/classification/router-baseline.json --candidate examples/classification/router-candidate.json --task multiclass --classes billing,technical,sales,legal --output evidence/2026-12-15-plain-language-readings/router-compare.md
+Accuracy: baseline 85.0%, candidate 89.6% on 240 cases; difference +4.6% [+1.8%, +7.8%]; exact McNemar p = 0.0009766.
+Verdict: improved. The 95% interval lies entirely above no change: the data indicate the candidate is better.
+Report: evidence\2026-12-15-plain-language-readings\router-compare.md
+exit 0
+
+$ uv run eval-platform classification compare --baseline examples/classification/router-candidate.json --candidate examples/classification/router-baseline.json --task multiclass --classes billing,technical,sales,legal --margin 0.10 --output evidence/2026-12-15-plain-language-readings/router-reversed-margin.md
+Accuracy: baseline 89.6%, candidate 85.0% on 240 cases; difference -4.6% [-7.8%, -1.8%]; exact McNemar p = 0.0009766.
+Verdict: non_inferior. The 95% interval rules out a decline larger than the predeclared margin of 10.0 percentage points: the candidate is not worse by more than the margin. The interval also excludes no change, which indicates a decline, but one smaller than the margin you said would matter.
+Report: evidence\2026-12-15-plain-language-readings\router-reversed-margin.md
+exit 0
+
+$ uv run eval-platform classification compare --baseline examples/classification/router-candidate.json --candidate examples/classification/router-baseline.json --task multiclass --classes billing,technical,sales,legal --margin 5 --output x.md
+eval-platform: The margin must be a positive fraction below one, such as 0.05.
+exit 2
+

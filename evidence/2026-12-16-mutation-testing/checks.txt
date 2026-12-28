@@ -1,0 +1,35 @@
+Checks for the mutation-testing slice (DR-0041), 2026-12-16
+
+WSL 2 Ubuntu 26.04, Python 3.14.4, uv 0.13.15, at b6ae759
+  uv run python -m pytest -q -p no:cacheprovider
+    2058 passed in 90.60s (none skipped; includes the Hypothesis files and symlink tests)
+  uv run ruff check .                 All checks passed!
+  uv run ruff format --check .        498 files already formatted
+  uv run python -m pyright            0 errors, 0 warnings, 0 informations
+  uv lock --check                     Resolved 92 packages
+  uv run python scripts/smoke_wheel.py   All smoke checks passed
+
+  rm -rf mutants && uv run mutmut run --max-children 28   (full pass at b6ae759)
+    5188 mutants in 910 s: killed 4600, survived 552, timeout 36, no tests 0
+  python -X utf8 evidence/2026-12-16-mutation-testing/tools/verify.py mutmut-results.txt
+    rows checked: 639; problems: 0
+    (369 gap rows killed; the 2 Windows-only encoding gap rows survive on Linux as expected)
+
+Windows, encoding mutants applied by hand to src/ one at a time, at b6ae759's source
+  uv run python -m pytest tests/test_hardening_edge_cases.py -k utf8
+    12 of 12 mutants fail a test (AtomicFileStore.replace_all 19, 20, 23, 24;
+    GitHubActionsPublisher.publish 34, 36, 46, 48; write_report 8, 9, 11, 12);
+    source restored with git checkout and confirmed clean
+
+Windows 11, Python 3.14, uv 0.12.5, at b6ae759
+  uv run python -m pytest -q -p no:cacheprovider -p no:hypothesispytest
+      --ignore=tests/test_agreement.py --ignore=tests/test_corrected_rate.py
+      --ignore=tests/test_thresholds.py
+    1972 passed, 4 skipped in 112.22s
+    (Smart App Control blocks Hypothesis's compiled module on this machine; the
+    skips are symlink tests that need extra rights on Windows)
+  uv run ruff check .                 All checks passed!
+  uv run ruff format --check .        508 files already formatted
+  uv run python -m pyright            0 errors, 0 warnings, 0 informations
+  uv lock --check                     Resolved 92 packages
+  uv run python scripts/smoke_wheel.py   All smoke checks passed

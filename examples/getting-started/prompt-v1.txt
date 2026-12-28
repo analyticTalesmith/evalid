@@ -1,0 +1,4 @@
+Route this support ticket to one team: billing, technical, account or shipping.
+Reply with the team name only, in lowercase.
+
+Ticket: {{ticket}}

@@ -1,0 +1,4 @@
+$ eval-platform fairness --run examples/fairness/name-swap.json --reference name-a --margin 0.05
+Wrote local fairness report to name-swap-report.md.
+name-b: 6 of 80 pairs flipped; Holm-adjusted p = 1.
+name-c: 17 of 80 pairs flipped; Holm-adjusted p = 3.05e-05.

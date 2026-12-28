@@ -1,0 +1,15 @@
+$ uv run --offline eval-platform run
+Could not hash any files for command  uv run --offline --no-sync python -m eval_platform.eval_provider, caching will not be used
+✓ Eval complete (ID: eval-Ilg-2026-12-14T00:36:35)
+
+» View results: promptfoo view
+
+
+Results:
+  ✓ 2 passed (100%)
+  0 failed (0%)
+  0 errors (0%)
+Duration: 0s (concurrency: 4)
+
+Writing output to <repo>\evals\runs\latest.json
+Saved <repo>\evals\runs\latest.json. 2/2 evaluated cases passed; 0 provider/runtime errors.

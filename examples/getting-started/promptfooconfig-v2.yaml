@@ -1,0 +1,10 @@
+# Prompt v2 of the ticket router, on a local model. Only the prompt differs between versions.
+description: Ticket router, prompt v2
+prompts:
+  - file://prompt-v2.txt
+providers:
+  - id: ollama:chat:phi4-mini
+    config:
+      temperature: 0
+      seed: 7
+tests: file://cases.yaml

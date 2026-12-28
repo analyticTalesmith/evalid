@@ -1,0 +1,11 @@
+$ eval-platform gate --config examples/consumers/recipe-checks/eval-gate.toml
+Gate recipe-checks: verdict improved. The 95% interval lies entirely above no change: the data indicate the candidate is better.
+Report: examples\consumers\recipe-checks\out\gate-report.md
+exit code: 0
+
+$ eval-platform gate --config examples/consumers/support-triage/eval-gate.toml
+Gate: blocked.
+Gate support-triage: verdict regressed. The 95% interval lies entirely below no change: the data indicate the candidate is worse.
+Report: examples\consumers\support-triage\out\gate-report.md
+exit code: 1
+

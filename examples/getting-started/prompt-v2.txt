@@ -1,0 +1,9 @@
+Route the support ticket to exactly one team:
+- billing: charges, refunds, invoices, prices, payment methods
+- technical: bugs, errors, crashes, slow or broken features
+- account: login, passwords, profile, security, deleting or merging accounts
+- shipping: deliveries, tracking, damaged or missing parcels, returns
+
+Reply with the team name only, in lowercase.
+
+Ticket: {{ticket}}

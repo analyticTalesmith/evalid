@@ -1,0 +1,9 @@
+# The fixed change (rule restored) on the 200 cacao-allergy cases.
+name = "meal-planner-fixed-constraints"
+
+[gate]
+baseline = "../evals/baseline-constraints.json"
+candidate = "../evals/fixed-constraints.json"
+report = "../out/fixed-constraints-report.md"
+summary = "../out/fixed-constraints-summary.json"
+margin = 0.02

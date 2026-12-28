@@ -1,0 +1,33 @@
+$ uv run eval-platform gate --config evidence/2026-12-15-hardening/inputs/consumer/eval-gate.toml
+eval-platform: `report` in evidence\2026-12-15-hardening\inputs\consumer\eval-gate.toml must stay inside <repo> (the repository, or else the folder, that holds the config); '../../../../../../escaped/outside-consumer.md' resolves outside it.
+(exit 2)
+
+$ uv run eval-platform gate --config evidence/2026-12-15-hardening/inputs/consumer/eval-gate-bat.toml
+eval-platform: `report` in evidence\2026-12-15-hardening\inputs\consumer\eval-gate-bat.toml must be a .md file.
+(exit 2)
+
+$ uv run eval-platform gate --config evidence/2026-12-15-hardening/inputs/consumer/eval-gate-unc.toml
+eval-platform: `baseline` in evidence\2026-12-15-hardening\inputs\consumer\eval-gate-unc.toml must be a relative path; '//attacker.example/share/b.json' names a drive, a root or a network share.
+(exit 2)
+
+# A hard link to inputs/victim.txt was planted at out/.gate-report.md.partial
+$ uv run eval-platform gate --config evidence/2026-12-15-hardening/inputs/consumer/eval-gate-ok.toml
+Gate demo & echo GATE-NAME-INJECTION ![n](https://attacker.example/n.png): verdict non_inferior. The 95% interval rules out a decline larger than the predeclared margin of 5.0 percentage points: the candidate is not worse by more than the margin.
+Report: <repo>\evidence\2026-12-15-hardening\inputs\consumer\out\gate-report.md
+(exit 0)
+
+victim.txt afterwards: victim text, outside the gate's outputs
+
+$ uv run eval-platform compare --baseline evidence/2026-12-15-hardening/inputs/newline-case-id.json --candidate evidence/2026-12-15-hardening/inputs/newline-case-id.json --output evidence/2026-12-15-hardening/never-written.md
+eval-platform: Promptfoo result row 0 metadata.case_id must be a single-line label of at most 128 characters.
+(exit 2)
+
+$ uv run eval-platform compare --baseline evidence/2026-12-15-hardening/inputs/hostile-baseline.json --candidate evidence/2026-12-15-hardening/inputs/hostile-candidate.json --output evidence/2026-12-15-hardening/hostile-compare.md
+Wrote local report to evidence\2026-12-15-hardening\hostile-compare.md.
+Verdict: regressed. The 95% interval lies entirely below no change: the data indicate the candidate is worse.
+(exit 0)
+
+$ uv run eval-platform compare --baseline evidence/2026-12-15-hardening/inputs/hostile-baseline.json --candidate evidence/2026-12-15-hardening/inputs/hostile-candidate.json --output evidence/2026-12-15-hardening/inputs/hostile-baseline.json
+eval-platform: --output evidence\2026-12-15-hardening\inputs\hostile-baseline.json is the same file as the input --baseline; choose another report path.
+(exit 2)
+

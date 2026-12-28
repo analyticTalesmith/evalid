@@ -1,0 +1,17 @@
+Promptfoo 0.127.0, echo provider, PROMPTFOO_DISABLE_TELEMETRY=1, outputs outside the repo.
+$ promptfoo eval -c evals/templates/exact.yaml -> exit 100
+$ eval-platform kinds check --run <exact export>
+exact: 1 case. Analysis: eval-platform compare; eval-platform gate.
+$ promptfoo eval -c evals/templates/constraint.yaml -> exit 100
+$ eval-platform kinds check --run <constraint export>
+constraint: 1 case. Analysis: eval-platform compare (zero-failure bound); eval-platform plan zero-failure.
+$ promptfoo eval -c evals/templates/threshold.yaml -> exit 0
+$ eval-platform kinds check --run <threshold export>
+threshold: 1 case. Analysis: eval-platform compare (pass/fail against the fixed cut-off). eval-platform threshold and roc apply only to scored classifiers whose cases carry metadata.actual_label; they propose cut-offs from results, which this kind does not.
+$ promptfoo eval -c evals/templates/construct.yaml -> exit 0
+$ eval-platform kinds check --run <construct export>
+construct: 1 case. Analysis: eval-platform compare (paired score difference between two runs). No single-run analysis yet; validity evidence is rung 3.
+$ promptfoo validate -c evals/templates/rubric.yaml (not run: needs a local Ollama judge)
+Configuration is valid.
+$ promptfoo validate -c evals/templates/pairwise.yaml (not run: needs a local Ollama judge)
+Configuration is valid.

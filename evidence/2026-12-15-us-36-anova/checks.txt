@@ -1,0 +1,10 @@
+$ uv run pytest -q
+1277 passed in 104.12s (0:01:44)
+$ uv run pytest tests/test_anova.py tests/test_anova_example.py -q
+46 passed in 5.85s
+$ uv run ruff check .
+All checks passed!
+$ uv run ruff format --check .
+407 files already formatted
+$ uv run pyright
+0 errors, 0 warnings, 0 informations

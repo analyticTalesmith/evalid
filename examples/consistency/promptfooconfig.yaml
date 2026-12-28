@@ -1,0 +1,20 @@
+# Does the routing guide in prompt v2 help every model, or only some? Prompt v1 (no guide) and
+# prompt v2 (guide) of the getting-started ticket router, on four local models, same 60 cases.
+description: Ticket router, prompt v1 and v2 on four local models
+prompts:
+  - file://../getting-started/prompt-v1.txt
+  - file://../getting-started/prompt-v2.txt
+providers:
+  - id: ollama:chat:phi4-mini
+    label: phi4-mini
+    config: {temperature: 0, seed: 7}
+  - id: ollama:chat:llama3.1:8b
+    label: llama3.1-8b
+    config: {temperature: 0, seed: 7}
+  - id: ollama:chat:qwen3-vl:4b-instruct
+    label: qwen3-vl-4b
+    config: {temperature: 0, seed: 7}
+  - id: ollama:chat:qwen3-vl:8b-instruct
+    label: qwen3-vl-8b
+    config: {temperature: 0, seed: 7}
+tests: file://../getting-started/cases.yaml

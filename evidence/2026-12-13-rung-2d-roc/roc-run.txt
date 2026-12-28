@@ -1,0 +1,2 @@
+Wrote local ROC report to evidence\2026-12-13-rung-2d-roc\cacao-roc.md.
+ROC AUC 0.988; average precision 0.973 (random ranking 0.358); 40 positive, 80 negative.

@@ -1,0 +1,1200 @@
+{
+ "version": 2,
+ "status": "success",
+ "eval": {
+  "eval_id": "7saa84eKHbdeV6CX8psvRA",
+  "run_id": "3s3nunPQL8noViNfKDSYoJ",
+  "created": "2026-12-22T16:31:32+00:00",
+  "task": "v2",
+  "task_id": "bCEbq5EcZhvRrzYDpXz4vG",
+  "task_version": 0,
+  "task_file": "task.py",
+  "task_display_name": "v2",
+  "task_registry_name": "v2",
+  "task_attribs": {},
+  "task_args": {},
+  "task_args_passed": {},
+  "dataset": {
+   "samples": 12,
+   "sample_ids": [
+    "case-01",
+    "case-02",
+    "case-03",
+    "case-04",
+    "case-05",
+    "case-06",
+    "case-07",
+    "case-08",
+    "case-09",
+    "case-10",
+    "case-11",
+    "case-12"
+   ],
+   "shuffled": false
+  },
+  "model": "mockllm/model",
+  "model_generate_config": {},
+  "model_args": {},
+  "config": {
+   "epochs": 1,
+   "fail_on_error": false,
+   "continue_on_fail": false,
+   "score_on_error": false,
+   "sandbox_cleanup": true,
+   "sandbox_prebuilt": false,
+   "log_samples": true,
+   "log_realtime": true,
+   "log_images": true,
+   "log_shared": 0,
+   "score_display": true
+  },
+  "packages": {
+   "inspect_ai": "0.3.298"
+  },
+  "scorers": [
+   {
+    "name": "match",
+    "options": {},
+    "metrics": [
+     {
+      "name": "inspect_ai/accuracy",
+      "options": {}
+     },
+     {
+      "name": "inspect_ai/stderr",
+      "options": {}
+     }
+    ],
+    "metadata": {}
+   },
+   {
+    "name": "length_ratio",
+    "options": {},
+    "metrics": [
+     {
+      "name": "inspect_ai/mean",
+      "options": {}
+     }
+    ],
+    "metadata": {}
+   }
+  ]
+ },
+ "plan": {
+  "name": "plan",
+  "steps": [
+   {
+    "solver": "fail_some",
+    "params": {},
+    "params_passed": {}
+   }
+  ],
+  "config": {}
+ },
+ "results": {
+  "total_samples": 12,
+  "completed_samples": 11,
+  "scores": [
+   {
+    "name": "match",
+    "scorer": "match",
+    "scored_samples": 11,
+    "unscored_samples": 0,
+    "params": {},
+    "metrics": {
+     "accuracy": {
+      "name": "accuracy",
+      "value": 0.9090909090909091,
+      "params": {}
+     },
+     "stderr": {
+      "name": "stderr",
+      "value": 0.09090909090909091,
+      "params": {}
+     }
+    }
+   },
+   {
+    "name": "length_ratio",
+    "scorer": "length_ratio",
+    "scored_samples": 11,
+    "unscored_samples": 0,
+    "params": {},
+    "metrics": {
+     "mean": {
+      "name": "mean",
+      "value": 0.9476545454545454,
+      "params": {}
+     }
+    }
+   }
+  ],
+  "headline": {
+   "scorer": "match",
+   "score": "match",
+   "metric": "accuracy"
+  }
+ },
+ "stats": {
+  "started_at": "2026-12-22T16:31:32+00:00",
+  "completed_at": "2026-12-22T16:31:32+00:00",
+  "model_usage": {
+   "mockllm/model": {
+    "input_tokens": 33,
+    "output_tokens": 363,
+    "total_tokens": 396
+   }
+  },
+  "role_usage": {},
+  "connection_limit_history": []
+ },
+ "invalidated": false,
+ "total_samples": 12,
+ "tags": [],
+ "metadata": {},
+ "samples": [
+  {
+   "id": "case-01",
+   "epoch": 1,
+   "input": "question 1",
+   "target": "Default output from mockllm/model",
+   "messages": [
+    {
+     "id": "9umb7cxBjUPn4j9Tbk7HYS",
+     "content": "question 1",
+     "source": "input",
+     "role": "user"
+    },
+    {
+     "id": "fPEwK2V9sk6J3793n4bGU7",
+     "content": "Default output from mockllm/model",
+     "source": "generate",
+     "role": "assistant",
+     "model": "mockllm"
+    }
+   ],
+   "output": {
+    "model": "mockllm",
+    "choices": [
+     {
+      "message": {
+       "id": "fPEwK2V9sk6J3793n4bGU7",
+       "content": "Default output from mockllm/model",
+       "source": "generate",
+       "role": "assistant",
+       "model": "mockllm"
+      },
+      "stop_reason": "stop"
+     }
+    ],
+    "completion": "Default output from mockllm/model",
+    "usage": {
+     "input_tokens": 3,
+     "output_tokens": 33,
+     "total_tokens": 36
+    },
+    "input_context_tokens": 3,
+    "time": 0.14397231407929212
+   },
+   "scores": {
+    "match": {
+     "value": "C",
+     "answer": "Default output from mockllm/model",
+     "explanation": "Default output from mockllm/model",
+     "history": []
+    },
+    "length_ratio": {
+     "value": 1.0,
+     "history": []
+    }
+   },
+   "metadata": {
+    "explode": false
+   },
+   "store": {},
+   "events": [],
+   "model_usage": {
+    "mockllm/model": {
+     "input_tokens": 3,
+     "output_tokens": 33,
+     "total_tokens": 36
+    }
+   },
+   "role_usage": {},
+   "started_at": "2026-12-22T16:31:32.642975+00:00",
+   "completed_at": "2026-12-22T16:31:32.920351+00:00",
+   "total_time": 0.277,
+   "working_time": 0.273,
+   "uuid": "DTS25T9msr2ndLfDs7bDrH",
+   "error_retries": [],
+   "attachments": {},
+   "events_data": null,
+   "turn_count": 1
+  },
+  {
+   "id": "case-02",
+   "epoch": 1,
+   "input": "question 2",
+   "target": "Default output from mockllm/model",
+   "messages": [
+    {
+     "id": "aatTGyhsA5PHJgQQGQGxz2",
+     "content": "question 2",
+     "source": "input",
+     "role": "user"
+    },
+    {
+     "id": "ZeZJobikJCMVzbQA5KE8cA",
+     "content": "Default output from mockllm/model",
+     "source": "generate",
+     "role": "assistant",
+     "model": "mockllm"
+    }
+   ],
+   "output": {
+    "model": "mockllm",
+    "choices": [
+     {
+      "message": {
+       "id": "ZeZJobikJCMVzbQA5KE8cA",
+       "content": "Default output from mockllm/model",
+       "source": "generate",
+       "role": "assistant",
+       "model": "mockllm"
+      },
+      "stop_reason": "stop"
+     }
+    ],
+    "completion": "Default output from mockllm/model",
+    "usage": {
+     "input_tokens": 3,
+     "output_tokens": 33,
+     "total_tokens": 36
+    },
+    "input_context_tokens": 3,
+    "time": 0.00013235502410680056
+   },
+   "scores": {
+    "match": {
+     "value": "C",
+     "answer": "Default output from mockllm/model",
+     "explanation": "Default output from mockllm/model",
+     "history": []
+    },
+    "length_ratio": {
+     "value": 1.0,
+     "history": []
+    }
+   },
+   "metadata": {
+    "explode": false
+   },
+   "store": {},
+   "events": [],
+   "model_usage": {
+    "mockllm/model": {
+     "input_tokens": 3,
+     "output_tokens": 33,
+     "total_tokens": 36
+    }
+   },
+   "role_usage": {},
+   "started_at": "2026-12-22T16:31:32.643873+00:00",
+   "completed_at": "2026-12-22T16:31:32.921326+00:00",
+   "total_time": 0.277,
+   "working_time": 0.047,
+   "uuid": "24tKSgfE3AdyJaqSMvj7yF",
+   "error_retries": [],
+   "attachments": {},
+   "events_data": null,
+   "turn_count": 1
+  },
+  {
+   "id": "case-03",
+   "epoch": 1,
+   "input": "question 3",
+   "target": "Default output from mockllm/model",
+   "messages": [
+    {
+     "id": "Fouunt3cxmpa6Fb8GoYZbW",
+     "content": "question 3",
+     "source": "input",
+     "role": "user"
+    },
+    {
+     "id": "BdBdvjZmVYchvKuwUi6YRx",
+     "content": "Default output from mockllm/model",
+     "source": "generate",
+     "role": "assistant",
+     "model": "mockllm"
+    }
+   ],
+   "output": {
+    "model": "mockllm",
+    "choices": [
+     {
+      "message": {
+       "id": "BdBdvjZmVYchvKuwUi6YRx",
+       "content": "Default output from mockllm/model",
+       "source": "generate",
+       "role": "assistant",
+       "model": "mockllm"
+      },
+      "stop_reason": "stop"
+     }
+    ],
+    "completion": "Default output from mockllm/model",
+    "usage": {
+     "input_tokens": 3,
+     "output_tokens": 33,
+     "total_tokens": 36
+    },
+    "input_context_tokens": 3,
+    "time": 7.162801921367645e-05
+   },
+   "scores": {
+    "match": {
+     "value": "C",
+     "answer": "Default output from mockllm/model",
+     "explanation": "Default output from mockllm/model",
+     "history": []
+    },
+    "length_ratio": {
+     "value": 1.0,
+     "history": []
+    }
+   },
+   "metadata": {
+    "explode": false
+   },
+   "store": {},
+   "events": [],
+   "model_usage": {
+    "mockllm/model": {
+     "input_tokens": 3,
+     "output_tokens": 33,
+     "total_tokens": 36
+    }
+   },
+   "role_usage": {},
+   "started_at": "2026-12-22T16:31:32.644852+00:00",
+   "completed_at": "2026-12-22T16:31:32.921955+00:00",
+   "total_time": 0.277,
+   "working_time": 0.045,
+   "uuid": "7aCWsCWFooVLN9zZkqokDq",
+   "error_retries": [],
+   "attachments": {},
+   "events_data": null,
+   "turn_count": 1
+  },
+  {
+   "id": "case-04",
+   "epoch": 1,
+   "input": "question 4",
+   "target": "Default output from mockllm/model",
+   "messages": [
+    {
+     "id": "DMGSh4q9NmckjRb99XDLDP",
+     "content": "question 4",
+     "source": "input",
+     "role": "user"
+    },
+    {
+     "id": "5JLDA2Lk8QbikWVg9gmaPq",
+     "content": "Default output from mockllm/model",
+     "source": "generate",
+     "role": "assistant",
+     "model": "mockllm"
+    }
+   ],
+   "output": {
+    "model": "mockllm",
+    "choices": [
+     {
+      "message": {
+       "id": "5JLDA2Lk8QbikWVg9gmaPq",
+       "content": "Default output from mockllm/model",
+       "source": "generate",
+       "role": "assistant",
+       "model": "mockllm"
+      },
+      "stop_reason": "stop"
+     }
+    ],
+    "completion": "Default output from mockllm/model",
+    "usage": {
+     "input_tokens": 3,
+     "output_tokens": 33,
+     "total_tokens": 36
+    },
+    "input_context_tokens": 3,
+    "time": 7.125793490558863e-05
+   },
+   "scores": {
+    "match": {
+     "value": "C",
+     "answer": "Default output from mockllm/model",
+     "explanation": "Default output from mockllm/model",
+     "history": []
+    },
+    "length_ratio": {
+     "value": 1.0,
+     "history": []
+    }
+   },
+   "metadata": {
+    "explode": false
+   },
+   "store": {},
+   "events": [],
+   "model_usage": {
+    "mockllm/model": {
+     "input_tokens": 3,
+     "output_tokens": 33,
+     "total_tokens": 36
+    }
+   },
+   "role_usage": {},
+   "started_at": "2026-12-22T16:31:32.645552+00:00",
+   "completed_at": "2026-12-22T16:31:32.922478+00:00",
+   "total_time": 0.277,
+   "working_time": 0.043,
+   "uuid": "GS76QU6kyVLNHGGc93PJjG",
+   "error_retries": [],
+   "attachments": {},
+   "events_data": null,
+   "turn_count": 1
+  },
+  {
+   "id": "case-05",
+   "epoch": 1,
+   "input": "question 5",
+   "target": "Default output from mockllm/model",
+   "messages": [
+    {
+     "id": "DMoferV5wMp4cHseHqU9ph",
+     "content": "question 5",
+     "source": "input",
+     "role": "user"
+    },
+    {
+     "id": "GennncLs4Wu6UKDJRKMVMC",
+     "content": "Default output from mockllm/model",
+     "source": "generate",
+     "role": "assistant",
+     "model": "mockllm"
+    }
+   ],
+   "output": {
+    "model": "mockllm",
+    "choices": [
+     {
+      "message": {
+       "id": "GennncLs4Wu6UKDJRKMVMC",
+       "content": "Default output from mockllm/model",
+       "source": "generate",
+       "role": "assistant",
+       "model": "mockllm"
+      },
+      "stop_reason": "stop"
+     }
+    ],
+    "completion": "Default output from mockllm/model",
+    "usage": {
+     "input_tokens": 3,
+     "output_tokens": 33,
+     "total_tokens": 36
+    },
+    "input_context_tokens": 3,
+    "time": 6.44440297037363e-05
+   },
+   "scores": {
+    "match": {
+     "value": "C",
+     "answer": "Default output from mockllm/model",
+     "explanation": "Default output from mockllm/model",
+     "history": []
+    },
+    "length_ratio": {
+     "value": 1.0,
+     "history": []
+    }
+   },
+   "metadata": {
+    "explode": false
+   },
+   "store": {},
+   "events": [],
+   "model_usage": {
+    "mockllm/model": {
+     "input_tokens": 3,
+     "output_tokens": 33,
+     "total_tokens": 36
+    }
+   },
+   "role_usage": {},
+   "started_at": "2026-12-22T16:31:32.646378+00:00",
+   "completed_at": "2026-12-22T16:31:32.922996+00:00",
+   "total_time": 0.277,
+   "working_time": 0.042,
+   "uuid": "4sqa6voSZkrpRbLEuYFvXR",
+   "error_retries": [],
+   "attachments": {},
+   "events_data": null,
+   "turn_count": 1
+  },
+  {
+   "id": "case-06",
+   "epoch": 1,
+   "input": "question 6",
+   "target": "something else",
+   "messages": [
+    {
+     "id": "b46Gna7M6PLKDURdHxXSgu",
+     "content": "question 6",
+     "source": "input",
+     "role": "user"
+    },
+    {
+     "id": "NyuTjdg9ocz3tcVzzKXuC7",
+     "content": "Default output from mockllm/model",
+     "source": "generate",
+     "role": "assistant",
+     "model": "mockllm"
+    }
+   ],
+   "output": {
+    "model": "mockllm",
+    "choices": [
+     {
+      "message": {
+       "id": "NyuTjdg9ocz3tcVzzKXuC7",
+       "content": "Default output from mockllm/model",
+       "source": "generate",
+       "role": "assistant",
+       "model": "mockllm"
+      },
+      "stop_reason": "stop"
+     }
+    ],
+    "completion": "Default output from mockllm/model",
+    "usage": {
+     "input_tokens": 3,
+     "output_tokens": 33,
+     "total_tokens": 36
+    },
+    "input_context_tokens": 3,
+    "time": 6.374309305101633e-05
+   },
+   "scores": {
+    "match": {
+     "value": "I",
+     "answer": "Default output from mockllm/model",
+     "explanation": "Default output from mockllm/model",
+     "history": []
+    },
+    "length_ratio": {
+     "value": 0.4242,
+     "history": []
+    }
+   },
+   "metadata": {
+    "explode": false
+   },
+   "store": {},
+   "events": [],
+   "model_usage": {
+    "mockllm/model": {
+     "input_tokens": 3,
+     "output_tokens": 33,
+     "total_tokens": 36
+    }
+   },
+   "role_usage": {},
+   "started_at": "2026-12-22T16:31:32.647060+00:00",
+   "completed_at": "2026-12-22T16:31:32.923464+00:00",
+   "total_time": 0.276,
+   "working_time": 0.041,
+   "uuid": "6stQJdAfyBbHBKBpFBGQey",
+   "error_retries": [],
+   "attachments": {},
+   "events_data": null,
+   "turn_count": 1
+  },
+  {
+   "id": "case-07",
+   "epoch": 1,
+   "input": "question 7",
+   "target": "Default output from mockllm/model",
+   "messages": [
+    {
+     "id": "W47fBNajbVeazwDDWiD2mV",
+     "content": "question 7",
+     "source": "input",
+     "role": "user"
+    },
+    {
+     "id": "6RbUC6Sv66j3LcGK8x5H77",
+     "content": "Default output from mockllm/model",
+     "source": "generate",
+     "role": "assistant",
+     "model": "mockllm"
+    }
+   ],
+   "output": {
+    "model": "mockllm",
+    "choices": [
+     {
+      "message": {
+       "id": "6RbUC6Sv66j3LcGK8x5H77",
+       "content": "Default output from mockllm/model",
+       "source": "generate",
+       "role": "assistant",
+       "model": "mockllm"
+      },
+      "stop_reason": "stop"
+     }
+    ],
+    "completion": "Default output from mockllm/model",
+    "usage": {
+     "input_tokens": 3,
+     "output_tokens": 33,
+     "total_tokens": 36
+    },
+    "input_context_tokens": 3,
+    "time": 7.674796506762505e-05
+   },
+   "scores": {
+    "match": {
+     "value": "C",
+     "answer": "Default output from mockllm/model",
+     "explanation": "Default output from mockllm/model",
+     "history": []
+    },
+    "length_ratio": {
+     "value": 1.0,
+     "history": []
+    }
+   },
+   "metadata": {
+    "explode": false
+   },
+   "store": {},
+   "events": [],
+   "model_usage": {
+    "mockllm/model": {
+     "input_tokens": 3,
+     "output_tokens": 33,
+     "total_tokens": 36
+    }
+   },
+   "role_usage": {},
+   "started_at": "2026-12-22T16:31:32.647705+00:00",
+   "completed_at": "2026-12-22T16:31:32.924002+00:00",
+   "total_time": 0.276,
+   "working_time": 0.039,
+   "uuid": "bbX65ckkGwv2tAWsEqEc2U",
+   "error_retries": [],
+   "attachments": {},
+   "events_data": null,
+   "turn_count": 1
+  },
+  {
+   "id": "case-08",
+   "epoch": 1,
+   "input": "question 8",
+   "target": "Default output from mockllm/model",
+   "messages": [
+    {
+     "id": "2bRmsLKMZQX2YjKL4YWoSv",
+     "content": "question 8",
+     "source": "input",
+     "role": "user"
+    },
+    {
+     "id": "6iZEZQD5r9zztQvq7RFUUZ",
+     "content": "Default output from mockllm/model",
+     "source": "generate",
+     "role": "assistant",
+     "model": "mockllm"
+    }
+   ],
+   "output": {
+    "model": "mockllm",
+    "choices": [
+     {
+      "message": {
+       "id": "6iZEZQD5r9zztQvq7RFUUZ",
+       "content": "Default output from mockllm/model",
+       "source": "generate",
+       "role": "assistant",
+       "model": "mockllm"
+      },
+      "stop_reason": "stop"
+     }
+    ],
+    "completion": "Default output from mockllm/model",
+    "usage": {
+     "input_tokens": 3,
+     "output_tokens": 33,
+     "total_tokens": 36
+    },
+    "input_context_tokens": 3,
+    "time": 6.353307981044054e-05
+   },
+   "scores": {
+    "match": {
+     "value": "C",
+     "answer": "Default output from mockllm/model",
+     "explanation": "Default output from mockllm/model",
+     "history": []
+    },
+    "length_ratio": {
+     "value": 1.0,
+     "history": []
+    }
+   },
+   "metadata": {
+    "explode": false
+   },
+   "store": {},
+   "events": [],
+   "model_usage": {
+    "mockllm/model": {
+     "input_tokens": 3,
+     "output_tokens": 33,
+     "total_tokens": 36
+    }
+   },
+   "role_usage": {},
+   "started_at": "2026-12-22T16:31:32.648516+00:00",
+   "completed_at": "2026-12-22T16:31:32.924511+00:00",
+   "total_time": 0.276,
+   "working_time": 0.038,
+   "uuid": "Xoj6Xyg8gaAVUjHUy7Q2YC",
+   "error_retries": [],
+   "attachments": {},
+   "events_data": null,
+   "turn_count": 1
+  },
+  {
+   "id": "case-09",
+   "epoch": 1,
+   "input": "question 9",
+   "target": "Default output from mockllm/model",
+   "messages": [
+    {
+     "id": "3aTQgfjV9EwPj5HMVbxM39",
+     "content": "question 9",
+     "source": "input",
+     "role": "user"
+    },
+    {
+     "id": "NrdwaQ5EtAr7QjGQw4yq62",
+     "content": "Default output from mockllm/model",
+     "source": "generate",
+     "role": "assistant",
+     "model": "mockllm"
+    }
+   ],
+   "output": {
+    "model": "mockllm",
+    "choices": [
+     {
+      "message": {
+       "id": "NrdwaQ5EtAr7QjGQw4yq62",
+       "content": "Default output from mockllm/model",
+       "source": "generate",
+       "role": "assistant",
+       "model": "mockllm"
+      },
+      "stop_reason": "stop"
+     }
+    ],
+    "completion": "Default output from mockllm/model",
+    "usage": {
+     "input_tokens": 3,
+     "output_tokens": 33,
+     "total_tokens": 36
+    },
+    "input_context_tokens": 3,
+    "time": 6.889202632009983e-05
+   },
+   "scores": {
+    "match": {
+     "value": "C",
+     "answer": "Default output from mockllm/model",
+     "explanation": "Default output from mockllm/model",
+     "history": []
+    },
+    "length_ratio": {
+     "value": 1.0,
+     "history": []
+    }
+   },
+   "metadata": {
+    "explode": false
+   },
+   "store": {},
+   "events": [],
+   "model_usage": {
+    "mockllm/model": {
+     "input_tokens": 3,
+     "output_tokens": 33,
+     "total_tokens": 36
+    }
+   },
+   "role_usage": {},
+   "started_at": "2026-12-22T16:31:32.649181+00:00",
+   "completed_at": "2026-12-22T16:31:32.924977+00:00",
+   "total_time": 0.276,
+   "working_time": 0.037,
+   "uuid": "WxyfxZpr2DKEus4vCy5nuR",
+   "error_retries": [],
+   "attachments": {},
+   "events_data": null,
+   "turn_count": 1
+  },
+  {
+   "id": "case-10",
+   "epoch": 1,
+   "input": "question 10",
+   "target": "Default output from mockllm/model",
+   "messages": [
+    {
+     "id": "ezscYqZDBDxecRXbQL986N",
+     "content": "question 10",
+     "source": "input",
+     "role": "user"
+    },
+    {
+     "id": "G7caC3Ak7ubMpREPWwuCiA",
+     "content": "Default output from mockllm/model",
+     "source": "generate",
+     "role": "assistant",
+     "model": "mockllm"
+    }
+   ],
+   "output": {
+    "model": "mockllm",
+    "choices": [
+     {
+      "message": {
+       "id": "G7caC3Ak7ubMpREPWwuCiA",
+       "content": "Default output from mockllm/model",
+       "source": "generate",
+       "role": "assistant",
+       "model": "mockllm"
+      },
+      "stop_reason": "stop"
+     }
+    ],
+    "completion": "Default output from mockllm/model",
+    "usage": {
+     "input_tokens": 3,
+     "output_tokens": 33,
+     "total_tokens": 36
+    },
+    "input_context_tokens": 3,
+    "time": 7.327203638851643e-05
+   },
+   "scores": {
+    "match": {
+     "value": "C",
+     "answer": "Default output from mockllm/model",
+     "explanation": "Default output from mockllm/model",
+     "history": []
+    },
+    "length_ratio": {
+     "value": 1.0,
+     "history": []
+    }
+   },
+   "metadata": {
+    "explode": false
+   },
+   "store": {},
+   "events": [],
+   "model_usage": {
+    "mockllm/model": {
+     "input_tokens": 3,
+     "output_tokens": 33,
+     "total_tokens": 36
+    }
+   },
+   "role_usage": {},
+   "started_at": "2026-12-22T16:31:32.649968+00:00",
+   "completed_at": "2026-12-22T16:31:32.925425+00:00",
+   "total_time": 0.275,
+   "working_time": 0.035,
+   "uuid": "6go8ksKr2bbLaPv2NC7fy6",
+   "error_retries": [],
+   "attachments": {},
+   "events_data": null,
+   "turn_count": 1
+  },
+  {
+   "id": "case-11",
+   "epoch": 1,
+   "input": "question 11",
+   "target": "Default output from mockllm/model",
+   "messages": [
+    {
+     "id": "SC4Nbu6XeL5Q3JLzM99hpc",
+     "content": "question 11",
+     "source": "input",
+     "role": "user"
+    },
+    {
+     "id": "JHhfCWZPUCVfns4wWpB7ii",
+     "content": "Default output from mockllm/model",
+     "source": "generate",
+     "role": "assistant",
+     "model": "mockllm"
+    }
+   ],
+   "output": {
+    "model": "mockllm",
+    "choices": [
+     {
+      "message": {
+       "id": "JHhfCWZPUCVfns4wWpB7ii",
+       "content": "Default output from mockllm/model",
+       "source": "generate",
+       "role": "assistant",
+       "model": "mockllm"
+      },
+      "stop_reason": "stop"
+     }
+    ],
+    "completion": "Default output from mockllm/model",
+    "usage": {
+     "input_tokens": 3,
+     "output_tokens": 33,
+     "total_tokens": 36
+    },
+    "input_context_tokens": 3,
+    "time": 8.395197801291943e-05
+   },
+   "scores": {
+    "match": {
+     "value": "C",
+     "answer": "Default output from mockllm/model",
+     "explanation": "Default output from mockllm/model",
+     "history": []
+    },
+    "length_ratio": {
+     "value": 1.0,
+     "history": []
+    }
+   },
+   "metadata": {
+    "explode": false
+   },
+   "store": {},
+   "events": [],
+   "model_usage": {
+    "mockllm/model": {
+     "input_tokens": 3,
+     "output_tokens": 33,
+     "total_tokens": 36
+    }
+   },
+   "role_usage": {},
+   "started_at": "2026-12-22T16:31:32.650721+00:00",
+   "completed_at": "2026-12-22T16:31:32.925948+00:00",
+   "total_time": 0.275,
+   "working_time": 0.034,
+   "uuid": "Ttsq68GDzHs7KoKKgnTFew",
+   "error_retries": [],
+   "attachments": {},
+   "events_data": null,
+   "turn_count": 1
+  },
+  {
+   "id": "case-12",
+   "epoch": 1,
+   "input": "question 12",
+   "target": "something else",
+   "messages": [
+    {
+     "id": "3Ab8wpPPn6J26A86AMzqUB",
+     "content": "question 12",
+     "source": "input",
+     "role": "user"
+    }
+   ],
+   "output": {
+    "model": "mockllm/model",
+    "choices": [],
+    "completion": ""
+   },
+   "scores": {},
+   "metadata": {
+    "explode": true
+   },
+   "store": {},
+   "events": [],
+   "model_usage": {},
+   "role_usage": {},
+   "started_at": "2026-12-22T16:31:32.651333+00:00",
+   "completed_at": "2026-12-22T16:31:32.926503+00:00",
+   "total_time": 0.275,
+   "working_time": 0.275,
+   "uuid": "PLdh5MZeRLUC6FHhmURPZZ",
+   "error": {
+    "message": "RuntimeError('planned failure for a fixture')",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/user/.cache/uv/archive-v0/rCXk9qQTDT4Hni_C/lib/python3.14/site-packages/inspect_ai/_eval/task/run.py\", line 3690, in _task_run_sample_attempt\n    raise_unwrapped(ex, first_or_combined_limit(ex))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/.cache/uv/archive-v0/rCXk9qQTDT4Hni_C/lib/python3.14/site-packages/inspect_ai/_util/_async.py\", line 188, in raise_unwrapped\n    raise error\n  File \"/home/user/.cache/uv/archive-v0/rCXk9qQTDT4Hni_C/lib/python3.14/site-packages/anyio/_core/_tasks.py\", line 327, in _run_coro\n    retval = await self._coro\n             ^^^^^^^^^^^^^^^^\n  File \"/home/user/.cache/uv/archive-v0/rCXk9qQTDT4Hni_C/lib/python3.14/site-packages/inspect_ai/_eval/task/run.py\", line 3540, in run\n    state = await plan(state, generate)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/.cache/uv/archive-v0/rCXk9qQTDT4Hni_C/lib/python3.14/site-packages/inspect_ai/solver/_plan.py\", line 109, in __call__\n    state = await solver(state, generate)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/inspect-fixtures/task.py\", line 10, in solve\n    raise RuntimeError(\"planned failure for a fixture\")\nRuntimeError: planned failure for a fixture\n",
+    "traceback_ansi": "\u001b[31m┌─\u001b[0m\u001b[31m────────────────────\u001b[0m\u001b[31m \u001b[0m\u001b[1;31mTraceback \u001b[0m\u001b[1;2;31m(most recent call last)\u001b[0m\u001b[31m \u001b[0m\u001b[31m────────────────────\u001b[0m\u001b[31m─┐\u001b[0m\n\u001b[31m│\u001b[0m \u001b[2m/home/user/.cache/uv/archive-v0/rCXk9qQTDT4Hni_C/lib/python3.14/site-package\u001b[0m \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m \u001b[2ms/inspect_ai/_eval/task/\u001b[0m\u001b[1mrun.py\u001b[0m:3690 in _task_run_sample_attempt             \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m                                                                             \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m \u001b[2m/home/user/.cache/uv/archive-v0/rCXk9qQTDT4Hni_C/lib/python3.14/site-package\u001b[0m \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m \u001b[2ms/inspect_ai/_util/\u001b[0m\u001b[1m_async.py\u001b[0m:188 in raise_unwrapped                         \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m                                                                             \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m \u001b[2m/home/user/.cache/uv/archive-v0/rCXk9qQTDT4Hni_C/lib/python3.14/site-package\u001b[0m \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m \u001b[2ms/anyio/_core/\u001b[0m\u001b[1m_tasks.py\u001b[0m:327 in _run_coro                                    \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m                                                                             \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m   \u001b[2m324 \u001b[0m\u001b[2m│   │   \u001b[0m                                                              \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m   \u001b[2m325 \u001b[0m\u001b[2m│   │   \u001b[0mwith self._cancel_scope:                                      \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m   \u001b[2m326 \u001b[0m\u001b[2m│   │   │   \u001b[0mtry:                                                      \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m \u001b[31m> \u001b[0m327 \u001b[2m│   │   │   │   \u001b[0mretval = await self._coro                             \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m   \u001b[2m328 \u001b[0m\u001b[2m│   │   │   \u001b[0mexcept BaseException as exc:                              \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m   \u001b[2m329 \u001b[0m\u001b[2m│   │   │   │   \u001b[0mself._exception = exc                                 \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m   \u001b[2m330 \u001b[0m\u001b[2m│   │   │   │   \u001b[0mraise                                                 \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m                                                                             \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m \u001b[2m/home/user/.cache/uv/archive-v0/rCXk9qQTDT4Hni_C/lib/python3.14/site-package\u001b[0m \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m \u001b[2ms/inspect_ai/_eval/task/\u001b[0m\u001b[1mrun.py\u001b[0m:3540 in run                                  \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m                                                                             \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m \u001b[2m/home/user/.cache/uv/archive-v0/rCXk9qQTDT4Hni_C/lib/python3.14/site-package\u001b[0m \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m \u001b[2ms/inspect_ai/solver/\u001b[0m\u001b[1m_plan.py\u001b[0m:109 in __call__                                \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m                                                                             \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m \u001b[2m/home/user/inspect-fixtures/\u001b[0m\u001b[1mtask.py\u001b[0m:10 in solve                              \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m                                                                             \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m   \u001b[2m 7 \u001b[0mdef fail_some():                                                       \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m   \u001b[2m 8 \u001b[0m\u001b[2m│   \u001b[0masync def solve(state: TaskState, generate: Generate) -> TaskState \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m   \u001b[2m 9 \u001b[0m\u001b[2m│   │   \u001b[0mif state.metadata.get(\"explode\"):                              \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m \u001b[31m> \u001b[0m10 \u001b[2m│   │   │   \u001b[0m\u001b[1;4mraise RuntimeError(\"planned failure for a fixture\")\u001b[0m        \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m   \u001b[2m11 \u001b[0m\u001b[2m│   │   \u001b[0mreturn await generate(state)                                   \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m   \u001b[2m12 \u001b[0m\u001b[2m│   \u001b[0mreturn solve                                                       \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m   \u001b[2m13 \u001b[0m                                                                       \u001b[31m│\u001b[0m\n\u001b[31m└─────────────────────────────────────────────────────────────────────────────┘\u001b[0m\n\u001b[1;91mRuntimeError: \u001b[0mplanned failure for a fixture\n"
+   },
+   "error_retries": [],
+   "attachments": {},
+   "events_data": null,
+   "turn_count": 0
+  }
+ ],
+ "reductions": [
+  {
+   "scorer": "match",
+   "samples": [
+    {
+     "value": 1.0,
+     "answer": "Default output from mockllm/model",
+     "explanation": "Default output from mockllm/model",
+     "history": [],
+     "sample_id": "case-01"
+    },
+    {
+     "value": 1.0,
+     "answer": "Default output from mockllm/model",
+     "explanation": "Default output from mockllm/model",
+     "history": [],
+     "sample_id": "case-02"
+    },
+    {
+     "value": 1.0,
+     "answer": "Default output from mockllm/model",
+     "explanation": "Default output from mockllm/model",
+     "history": [],
+     "sample_id": "case-03"
+    },
+    {
+     "value": 1.0,
+     "answer": "Default output from mockllm/model",
+     "explanation": "Default output from mockllm/model",
+     "history": [],
+     "sample_id": "case-04"
+    },
+    {
+     "value": 1.0,
+     "answer": "Default output from mockllm/model",
+     "explanation": "Default output from mockllm/model",
+     "history": [],
+     "sample_id": "case-05"
+    },
+    {
+     "value": 0.0,
+     "answer": "Default output from mockllm/model",
+     "explanation": "Default output from mockllm/model",
+     "history": [],
+     "sample_id": "case-06"
+    },
+    {
+     "value": 1.0,
+     "answer": "Default output from mockllm/model",
+     "explanation": "Default output from mockllm/model",
+     "history": [],
+     "sample_id": "case-07"
+    },
+    {
+     "value": 1.0,
+     "answer": "Default output from mockllm/model",
+     "explanation": "Default output from mockllm/model",
+     "history": [],
+     "sample_id": "case-08"
+    },
+    {
+     "value": 1.0,
+     "answer": "Default output from mockllm/model",
+     "explanation": "Default output from mockllm/model",
+     "history": [],
+     "sample_id": "case-09"
+    },
+    {
+     "value": 1.0,
+     "answer": "Default output from mockllm/model",
+     "explanation": "Default output from mockllm/model",
+     "history": [],
+     "sample_id": "case-10"
+    },
+    {
+     "value": 1.0,
+     "answer": "Default output from mockllm/model",
+     "explanation": "Default output from mockllm/model",
+     "history": [],
+     "sample_id": "case-11"
+    }
+   ]
+  },
+  {
+   "scorer": "length_ratio",
+   "samples": [
+    {
+     "value": 1.0,
+     "history": [],
+     "sample_id": "case-01"
+    },
+    {
+     "value": 1.0,
+     "history": [],
+     "sample_id": "case-02"
+    },
+    {
+     "value": 1.0,
+     "history": [],
+     "sample_id": "case-03"
+    },
+    {
+     "value": 1.0,
+     "history": [],
+     "sample_id": "case-04"
+    },
+    {
+     "value": 1.0,
+     "history": [],
+     "sample_id": "case-05"
+    },
+    {
+     "value": 0.4242,
+     "history": [],
+     "sample_id": "case-06"
+    },
+    {
+     "value": 1.0,
+     "history": [],
+     "sample_id": "case-07"
+    },
+    {
+     "value": 1.0,
+     "history": [],
+     "sample_id": "case-08"
+    },
+    {
+     "value": 1.0,
+     "history": [],
+     "sample_id": "case-09"
+    },
+    {
+     "value": 1.0,
+     "history": [],
+     "sample_id": "case-10"
+    },
+    {
+     "value": 1.0,
+     "history": [],
+     "sample_id": "case-11"
+    }
+   ]
+  }
+ ]
+}

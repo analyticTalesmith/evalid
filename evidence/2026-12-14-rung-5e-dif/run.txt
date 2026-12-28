@@ -1,0 +1,7 @@
+$ uv run eval-platform dif --scores examples/dif/scores.csv --groups examples/dif/groups.csv --reference en --focal es --output evidence/2026-12-14-rung-5e-dif/dif-report.md
+Wrote local DIF report to evidence\2026-12-14-rung-5e-dif\dif-report.md.
+12 items; 300 en and 300 es complete subjects.
+cites-policy: ETS C, delta -2.29, Holm p 2.82e-05
+names-next-step: ETS B, delta +1.15, Holm p 0.229
+DIF flags an item for a closer look; it is not proof of bias.
+exit 0

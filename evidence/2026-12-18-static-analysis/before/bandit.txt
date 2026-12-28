@@ -1,0 +1,304 @@
+Run started:2026-12-18 16:03:41.373731+00:00
+
+Test results:
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: scripts/smoke_wheel.py:12:0
+11	import shutil
+12	import subprocess
+13	import sys
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: scripts/smoke_wheel.py:28:13
+27	    """Run a command; `expect=None` accepts any failing exit code (another tool's own code)."""
+28	    result = subprocess.run(
+29	        [str(arg) for arg in args], capture_output=True, text=True, encoding="utf-8"
+30	    )
+31	    failed_as_expected = expect is None and result.returncode != 0
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: scripts/smoke_wheel.py:65:13
+64	    clone = work / "clone"
+65	    listed = subprocess.run(
+66	        ["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, check=True
+67	    ).stdout.decode("utf-8")
+68	    for name in filter(None, listed.split("\0")):
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: scripts/smoke_wheel.py:65:13
+64	    clone = work / "clone"
+65	    listed = subprocess.run(
+66	        ["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, check=True
+67	    ).stdout.decode("utf-8")
+68	    for name in filter(None, listed.split("\0")):
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: src/eval_platform/adapters/markdown_classification_report.py:438:8
+437	        reject = summary.reject
+438	        assert reject is not None
+439	        by_class = ", ".join(f"{_cell(label)} {count}" for label, count in reject.rejected_by_class)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: src/eval_platform/adapters/markdown_classification_report.py:465:8
+464	        open_set = summary.open_set
+465	        assert open_set is not None
+466	        rates = (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: src/eval_platform/adapters/promptfoo_json.py:180:20
+179	                else:
+180	                    assert metric is not None
+181	                    reason = _metric_left_out(row, status, metric)
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: src/eval_platform/adapters/promptfoo_runner.py:5:0
+4	import shutil
+5	import subprocess
+6	from collections.abc import Mapping
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/eval_platform/adapters/promptfoo_runner.py:25:24
+24	        try:
+25	            completed = subprocess.run(
+26	                [
+27	                    node,
+28	                    str(entrypoint),
+29	                    "eval",
+30	                    "--no-share",
+31	                    "--no-write",
+32	                    "--no-table",
+33	                    "--output",
+34	                    str(output_path),
+35	                    "--config",
+36	                    "evals/promptfooconfig.yaml",
+37	                ],
+38	                cwd=project_root,
+39	                env=environment,
+40	                check=False,
+41	                timeout=300,
+42	            )
+43	        except subprocess.TimeoutExpired as error:
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: src/eval_platform/adapters/text_advice.py:22:4
+21	    entry = advice.entry
+22	    assert entry is not None
+23	    lines: list[str] = []
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: src/eval_platform/application/labelling.py:106:8
+105	        order = sorted(self._cases)
+106	        random.Random(f"{self._setup.seed}:{name}").shuffle(order)
+107	        labelled = {
+
+--------------------------------------------------
+>> Issue: [B310:blacklist] Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.
+   Severity: Medium   Confidence: High
+   CWE: CWE-22 (https://cwe.mitre.org/data/definitions/22.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen
+   Location: src/eval_platform/ollama.py:41:17
+40	        try:
+41	            with urlopen(request, timeout=self._timeout) as response:
+42	                body = json.loads(response.read())
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: src/eval_platform/statistics/agreement.py:376:10
+375	    """Resample cases with replacement; returns sorted alphas, raw agreements, undefined count."""
+376	    rng = random.Random(seed)
+377	    size = len(contributions)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: src/eval_platform/statistics/bias.py:133:4
+132	def _check_reference(setup: ProbeSetup) -> str:
+133	    assert setup.reference is not None
+134	    if setup.reference == setup.judge:
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: src/eval_platform/statistics/bias.py:174:8
+173	    for case in facts.cases:
+174	        assert case.base_case_id is not None and case.variant is not None
+175	        if case.variant not in allowed:
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: src/eval_platform/statistics/bias.py:268:4
+267	    _check_confidence(confidence_level)
+268	    assert setup.original is not None and setup.padded is not None
+269	    if setup.original == setup.padded:
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: src/eval_platform/statistics/bias.py:328:4
+327	    _check_confidence(confidence_level)
+328	    assert setup.own_source is not None
+329	    reference_name = _check_reference(setup)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: src/eval_platform/statistics/bias.py:335:8
+334	    for case in facts.cases:
+335	        assert case.source is not None
+336	        sources[case.case_id] = case.source
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: src/eval_platform/statistics/categorical.py:181:10
+180	    threshold = sum(_column_value(row) for row in table) + log(1 + RELATIVE_TOLERANCE)
+181	    rng = random.Random(seed)
+182	    hits = 0
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: src/eval_platform/statistics/generalizability.py:253:10
+252	
+253	    rng = random.Random(setup.seed)
+254	    simulated: dict[tuple[int, int], tuple[list[float], list[float]]] = {
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: src/eval_platform/statistics/invariance.py:340:4
+339	    )
+340	    assert scalar_layout.mean is not None and scalar_layout.log_sd is not None
+341	    mean = scalar.params[scalar_layout.mean]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: src/eval_platform/statistics/invariance.py:399:8
+398	        foc_a, foc_c = item_slopes[1][j], item_intercepts[1][j]
+399	        assert layout.mean is not None and layout.log_sd is not None
+400	        signed, unsigned = _differences(
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: src/eval_platform/statistics/invariance.py:456:8
+455	        base_layout, base_fit = base
+456	        assert base_layout.mean is not None and base_layout.log_sd is not None
+457	        focal_mean = base_fit.params[base_layout.mean]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: src/eval_platform/statistics/judge.py:241:4
+240	    accuracy = _wilson(hits + rejections, len(labelled), confidence_level)
+241	    assert accuracy is not None
+242	    references = [reference for _, reference, _ in labelled]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: src/eval_platform/statistics/judge.py:342:4
+341	    flip_rate = _wilson(flips, len(pairs), confidence_level)
+342	    assert flip_rate is not None
+343	    return OrderCheck(
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: src/eval_platform/statistics/paired.py:53:10
+52	    differences = tuple(new - old for old, new in zip(baseline, candidate, strict=True))
+53	    rng = random.Random(seed)
+54	    samples = sorted(
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 21591
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 25
+		Medium: 1
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 26
+Files skipped (0):

@@ -1,0 +1,10 @@
+# Gate for the ticket router. Commit this file, with its margin, before the candidate runs.
+name = "ticket-router"
+
+[gate]
+baseline = "results-v1.json"
+candidate = "results-v2.json"
+report = "reports/gate-report.md"
+summary = "reports/gate-summary.json"
+# The largest drop in pass rate that would not matter, chosen before seeing results.
+margin = 0.05

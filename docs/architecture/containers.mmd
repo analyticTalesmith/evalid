@@ -1,0 +1,20 @@
+```mermaid
+C4Container
+  title Evalid: local containers
+  Person(builder, "Builder", "Runs evals and reviews reports")
+  Container(cli, "CLI", "Python", "Run, generic compare, and classification compare; composition root")
+  Container(app, "Application services", "Python modular monolith", "Loads runs, invokes selected analyzer, requests report")
+  Container(analyzer, "Statistics analyzers", "Python", "Pass rates, paired tests, confusion matrices, and per-class SDT")
+  Container(promptfoo, "Promptfoo adapters", "Node/Python", "Runs local suite and reads JSON exports")
+  Container(report, "Markdown adapters", "Python", "Writes aggregate reports locally")
+  ContainerDb(files, "Local files", "JSON and Markdown", "Ignored full exports and user-selected reports")
+  Rel(builder, cli, "Runs")
+  Rel(cli, app, "Composes and calls")
+  Rel(app, promptfoo, "Reads through a port")
+  Rel(app, analyzer, "Analyzes through a port")
+  Rel(app, report, "Writes through a port")
+  Rel(promptfoo, files, "Reads/writes")
+  Rel(report, files, "Writes")
+```
+
+All adapters are local. Full Promptfoo exports may contain prompt and response content and are kept in the ignored `evals/runs/` directory by default.

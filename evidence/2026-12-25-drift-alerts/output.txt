@@ -1,0 +1,50 @@
+% of series with at least one alarm within 7, 30 and 90 nights
+columns: XmR below, EWMA below, either chart below, either chart in either direction
+
+Nothing changed
+normal, 8 baseline runs            7:  8.2  4.6 10.0 18.0  30: 21.0 17.0 26.7 42.4  90: 33.8 29.0 41.2 59.1
+normal, 20 baseline runs           7:  3.4  1.8  4.5  8.8  30: 12.3  9.4 16.9 29.5  90: 25.2 20.6 32.6 51.5
+normal, 30 baseline runs           7:  2.6  1.6  3.7  7.0  30:  9.5  7.4 13.9 24.6  90: 21.3 17.5 29.2 47.1
+normal, 60 baseline runs           7:  1.8  1.0  2.6  4.9  30:  6.7  4.6  9.9 18.8  90: 17.2 13.1 24.5 41.9
+
+A sustained drop starting the first night after the baseline
+1 sigma, 20 baseline runs          7: 23.6 39.7 44.5 44.6  30: 52.2 89.0 89.6 89.6  90: 72.4 97.8 97.9 97.9
+2 sigma, 20 baseline runs          7: 65.4 94.4 94.8 94.8  30: 89.9 100.0 100.0 100.0  90: 96.6 100.0 100.0 100.0
+3 sigma, 20 baseline runs          7: 93.3 100.0 100.0 100.0  30: 99.2 100.0 100.0 100.0  90: 99.9 100.0 100.0 100.0
+1 sigma, 30 baseline runs          7: 20.8 38.8 43.6 43.7  30: 52.3 91.9 92.4 92.4  90: 75.5 99.0 99.0 99.0
+2 sigma, 30 baseline runs          7: 65.9 95.0 95.6 95.6  30: 92.7 100.0 100.0 100.0  90: 98.4 100.0 100.0 100.0
+3 sigma, 30 baseline runs          7: 95.4 100.0 100.0 100.0  30: 99.7 100.0 100.0 100.0  90: 100.0 100.0 100.0 100.0
+
+Of the nights from the 11th to the 90th after a sustained drop, % that alarm
+1 sigma, 20 baseline runs: 49.2
+2 sigma, 20 baseline runs: 98.4
+3 sigma, 20 baseline runs: 100.0
+
+Pass rates, alerting below, 20 baseline runs. Plain charts / the alert's rule
+Nothing changed: % with an alarm within 30 nights
+60 cases, 1 fail at 0.02: 46.1 / 0.0
+60 cases, 1 fail at 0.05: 78.0 / 0.0
+60 cases, 2 fail at 0.05: 85.4 / 0.0
+60 cases, 5 fail at 0.1: 49.2 / 1.9
+60 cases, 6 fail at 0.2: 32.4 / 13.3
+60 cases, 12 fail at 0.5: 16.3 / 16.1
+200 cases, 5 fail at 0.1: 48.9 / 2.0
+200 cases, 40 fail at 0.5: 16.5 / 16.5
+20 cases, 1 fail at 0.05: 78.1 / 0.0
+20 cases, 4 fail at 0.5: 14.3 / 4.5
+A lasting drop of 1, 2, 3 and 5 cases: % with an alarm within 7 nights
+60 cases, 1 fail at 0.02: 100 / 1   100 / 100   100 / 100   100 / 100
+60 cases, 1 fail at 0.05: 100 / 2   100 / 100   100 / 100   100 / 100
+60 cases, 2 fail at 0.05: 100 / 6   100 / 100   100 / 100   100 / 100
+60 cases, 5 fail at 0.1: 80 / 27   100 / 100   100 / 100   100 / 100
+60 cases, 6 fail at 0.2: 52 / 37   95 / 94   100 / 100   100 / 100
+60 cases, 12 fail at 0.5: 21 / 21   56 / 56   88 / 88   100 / 100
+200 cases, 5 fail at 0.1: 80 / 28   100 / 99   100 / 100   100 / 100
+200 cases, 40 fail at 0.5: 11 / 11   23 / 23   41 / 41   80 / 80
+20 cases, 1 fail at 0.05: 100 / 2   100 / 100   100 / 100   100 / 100
+20 cases, 4 fail at 0.5: 47 / 34   95 / 94   100 / 100   100 / 100
+One night with 20 more failures: mean alarms in the 14 nights after it
+60 cases, 5 fail at 0.1: 8.85 / 0.03
+60 cases, 12 fail at 0.5: 3.96 / 0.31
+With half a case as the smallest sigma, nothing changed, % with an alarm within 30 nights
+60 cases, 5 fail at 0.1: 44.6

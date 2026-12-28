@@ -1,0 +1,5 @@
+$ eval-platform compare --baseline baseline.json --candidate candidate-bad.json --margin 0.05 --gate
+Gate: blocked.
+Wrote local report to gate-blocked-report.md.
+Verdict: inconclusive. The 95% interval includes both no change and a decline larger than the 5.0-point margin. This is not evidence of no change; more cases or repeated runs are needed to decide.
+exit code: 1

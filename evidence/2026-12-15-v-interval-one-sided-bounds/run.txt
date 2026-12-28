@@ -1,0 +1,25 @@
+$ uv run eval-platform categorical --data examples/categorical/tickets.csv --group baseline --group terse --group friendly --output evidence/2026-12-15-v-interval-one-sided-bounds/categorical.md
+Wrote local categorical report to evidence\2026-12-15-v-interval-one-sided-bounds\categorical.md.
+3 groups, 4 outcomes, 600 units (0 in other groups left out).
+Pearson chi-square 16.06, df 6, p 0.0135
+Cramer's V 0.116, 90% interval [0.080, 0.163] (each end a one-sided bound)
+(exit 0)
+
+$ uv run eval-platform categorical --data examples/categorical/pilot.csv --group baseline --group terse --output evidence/2026-12-15-v-interval-one-sided-bounds/categorical-pilot.md
+Wrote local categorical report to evidence\2026-12-15-v-interval-one-sided-bounds\categorical-pilot.md.
+2 groups, 3 outcomes, 16 units (0 in other groups left out).
+Fisher-Freeman-Halton exact (expected counts too sparse for chi-square: 6 of 6 below 5), p 1
+Cramer's V 0.000, 90% interval [0.000, 0.354] (the upper end is the method's floor, not a confidence bound)
+(exit 0)
+
+$ uv run eval-platform categorical --data examples/categorical/tickets.csv --group baseline --group terse --confidence 0.4 --output evidence/2026-12-15-v-interval-one-sided-bounds/refused.md
+eval-platform: The confidence level must be between 0.5 and 1 (the interval for Cramer's V is two-sided at 1 - 2 alpha).
+(exit 2)
+
+$ uv run eval-platform anova --data examples/anova/scores.csv --group baseline --group friendly --group structured --group terse --metric quality_score --output evidence/2026-12-15-v-interval-one-sided-bounds/anova.md
+Wrote local multi-group mean comparison report to evidence\2026-12-15-v-interval-one-sided-bounds\anova.md.
+quality_score: 200 units in 4 groups analysed; left out: rows in other groups: 12.
+Welch's ANOVA: F 8.242 on 3 and 104.2 df, p 5.67e-05
+eta squared 0.192, 90% interval [0.077, 0.290]; this test does not say which groups differ.
+(exit 0)
+

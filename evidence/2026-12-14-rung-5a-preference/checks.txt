@@ -1,0 +1,10 @@
+$ uv run pytest -q
+854 passed
+$ uv run pytest tests/test_preference.py tests/test_preference_cli.py -q
+62 passed
+$ uv run ruff check .
+All checks passed!
+$ uv run ruff format --check .
+290 files already formatted
+$ uv run pyright
+0 errors, 0 warnings, 0 informations

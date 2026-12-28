@@ -1,0 +1,10 @@
+$ uv run pytest -q
+696 passed
+$ uv run pytest tests/test_reliability.py tests/test_reliability_cli.py -q
+95 passed
+$ uv run ruff check .
+All checks passed!
+$ uv run ruff format --check .
+263 files already formatted
+$ uv run pyright
+0 errors, 0 warnings, 0 informations

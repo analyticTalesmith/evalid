@@ -1,0 +1,13 @@
+```mermaid
+C4Context
+  title Evalid: local context
+  Person(builder, "Builder", "Runs local evaluations and reviews evidence")
+  Person(reviewer, "Reviewer", "Reads an aggregate report and its limitations")
+  System(platform, "evalid", "Runs and analyzes evaluations locally")
+  System_Ext(promptfoo, "Promptfoo package", "Runs the bundled deterministic suite and exports JSON")
+  Rel(builder, platform, "Runs and compares")
+  Rel(platform, promptfoo, "Invokes from the local installation")
+  Rel(platform, reviewer, "Writes a local Markdown report")
+```
+
+The local slice has no hosted model provider, external report destination, or remote repository.

@@ -1,0 +1,16 @@
+# Meal planner (synthetic). Three prompt versions; their replies are recorded in cases.yaml and
+# replayed through the free `echo` provider, so Promptfoo runs the real assertions at no cost.
+#   baseline: the current prompt, with the "never include cacao" rule.
+#   bad:      a rewrite for richer plans that accidentally dropped the cacao rule.
+#   fixed:    the richer rewrite with the rule restored.
+description: Meal planner with a cacao must-never-miss constraint (synthetic)
+prompts:
+  - label: baseline
+    raw: "{{baseline_reply}}"
+  - label: bad
+    raw: "{{bad_reply}}"
+  - label: fixed
+    raw: "{{fixed_reply}}"
+providers:
+  - echo
+tests: file://cases.yaml

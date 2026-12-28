@@ -1,0 +1,10 @@
+$ uv run pytest -q
+1080 passed in 55.95s
+$ uv run pytest tests/test_dif.py -q
+49 passed in 8.47s
+$ uv run ruff check .
+All checks passed!
+$ uv run ruff format --check .
+335 files already formatted
+$ uv run pyright
+0 errors, 0 warnings, 0 informations

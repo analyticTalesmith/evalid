@@ -1,0 +1,10 @@
+$ uv run pytest -q
+565 passed
+$ uv run pytest tests/test_corrected_rate.py tests/test_corrected_rate_cli.py -q
+26 passed
+$ uv run ruff check .
+All checks passed!
+$ uv run ruff format --check .
+243 files already formatted
+$ uv run pyright
+0 errors, 0 warnings, 0 informations

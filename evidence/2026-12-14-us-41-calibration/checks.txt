@@ -1,0 +1,10 @@
+$ uv run pytest -q
+1158 passed in 77.25s (0:01:17)
+$ uv run pytest tests/test_calibration.py tests/test_calibration_example.py -q
+23 passed in 3.18s
+$ uv run ruff check .
+All checks passed!
+$ uv run ruff format --check .
+367 files already formatted
+$ uv run pyright
+0 errors, 0 warnings, 0 informations

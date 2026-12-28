@@ -1,0 +1,18 @@
+# Kind: exact. The output equals a known correct answer.
+# Reference evidence: the expected value in the assertion. Unit: one case, pass or fail.
+# Analysis: evalid compare, evalid gate. See `evalid kinds list`.
+description: Exact-answer starter (synthetic)
+prompts:
+  - "{{question}}"
+providers:
+  - echo
+tests:
+  - vars:
+      question: What is 2 + 2? Answer with the number only.
+    assert:
+      - type: equals
+        value: "4"
+    metadata:
+      case_id: arithmetic-two-plus-two
+      eval_kind: exact
+      error_cost_profile: balanced

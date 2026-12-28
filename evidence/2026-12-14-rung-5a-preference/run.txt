@@ -1,0 +1,7 @@
+Wrote local preference report (path omitted).
+prompt-v3: +0.419 [+0.053, +0.785]
+prompt-v2: +0.359 [-0.006, +0.723]
+prompt-v1: 0 (reference)
+prompt-v4: -0.304 [-0.671, +0.063]
+No single best system at this sample size; not significantly beaten: prompt-v3, prompt-v2, prompt-v1.
+Warning: 60 cases hold more than one comparison involving the same system; judgments sharing a case and a system's output are correlated, and the intervals assume they are not, so they may be too narrow.
