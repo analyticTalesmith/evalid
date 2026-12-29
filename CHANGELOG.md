@@ -4,12 +4,17 @@ All notable changes to evalid. The format follows [Keep a Changelog](https://kee
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-29
+
 ### Changed
 
 - `gate` accepts candidates with added cases and compares the shared ones. It now refuses cases edited under the same ID, as it does removed ones; `allow_case_changes = true` leaves both out, with a warning, or a block in strict mode. Cached candidate responses and added cases that don't pass warn too ([DR-0056](docs/decisions/DR-0056-gate-in-a-real-pipeline.md)).
 - `gate` blocks on `regressed` and passes `inconclusive` with a warning. Set `block_on = "not_shown_safe"` for the earlier rule. New candidate errors, or repeats missing from the candidate, now block too if counting them as failures shows a regression ([DR-0055](docs/decisions/DR-0055-gate-policy.md)).
 - `compare --repeated` and `gate` with `repeated = true` now use a paired t interval on per-case pass-rate differences instead of a case-level percentile bootstrap. The bootstrap's lower limit missed more often than its level on few cases, which produces false improvement claims: 4.4% against 2.5% on 20 cases at 95% when most cases nearly always pass. Reported intervals for repeated runs change, and `--bootstrap-iterations` and `--seed` no longer affect their verdict ([DR-0054](docs/decisions/DR-0054-paired-t-interval-for-repeated-runs.md)).
 - Renamed to **Evalid**: the package, the `evalid` command, the `evalid-demo` command and the `evalid` import replace `eval-platform` and `eval_platform` ([DR-0043](docs/decisions/DR-0043-product-name-evalid.md)). Local state moves from `.eval-platform/` to `.evalid/`.
+- The core install has no dependencies. OpenTelemetry moved to the `demo` extra used by `evalid-demo`.
+- Extras have upper bounds.
+- The sdist carries only the source and build files.
 
 ### Added
 
@@ -37,19 +42,14 @@ All notable changes to evalid. The format follows [Keep a Changelog](https://kee
 - A rewritten README that walks through installing, setting up evals and choosing an analysis, and a getting-started example run on a local model (`examples/getting-started/`).
 - `evalid --version`.
 - Exit code 3 for an internal error and 130 for an interrupt, so CI can tell a crash from a blocked gate (DR-0039).
-- The labelling page now ships inside the wheel; `label` refuses to start without it.
+- The labeling page now ships inside the wheel; `label` refuses to start without it.
 - `scripts/smoke_wheel.py`, which builds, installs and runs the package in a fresh environment.
 - Mutation testing with mutmut on Linux and WSL (DR-0041), and about 2,500 lines of edge-case tests from its survivors.
 - `SECURITY.md`: how to report a vulnerability privately.
 - Static security analysis (DR-0042): ruff's security rules on every lint, and `scripts/security_scan.py` for Semgrep, zizmor, pip-audit and npm audit.
 
-### Changed
-- The core install has no dependencies. OpenTelemetry moved to the `demo` extra used by `evalid-demo`.
-- Extras have upper bounds.
-- The sdist carries only the source and build files.
-- The version is `0.2.0.dev0` until this release is cut.
-
 ### Security
+
 - Trust boundaries for a local release (DR-0038): gate paths confined to their repository, report escaping, no report over an input, an allowlisted environment for Promptfoo.
 - The local Ollama client ignores proxy settings and refuses redirects, which could otherwise send a prompt to, or take an answer from, another host. It and the trace exporter connect only to the loopback address they checked (DR-0042).
 

@@ -34,7 +34,7 @@ uv run evalid --help
 
 The repository's own Promptfoo suite (`evalid run`) also needs Node.js 24.15 or later and `npm ci`; it uses a deterministic fake model, so it needs no network or API key. Every analysis command works without Node.
 
-**From a wheel:** build one from a checkout, then install the file from `dist/` with a tool such as `pipx install <path-to-wheel>`. The labeling page is built first, with Node.js, so the wheel can carry it:
+**From a wheel:** download it from the [latest release](https://github.com/analyticTalesmith/evalid/releases/latest) and install the file with a tool such as `pipx install <path-to-wheel>`. To build one yourself from a checkout, build the labeling page first, with Node.js, so the wheel can carry it; the wheel lands in `dist/`:
 
 ```powershell
 npm ci --prefix labelling-ui
@@ -190,7 +190,7 @@ Each statistic is tested against a published worked example (for example NIST's 
 
 ## Project status
 
-Evalid is pre-1.0 (version 0.2.0.dev0). Commands, options and the report layout may still change; the JSON schema is versioned so that changes to it are visible.
+Evalid is pre-1.0 (version 0.2.0). Commands, options and the report layout may still change; the JSON schema is versioned so that changes to it are visible.
 
 **Project documents**
 - [Decision records](docs/decisions/README.md): each method's choices and rejected alternatives

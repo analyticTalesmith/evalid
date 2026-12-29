@@ -1,6 +1,6 @@
 [project]
 name = "evalid"
-version = "0.2.0.dev0"
+version = "0.2.0"
 description = "Statistically sound verdicts on LLM eval results, or a clear refusal when the data can't support one."
 requires-python = ">=3.11"
 readme = "README.md"

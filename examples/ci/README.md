@@ -4,11 +4,7 @@
 
 ## Set it up
 
-1. **Build the wheel** in a checkout of Evalid, and copy it into your repository as `tools/evalid-<version>-py3-none-any.whl`. Keep one version there.
-
-   ```
-   uv build --wheel
-   ```
+1. **Download the wheel** from Evalid's [latest release](https://github.com/analyticTalesmith/evalid/releases/latest) and commit it to your repository as `tools/evalid-<version>-py3-none-any.whl`. Keep one version there.
 
 2. **Pin Promptfoo** in your repository's `package.json` and commit the lock file.
 3. **Write `eval-gate.toml`** at the repository root. The [runbook](../../docs/runbooks/consumer-gate.md) explains every setting.
