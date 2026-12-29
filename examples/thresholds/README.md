@@ -1,10 +1,10 @@
-# Example: cacao must-never-miss (synthetic)
+# Example: cacao must-never-miss
 
 A meal planner must never miss cacao in a recipe for someone who cannot eat it. A classifier
 scores each recipe; `contains-cacao` is the positive class. Every case declares
 `metadata.error_cost_profile: must-never-miss`, a stakeholder choice recorded in the suite.
 
-- `cacao-tuning.json`: 40 positive and 80 negative synthetic recipes, used to choose thresholds.
+- `cacao-tuning.json`: 40 positive and 80 negative recipes, used to choose thresholds.
 - `cacao-holdout.json`: a separate 40 + 80 with their own case IDs, used only to test them.
   The tool refuses a holdout that shares case IDs with the tuning run.
 

@@ -1,6 +1,6 @@
 # Validity evidence record example (US-23, DR-0023)
 
-`record.toml` is a synthetic record for a support-answer helpfulness judge: a 7-item rubric summed into one score, used to block prompt changes that lower mean helpfulness. Its artifacts are the platform's other synthetic examples, standing in for real reports, plus a synthetic rubric review in `reviews/`.
+`record.toml` is an example record for a support-answer helpfulness judge: a 7-item rubric summed into one score, used to block prompt changes that lower mean helpfulness. Its artifacts are the platform's other examples, standing in for real reports, plus a made-up rubric review in `reviews/`.
 
 ```powershell
 uv run evalid validity --record examples/validity/record.toml

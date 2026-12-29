@@ -1,6 +1,6 @@
 # Example: comparing means between two groups
 
-Synthetic data for `evalid means` (US-35, [DR-0029](../../docs/decisions/DR-0029-two-group-mean-comparison.md)). Regenerate with `uv run python examples/means/generate.py` (seed 20261228).
+Data for `evalid means` (US-35, [DR-0029](../../docs/decisions/DR-0029-two-group-mean-comparison.md)). Regenerate with `uv run python examples/means/generate.py` (seed 20261228).
 
 ## Two runs of the same cases (paired)
 

@@ -15,8 +15,7 @@ from evalid.domain.guidance import Advice, advise
 NOT_IN_CATALOGUE = {
     "run", "agreement", "reliability", "preference", "generalizability", "item-analysis",
     "validity", "invariance", "irt", "dif", "bias", "label", "corrected-rate", "judge",
-    "kinds", "gate", "plan", "advise", "mcp", "badge", "comment", "baseline",
-}  # fmt: skip
+    "kinds", "gate", "plan", "advise", "mcp", "badge", "comment", "baseline", "review"}  # fmt: skip
 
 
 def _cli_commands(capsys: pytest.CaptureFixture[str]) -> set[str]:

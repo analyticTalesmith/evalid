@@ -1,9 +1,9 @@
-# Example consumers (synthetic)
+# Example consumers
 
-Three synthetic consumers show the [consumer gate contract](../../docs/runbooks/consumer-gate.md).
+Three consumers show the [consumer gate contract](../../docs/runbooks/consumer-gate.md).
 Each holds only configuration, cases and Promptfoo exports; no statistics code.
 `recipe-checks` and `support-triage` use the placeholder case content `synthetic`, and
-`tests/test_consumer_contract.py` checks their verdicts. `meal-planner` has synthetic case
+`tests/test_consumer_contract.py` checks their verdicts. `meal-planner` has made-up case
 text, recorded replies and six gate configs; `tests/test_meal_planner_example.py` checks it.
 
 | Consumer | Design | Change | Verdict | Exit |

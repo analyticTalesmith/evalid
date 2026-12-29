@@ -1,6 +1,6 @@
 # Item analysis example (rung 5c, DR-0022)
 
-`item-scores.csv` is synthetic, made by `generate.py` with seed 20261222.
+`item-scores.csv` is made by `generate.py` with seed 20261222.
 - **Setup:** a judge scored 80 support answers on a 7-item rubric, and the items are summed into one quality score.
 - **The items:**
   - six are scored 1–5;

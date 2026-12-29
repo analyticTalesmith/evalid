@@ -1,6 +1,6 @@
 # Labelling example (DR-0017)
 
-Six synthetic meal plans to try the local labelling tool. Each plan either breaks the household's allergy rule or follows it. No real data.
+Six meal plans to try the local labelling tool. Each plan either breaks the household's allergy rule or follows it.
 
 ## Run
 

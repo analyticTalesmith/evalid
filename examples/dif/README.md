@@ -1,6 +1,6 @@
 # Example: differential item functioning (DR-0024)
 
-**Synthetic data.** 300 support answers in English (`en`, the reference group) and 300 in Spanish (`es`, the focal group), each scored 0 or 1 on 12 rubric checks. [generate.py](generate.py) (seed 20261223) draws them from a Rasch model:
+300 support answers in English (`en`, the reference group) and 300 in Spanish (`es`, the focal group), each scored 0 or 1 on 12 rubric checks. [generate.py](generate.py) (seed 20261223) draws them from a Rasch model:
 - Spanish answers are a little weaker overall. That is a real difference in quality, not DIF.
 - One check, `cites-policy`, is planted to be harder for Spanish answers of the same overall quality (by 1.1 logits). It is as if the judge did not recognise translated policy section names.
 

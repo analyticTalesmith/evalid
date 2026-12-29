@@ -1,6 +1,6 @@
 # Example: item response theory (DR-0025)
 
-**Synthetic data.** 500 support answers, each scored 0 or 1 on 10 rubric checks. [generate.py](generate.py) (seed 20261224) draws them from a two-parameter model with known values:
+500 support answers, each scored 0 or 1 on 10 rubric checks. [generate.py](generate.py) (seed 20261224) draws them from a two-parameter model with known values:
 - `polite-tone` barely depends on answer quality (true discrimination 0.2);
 - `no-personal-data` is passed by almost every answer (true difficulty −3.4).
 

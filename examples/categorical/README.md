@@ -1,6 +1,6 @@
 # Example: categorical outcomes across independent groups (DR-0028)
 
-**Synthetic data.** Three prompt variants each handle their own 200 support tickets. Each ticket is seen by one variant only, so the groups are independent. Each ticket's outcome is one of `resolved`, `escalated`, `wrong-answer` or `refused`.
+Three prompt variants each handle their own 200 support tickets. Each ticket is seen by one variant only, so the groups are independent. Each ticket's outcome is one of `resolved`, `escalated`, `wrong-answer` or `refused`.
 
 [generate.py](generate.py) (seed 20261227) plants a difference: `terse` refuses more often (true 20% against 6%) and resolves less. `baseline` and `friendly` share one distribution. The file is one row per ticket: `unit_id,group,outcome`.
 

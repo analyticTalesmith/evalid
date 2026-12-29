@@ -13,6 +13,7 @@ All notable changes to evalid. The format follows [Keep a Changelog](https://kee
 
 ### Added
 
+- `evalid review prepare` and `review runs`: mix two versions' outputs for blind labeling, then turn the labels into the runs `compare` reads ([DR-0060](docs/decisions/DR-0060-hand-labels-to-compare.md)).
 - `critical_checks` in the gate config: named checks that must pass on every case that runs them. JSONL rows can give `checks` (US-77, [DR-0059](docs/decisions/DR-0059-fit-a-real-consumer.md)).
 - The model a Promptfoo response records (`metadata.model`) is shown in place of the provider's label. The gate warns when it changed, and `drift` refuses the run. A Promptfoo drift series whose responses record a model has to start again once (US-77).
 - A `*` in a run's file name reads every matching file as a repeat, such as `runs/run-*.json` (US-77).

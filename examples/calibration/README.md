@@ -1,6 +1,6 @@
 # Example: probability calibration (DR-0027)
 
-**Synthetic data.** A judge states the probability that each of 400 support answers is correct. [generate.py](generate.py) (seed 20261226) draws:
+A judge states the probability that each of 400 support answers is correct. [generate.py](generate.py) (seed 20261226) draws:
 - the stated probabilities;
 - the reference labels, from a true chance whose log-odds are 0.3 + 0.6 × the stated log-odds.
 

@@ -38,6 +38,7 @@ if TYPE_CHECKING:
     from evalid.application.reliability import ReliabilityService
     from evalid.application.repeatability import RepeatabilityService
     from evalid.application.repeated_measures import RepeatedMeasuresService
+    from evalid.application.review import ReviewService
     from evalid.application.roc import RocService
     from evalid.application.thresholds import ThresholdService
     from evalid.application.validity import ValidityService
@@ -213,6 +214,16 @@ def create_agreement_service() -> AgreementService:
     return AgreementService(
         CsvRatingsReader(), StatisticalAgreementAnalyzer(), MarkdownAgreementReportWriter()
     )
+
+
+def create_review_service() -> ReviewService:
+    """Wire the outputs and ratings readers and the review files (DR-0060)."""
+    from evalid.adapters.labelling_csv import CsvCasesReader
+    from evalid.adapters.ratings_csv import CsvRatingsReader
+    from evalid.adapters.review_files import ReviewFiles
+    from evalid.application.review import ReviewService
+
+    return ReviewService(CsvCasesReader(), CsvRatingsReader(), ReviewFiles())
 
 
 def create_judge_calibration_service() -> JudgeCalibrationService:

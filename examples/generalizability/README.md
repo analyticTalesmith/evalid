@@ -1,6 +1,6 @@
 # Generalizability example (rung 5b, DR-0021)
 
-`scores.csv` is synthetic, made by `generate.py` with seed 20261221.
+`scores.csv` is made by `generate.py` with seed 20261221.
 - **Setup:** two judge models each scored the same 50 support answers for helpfulness on a 1–10 scale, three times each (three runs at the same settings).
 - **True components:**
   - cases 2.0;

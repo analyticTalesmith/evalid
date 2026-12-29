@@ -63,6 +63,7 @@ from evalid.domain.results_table import (
     RepeatedSetup,
     ResultsTable,
 )
+from evalid.domain.review import KeyEntry
 from evalid.domain.roc import RocResult
 from evalid.domain.thresholds import ErrorCostProfile, ScoredRun, ThresholdResult
 from evalid.domain.validity import ValidityRecord, ValidityReview
@@ -370,6 +371,20 @@ class CorrectedRateReportWriter(Protocol):
 class CasesReader(Protocol):
     def read(self, source: Path) -> tuple[LabelCase, ...]:
         """Read the cases to label, in file order."""
+        ...
+
+
+class ReviewStore(Protocol):
+    def write_items(
+        self, cases: Path, key: Path, items: Sequence[LabelCase], entries: Sequence[KeyEntry]
+    ) -> None:
+        """Write the items to label and their key, never over existing files."""
+        ...
+
+    def read_key(self, source: Path) -> tuple[KeyEntry, ...]: ...
+
+    def write_run(self, target: Path, outcomes: dict[str, str]) -> None:
+        """Write one version's verdicts as a run file."""
         ...
 
 

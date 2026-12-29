@@ -1,6 +1,6 @@
 # Example: measurement invariance (DR-0026)
 
-**Synthetic data.** 400 English (`en`) and 400 Spanish (`es`) support answers, each scored 0 or 1 on 8 rubric checks. [generate.py](generate.py) (seed 20261225) draws them from a two-parameter model:
+400 English (`en`) and 400 Spanish (`es`) support answers, each scored 0 or 1 on 8 rubric checks. [generate.py](generate.py) (seed 20261225) draws them from a two-parameter model:
 - Spanish answers are a little weaker overall (true mean −0.3 SD). That is a real difference, not a measurement problem.
 - Two checks are planted to behave differently for Spanish answers:
   - `cites-policy` is harder at every quality level (uniform DIF);

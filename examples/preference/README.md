@@ -1,6 +1,6 @@
 # Pairwise preference example (rung 5a, DR-0020)
 
-`comparisons.csv` is synthetic, made by `generate.py` with seed 20261220.
+`comparisons.csv` is made by `generate.py` with seed 20261220.
 - **Setup:** four prompt versions answered the same 60 meal-planning requests. Each pair of versions was judged once per request, by one of two reviewers, with the order randomised.
 - **True strengths:** v1 (production) 0, v2 +0.5, v3 +0.6, v4 −0.3, as used when a judgment is not a tie. Ties are drawn independently of strength and count as half-wins, which pulls the fitted strengths towards zero: the v3 – v1 target is about +0.5, not +0.6.
 - **Ties:** about 15% of judgments.

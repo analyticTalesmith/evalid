@@ -1,6 +1,6 @@
 # Classification examples (US-06, DR-0032)
 
-Synthetic data from [`generate.py`](generate.py). The task is always declared: the classes, and for a binary task the positive class. Terms are defined in [the terminology](../../docs/terminology.md).
+Data from [`generate.py`](generate.py). The task is always declared: the classes, and for a binary task the positive class. Terms are defined in [the terminology](../../docs/terminology.md).
 
 ## A guardrail: binary classification
 

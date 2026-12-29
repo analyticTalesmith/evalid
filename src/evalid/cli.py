@@ -41,6 +41,7 @@ from evalid.composition import (
     create_reliability_service,
     create_repeatability_service,
     create_repeated_measures_service,
+    create_review_service,
     create_roc_service,
     create_threshold_service,
     create_validity_service,
@@ -73,6 +74,7 @@ from evalid.domain.means import MeanSetup
 from evalid.domain.reliability import ReliabilitySetup
 from evalid.domain.repeatability import RepeatabilitySetup
 from evalid.domain.results_table import RepeatedSetup, ResultsTable, detection, p_text
+from evalid.domain.review import VerdictRules
 from evalid.statistics.planning import (
     cases_for_pass_rate_precision,
     cases_for_zero_failure_claim,
@@ -165,6 +167,8 @@ def _execute(parser: argparse.ArgumentParser, args: argparse.Namespace) -> int:
             return _corrected_rate(args)
         if args.command == "label":
             return _label(args)
+        if args.command == "review":
+            return _review(args)
         if args.command == "reliability":
             return _reliability(args)
         if args.command == "bias":
@@ -328,8 +332,18 @@ def command_parsers(
     return {path: parser}
 
 
-_NOT_RESULTS = ("run", "label", "mcp", "badge", "comment", "baseline accept")
-"""Commands that run a suite, serve something, present a saved result or keep a baseline, so
+_NOT_RESULTS = (
+    "run",
+    "label",
+    "mcp",
+    "badge",
+    "comment",
+    "baseline accept",
+    "review prepare",
+    "review runs",
+)
+"""Commands that run a suite, serve something, prepare files, present a saved result or keep a
+baseline, so
 have no result of their own to write as JSON. They are not MCP tools either: an agent that
 could accept a baseline could make its own regression the standard (DR-0056)."""
 
@@ -1342,6 +1356,67 @@ def build_parser() -> argparse.ArgumentParser:
     )
     label.add_argument("--seed", type=int, default=20261214, help="Case-order seed.")
     label.add_argument("--port", type=int, default=8765, help="Local port (127.0.0.1 only).")
+
+    review = commands.add_parser(
+        "review", help="Label two versions' outputs blind, then compare them (DR-0060)."
+    )
+    review_commands = review.add_subparsers(dest="review_command", required=True)
+    prepare = review_commands.add_parser(
+        "prepare", help="Mix both versions' outputs into one set to label, with a key."
+    )
+    for version in ("baseline", "candidate"):
+        prepare.add_argument(
+            f"--{version}",
+            required=True,
+            type=Path,
+            help=f"CSV of case_id, content: the {version} version's outputs.",
+        )
+    prepare.add_argument(
+        "--cases", required=True, type=Path, help="New file of items, for `label --cases`."
+    )
+    prepare.add_argument(
+        "--key",
+        required=True,
+        type=Path,
+        help="New file recording what each item is; keep it from raters.",
+    )
+    prepare.add_argument("--seed", type=int, default=20261214, help="Item-order seed.")
+    runs = review_commands.add_parser(
+        "runs", help="Turn the ratings into one pass/fail run per version, for `compare`."
+    )
+    runs.add_argument("--ratings", required=True, type=Path, help="The labels, as `label` saved.")
+    runs.add_argument("--key", required=True, type=Path, help="The key `review prepare` wrote.")
+    for version in ("baseline", "candidate"):
+        runs.add_argument(
+            f"--{version}",
+            required=True,
+            type=Path,
+            help=f"JSONL file to write for the {version} version.",
+        )
+    runs.add_argument(
+        "--pass",
+        dest="pass_labels",
+        default="pass",
+        help="Ratings that count as a pass, comma-separated (default: pass).",
+    )
+    runs.add_argument(
+        "--fail",
+        dest="fail_labels",
+        default="fail",
+        help="Ratings that count as a fail, comma-separated (default: fail).",
+    )
+    runs.add_argument(
+        "--reference",
+        default="adjudicated",
+        help="Rater whose rating settles an item (the labeling tool's adjudicator).",
+    )
+    runs.add_argument(
+        "--exclude-rater",
+        action="append",
+        default=[],
+        help="Rater to ignore, such as a judge (repeatable).",
+    )
+    runs.add_argument("--dimension", help="Which dimension to use when the ratings have several.")
 
     corrected = commands.add_parser(
         "corrected-rate",
@@ -2553,6 +2628,55 @@ def _label(args: argparse.Namespace) -> int:
     )
     serve_labelling(app, args.port)
     return 0
+
+
+def _review(args: argparse.Namespace) -> int:
+    service = create_review_service()
+    if args.review_command == "prepare":
+        count = service.prepare(args.baseline, args.candidate, args.cases, args.key, seed=args.seed)
+        _say(
+            f"Wrote {count} items to {args.cases} and the key to {args.key}. Keep the key from "
+            f"raters, then run: evalid label --cases {args.cases} --ratings LABELS.csv "
+            "--labels pass,fail",
+            sys.stdout,
+        )
+        return 0
+    inputs = (args.ratings, args.key)
+    for version, target in (("baseline", args.baseline), ("candidate", args.candidate)):
+        if target.is_symlink():
+            raise ValueError(f"--{version} {target} is a symbolic link; refusing to write to it.")
+        if any(_same_file(target, source) for source in inputs):
+            raise ValueError(f"--{version} {target} is an input file; choose another path.")
+    if args.baseline.resolve() == args.candidate.resolve():
+        raise ValueError("--baseline and --candidate must be different files.")
+    rules = VerdictRules(
+        pass_labels=_names(args.pass_labels),
+        fail_labels=_names(args.fail_labels),
+        reference=args.reference.strip(),
+        excluded_raters=frozenset(name.strip() for name in args.exclude_rater),
+        dimension=None if args.dimension is None else args.dimension.strip(),
+    )
+    verdicts = service.runs(args.ratings, args.key, args.baseline, args.candidate, rules)
+    for version, target, outcomes in (
+        ("baseline", args.baseline, verdicts.baseline),
+        ("candidate", args.candidate, verdicts.candidate),
+    ):
+        passes = sum(outcome == "pass" for outcome in outcomes.values())
+        _say(f"{version}: {passes} of {len(outcomes)} passed; wrote {target}.", sys.stdout)
+    _say(
+        f"{verdicts.items} items: {verdicts.by_reference} settled by {rules.reference!r}, "
+        f"{verdicts.by_one_person} rated by one person. The interval `compare` gives reflects "
+        "which cases you tested, not how other raters might have judged them.",
+        sys.stdout,
+    )
+    _say(
+        f"Next: evalid compare --baseline {args.baseline} --candidate {args.candidate}", sys.stdout
+    )
+    return 0
+
+
+def _names(text: str) -> frozenset[str]:
+    return frozenset(item.strip() for item in text.split(",") if item.strip())
 
 
 def _reliability(args: argparse.Namespace) -> int:

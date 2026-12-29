@@ -2,7 +2,7 @@
 
 A support assistant routes each ticket to one of four teams: `billing`, `technical`, `account` or `shipping`. Prompt version 1 names the teams. Version 2 also says what each team handles. This walkthrough evaluates both versions on the same 60 tickets with a local model, then asks evalid whether version 2 is really better.
 
-The tickets are synthetic: 15 per team, of which 5 sit near a boundary between two teams ("I can't log in to download my invoices" is an account problem, not billing). The exports in this folder are real runs of `phi4-mini` through a local Ollama server, so you can follow every step after step 2 without Ollama. [tests/test_getting_started_example.py](../../tests/test_getting_started_example.py) checks the numbers quoted here.
+The tickets are made up: 15 per team, of which 5 sit near a boundary between two teams ("I can't log in to download my invoices" is an account problem, not billing). The exports in this folder are real runs of `phi4-mini` through a local Ollama server, so you can follow every step after step 2 without Ollama. [tests/test_getting_started_example.py](../../tests/test_getting_started_example.py) checks the numbers quoted here.
 
 | File | What it holds |
 |---|---|

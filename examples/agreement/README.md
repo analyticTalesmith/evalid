@@ -1,6 +1,6 @@
 # Rater agreement examples (US-12, DR-0014)
 
-Two ratings files in the CSV format of [DR-0014](../../docs/decisions/DR-0014-ratings-file-and-agreement-methods.md). Both are synthetic or published; neither holds private data.
+Two ratings files in the CSV format of [DR-0014](../../docs/decisions/DR-0014-ratings-file-and-agreement-methods.md). Neither holds private data.
 
 ## `krippendorff-2011.csv`: the published worked example
 
@@ -20,7 +20,7 @@ Cohen's κ is not shown here: there are four observers, and κ needs exactly two
 
 ## `meal-plan-reviews.csv`: two reviewers, two dimensions
 
-150 synthetic meal plans, each rated by two reviewers on two dimensions:
+150 meal plans, each rated by two reviewers on two dimensions:
 
 - `allergen` (`pass` or `fail`): a clear rule, so reviewers seldom differ;
 - `tone` (`warm` or `flat`): a judgement call, with more disagreement on multi-day plans.
@@ -50,4 +50,4 @@ What it shows:
 
 - Agreement is reliability, not validity: both reviewers can be wrong together.
 - The tool cannot tell whether the reviewers rated independently.
-- The synthetic data has a known structure; real reviewers will disagree in less tidy ways.
+- The data has a known structure; real reviewers will disagree in less tidy ways.

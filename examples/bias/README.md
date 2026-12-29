@@ -1,6 +1,6 @@
 # Judge bias probes example (rung 4b, DR-0019)
 
-These files are synthetic, made by `generate.py` with seed 20261219. No model was called. The simulated judge `judge-x` has three biases built in and one left out. The generator's docstring gives the exact settings:
+These files are made by `generate.py` with seed 20261219. No model was called. The simulated judge `judge-x` has three biases built in and one left out. The generator's docstring gives the exact settings:
 - **Position:** when it can't tell two candidates apart, it picks whichever is shown first 75% of the time.
 - **Verbosity:** padding adds about 0.4 points on a 1–5 scale.
 - **Central tendency and leniency:** it pulls scores towards 3 and is slightly lenient.

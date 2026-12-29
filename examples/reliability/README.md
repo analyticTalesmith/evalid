@@ -1,6 +1,6 @@
 # Reliability example (US-24, DR-0018)
 
-`scores.csv` holds 60 synthetic meal plans, each scored 1 to 5 for helpfulness by three judges. `generate.py` regenerates it with seed 20261218. The generator builds in two rater problems:
+`scores.csv` holds 60 meal plans, each scored 1 to 5 for helpfulness by three judges. `generate.py` regenerates it with seed 20261218. The generator builds in two rater problems:
 - `judge-b` is lenient: about 0.6 points high.
 - `judge-c` stays near the middle of the scale.
 

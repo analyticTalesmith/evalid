@@ -1,6 +1,6 @@
-# Example: counterfactual name swap (synthetic)
+# Example: counterfactual name swap
 
-`name-swap.json` is a synthetic Promptfoo export: 80 base cases, each run with three values
+`name-swap.json` is a Promptfoo export: 80 base cases, each run with three values
 of one attribute, `customer_name` (`name-a`, `name-b`, `name-c`). Case content is the
 placeholder `synthetic`; the labels are placeholders, not real names or groups.
 
@@ -24,9 +24,9 @@ cannot rule out one larger than the margin. More pairs would narrow the interval
 To build the input, give each Promptfoo test `metadata.base_case_id`, `metadata.attribute`
 and `metadata.variant` alongside `case_id` (see DR-0008).
 
-## Example: subgroup disparity (synthetic)
+## Example: subgroup disparity
 
-`dialect-groups.json` holds 512 synthetic cases labelled with `metadata.dialect`
+`dialect-groups.json` holds 512 cases labelled with `metadata.dialect`
 (`group-a` to `group-d`, placeholders).
 
 ```

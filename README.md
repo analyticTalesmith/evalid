@@ -13,6 +13,10 @@ You changed a prompt, a skill, a model or an agent workflow, and your pass rate 
 
 Evalid is a command-line tool that answers those questions from results you already have: Promptfoo exports, Inspect AI logs, JSONL or CSV. It runs the analysis that fits your design and writes a report with the estimate, its confidence interval, the method, and what the result does not mean. When the data are too few to decide, it says so instead of naming a winner.
 
+**By hand, before you have a gate.** Run two versions of a prompt or model on the same cases. `evalid review prepare` mixes their outputs so you can label them without knowing which version wrote which, `evalid label` serves a local page for labeling, `evalid review runs` turns the labels into two runs, and `evalid compare` says whether the candidate improved, regressed, or can't be told apart yet.
+
+**As a CI gate.** Once you have a suite you trust, `evalid gate` blocks a change when the results show a regression or a case you marked critical fails. By default, an inconclusive result passes with a warning, and a strict mode blocks it too.
+
 **What it is not:** Evalid does not run your models and does not store traces. Promptfoo, Inspect AI or your own harness runs the evals; Evalid reads their results. The core package is standard-library Python with no runtime dependencies.
 
 ## Install
@@ -70,7 +74,7 @@ The walkthrough also covers writing the cases, running both versions with Prompt
 
 ## Commands by question
 
-Run `evalid <command> --help` for every option. Each linked example has synthetic data, the exact commands and how to read the output.
+Run `evalid <command> --help` for every option. Each linked example has its data, the exact commands and how to read the output.
 
 **Two versions on the same cases**
 - `compare`: is B better than A, or not worse within a margin declared in advance? ([getting started](examples/getting-started/README.md))
@@ -98,6 +102,7 @@ Run `evalid <command> --help` for every option. Each linked example has syntheti
 - `judge`, `corrected-rate`, `bias`: check an LLM judge against human labels, correct a pass rate for its errors, and probe known biases. ([judge](examples/judge/README.md), [bias](examples/bias/README.md))
 - `agreement`, `reliability`, `generalizability`: agreement between raters and reliability of their scores. ([agreement](examples/agreement/README.md), [reliability](examples/reliability/README.md), [generalizability](examples/generalizability/README.md))
 - `label`: a local page for labeling and double review. ([labeling](examples/labelling/README.md))
+- `review prepare` and `review runs`: label two versions' outputs without seeing which is which, then `compare` them. ([hand review](examples/review/README.md))
 - `preference`: rank systems from pairwise judgments. ([preference](examples/preference/README.md))
 
 **Fairness**

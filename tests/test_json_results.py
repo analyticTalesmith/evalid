@@ -145,7 +145,16 @@ def test_every_analysis_command_accepts_json() -> None:
     without = {
         name for name, parser in leaves.items() if "--json" not in parser._option_string_actions
     }  # noqa: SLF001
-    assert without == {"run", "label", "mcp", "badge", "comment", "baseline accept"}
+    assert without == {
+        "run",
+        "label",
+        "mcp",
+        "badge",
+        "comment",
+        "baseline accept",
+        "review prepare",
+        "review runs",
+    }
 
 
 def test_json_never_replaces_an_input(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

@@ -88,6 +88,7 @@ One exception, on 2026-12-28: before publication, personal and private project n
 - [DR-0045: A local MCP server built on the standard library](DR-0045-local-mcp-server.md)
 - [DR-0046: The verdict badge and the pull-request comment](DR-0046-verdict-badge-and-comment.md)
 - [DR-0047: Generic JSONL and Inspect AI logs as inputs](DR-0047-jsonl-and-inspect-inputs.md)
+- [DR-0060: From blind hand labels to `compare`](DR-0060-hand-labels-to-compare.md)
 
 ## Local release
 

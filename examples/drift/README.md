@@ -2,7 +2,7 @@
 
 `evalid drift` charts scheduled runs of a fixed suite against a baseline period ([DR-0049](../../docs/decisions/DR-0049-drift-across-scheduled-runs.md)). Use it when a model behind an API can change without notice and you rerun the same suite on a schedule.
 
-[`nightly.csv`](nightly.csv) is **synthetic**: 50 nightly pass rates of one suite, generated with a fixed seed. The pass rate sits near 0.83 with run-to-run noise, and from 2026-11-08 it drops to about 0.80, as if the provider had quietly updated the model.
+[`nightly.csv`](nightly.csv) holds 50 nightly pass rates of one suite, generated with a fixed seed. The pass rate sits near 0.83 with run-to-run noise, and from 2026-11-08 it drops to about 0.80, as if the provider had quietly updated the model.
 
 Each row is one run: `run_at` in ISO 8601 **with a time zone** (`Z` or an offset), and `value`, the run's summary computed the same way every night.
 

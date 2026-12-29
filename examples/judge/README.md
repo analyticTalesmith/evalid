@@ -1,6 +1,6 @@
 # Judge calibration example (US-25, DR-0015)
 
-A synthetic allergen judge compared with an adjudicated human reference. All data is generated from a fixed seed; none of it is real.
+An allergen judge compared with an adjudicated human reference. All data is generated from a fixed seed.
 
 | File | What it holds |
 |---|---|
@@ -32,13 +32,13 @@ uv run evalid judge --holdout examples/judge/holdout.csv --calibration examples/
 
 ## Limits
 
-- Agreement with the adjudicated reference is not proof of validity: the reference can be wrong, and synthetic cases are tidier than real ones.
+- Agreement with the adjudicated reference is not proof of validity: the reference can be wrong, and generated cases are tidier than real ones.
 - The hit-rate interval spans about 21 points because only 36 held-out cases are reference fails. DR-0013's budget assumes positives are not rare.
 - Any change to the judge version, rubric or prompt needs a new held-out check; the hashes make such a change visible.
 
 ## Corrected pass rate on a judge-only suite (DR-0016)
 
-`suite.csv` holds the judge's verdicts on 400 further synthetic plans, with no human labels. `corrected-rate` re-runs the calibration above and corrects the suite's pass rate for the judge's held-out misses and false alarms:
+`suite.csv` holds the judge's verdicts on 400 further plans, with no human labels. `corrected-rate` re-runs the calibration above and corrects the suite's pass rate for the judge's held-out misses and false alarms:
 
 ```powershell
 uv run evalid corrected-rate --suite examples/judge/suite.csv --holdout examples/judge/holdout.csv --calibration examples/judge/calibration.csv --judge judge-v1 --reference adjudicated --positive fail --judge-version "synthetic judge v1 (example)" --rubric examples/judge/allergen-rubric.md --prompt examples/judge/judge-prompt.txt --output reports/corrected-rate.md
@@ -48,6 +48,6 @@ uv run evalid corrected-rate --suite examples/judge/suite.csv --holdout examples
 |---|---:|---:|
 | Judge verdicts as given | 64.5% | [59.7%, 69.0%] |
 | Corrected (Rogan-Gladen, Lang-Reiczigel interval) | 65.3% | [55.7%, 73.7%] |
-| True (known only because the data is synthetic) | 66.5% | — |
+| True (known only because the data is generated) | 66.5% | — |
 
 The correction moves the estimate towards the truth, and its interval is honest about how little 120 held-out labels pin down the judge's error rates.

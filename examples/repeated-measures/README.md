@@ -6,7 +6,7 @@ A support assistant's 120-case suite runs under four models through one gateway:
 - another vendor's `vendor-x`;
 - a local `llama-local`.
 
-Every model answers every case, so the design is **one within-case factor (model) with four levels**: each case is a block, and its own control. `evalid anova` would be wrong here, because it assumes each model had its own cases. The data are synthetic; [generate.py](generate.py) makes them.
+Every model answers every case, so the design is **one within-case factor (model) with four levels**: each case is a block, and its own control. `evalid anova` would be wrong here, because it assumes each model had its own cases. [generate.py](generate.py) makes the data.
 
 ## Pass/fail, from four Promptfoo exports
 

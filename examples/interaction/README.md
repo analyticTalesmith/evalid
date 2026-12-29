@@ -1,6 +1,6 @@
 # Interaction example: does the skill still help on the new model? (DR-0036)
 
-A support skill was tuned on `opus-5-5`. Before production moves to `opus-5-6`, the team runs its 100-case suite under both models, with and without the skill. Every case runs under all four combinations, so `model` and `asset` are **two crossed within-case factors**. [scores.csv](scores.csv) has one rubric score per case, model and asset; the data are synthetic ([generate.py](generate.py)).
+A support skill was tuned on `opus-5-5`. Before production moves to `opus-5-6`, the team runs its 100-case suite under both models, with and without the skill. Every case runs under all four combinations, so `model` and `asset` are **two crossed within-case factors**. [scores.csv](scores.csv) has one rubric score per case, model and asset; [generate.py](generate.py) makes the data.
 
 ```
 uv run evalid repeated-measures --data examples/interaction/scores.csv --factor model --factor asset --outcome number --metric "rubric score" --output reports/skill-by-model.md

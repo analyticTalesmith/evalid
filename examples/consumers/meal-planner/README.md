@@ -1,4 +1,4 @@
-# Meal planner: the gate on a deliberately bad change (synthetic)
+# Meal planner: the gate on a deliberately bad change
 
 A meal planner writes plans for people, some of whom cannot eat cacao. Serving cacao to them is
 the error that matters most, so those cases are declared `eval_kind: constraint`,
@@ -21,7 +21,7 @@ The suite has two parts:
 
 ## How the exports were made
 
-The replies are **synthetic and recorded**. [cases.yaml](cases.yaml) holds what each prompt version replied for each case. [promptfooconfig.yaml](promptfooconfig.yaml) replays those replies through Promptfoo's free `echo` provider, so Promptfoo 0.127 really ran the assertions and wrote the exports in `evals/`.
+The replies are **made up and recorded**. [cases.yaml](cases.yaml) holds what each prompt version replied for each case. [promptfooconfig.yaml](promptfooconfig.yaml) replays those replies through Promptfoo's free `echo` provider, so Promptfoo 0.127 really ran the assertions and wrote the exports in `evals/`.
 
 The exports were then re-serialized without indentation, and the local `basePath` was replaced with `<redacted>`. Their content is otherwise unchanged.
 
@@ -70,6 +70,6 @@ uv run evalid kinds check --run examples/consumers/meal-planner/evals/bad-all.js
 ## Limits
 
 - The cacao check is a keyword list (`cacao`, `cocoa`, `chocolate`). It catches every violation here only because the recorded replies use those words; a real model could write "mocha glaze" or "mole poblano" and pass. A must-never-miss check on real output needs a broader detector, such as the scored classifier in [examples/thresholds](../../thresholds/README.md), plus human review.
-- The replies are synthetic; no model produced them.
+- No model produced the replies.
 
 Reports are written to `out/`, which is not committed.
