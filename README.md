@@ -70,6 +70,8 @@ uv run evalid plan detectable --cases 60 --discordant-rate 0.2
 With 60 cases and a 20% discordant rate, improvements of about 15.9 points or more are detectable at 80% power.
 ```
 
+Add your repeats and price per call, and `plan` also shows the calls, the cost and what a smaller budget could detect. See [keeping evals in CI affordable](docs/runbooks/affordable-ci.md).
+
 The walkthrough also covers writing the cases, running both versions with Promptfoo, finding where version 1 went wrong with `classification report`, and gating the change.
 
 ## Commands by question

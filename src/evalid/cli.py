@@ -71,15 +71,20 @@ from evalid.domain.item_analysis import ItemSetup
 from evalid.domain.labelling import LabellingSetup
 from evalid.domain.labels import MAX_LABEL, label_shaped
 from evalid.domain.means import MeanSetup
+from evalid.domain.plan_cost import CallPlan, PlanCost
 from evalid.domain.reliability import ReliabilitySetup
 from evalid.domain.repeatability import RepeatabilitySetup
 from evalid.domain.results_table import RepeatedSetup, ResultsTable, detection, p_text
 from evalid.domain.review import VerdictRules
+from evalid.statistics.analyzer import MINIMUM_REPEATED_CASES
+from evalid.statistics.bounds import failure_rate_upper_bound
+from evalid.statistics.pass_rate import wilson_interval
 from evalid.statistics.planning import (
     cases_for_pass_rate_precision,
     cases_for_zero_failure_claim,
     detectable_paired_difference,
     paired_comparison_cases,
+    smallest_checkable_margin,
 )
 
 if TYPE_CHECKING:
@@ -1516,6 +1521,8 @@ def build_parser() -> argparse.ArgumentParser:
     detectable.add_argument("--discordant-rate", type=float, required=True)
     detectable.add_argument("--power", type=float, default=0.80)
     detectable.add_argument("--confidence", type=float, default=0.95)
+    for planned in (zero, precision, paired, detectable):
+        _add_plan_cost_options(planned, compares=planned in (paired, detectable))
     badge = commands.add_parser(
         "badge",
         help="Make a verdict badge from a saved --json result (DR-0046).",
@@ -3051,71 +3058,245 @@ def _kinds(args: argparse.Namespace) -> int:
     return 0
 
 
+def _add_plan_cost_options(plan: argparse.ArgumentParser, *, compares: bool) -> None:
+    """Options that turn planned cases into calls and cost (US-78, DR-0061)."""
+    cost = plan.add_argument_group("calls and cost")
+    cost.add_argument("--repeats", type=int, help="Runs of each case (default: 1).")
+    if compares:
+        cost.add_argument(
+            "--saved-baseline",
+            action="store_true",
+            help="Only the new version is run (default: both versions are counted).",
+        )
+    cost.add_argument(
+        "--judge-calls", type=int, help="AI judge calls for each output (default: 0)."
+    )
+    cost.add_argument(
+        "--price-per-call", type=float, help="Average price of one model call; 0 if local."
+    )
+    cost.add_argument(
+        "--judge-price-per-call", type=float, help="Average price of one judge call; 0 if local."
+    )
+    cost.add_argument(
+        "--budget",
+        type=float,
+        help="The most to spend, in the prices' currency. Shows what that many cases can do.",
+    )
+    cost.add_argument(
+        "--max-calls",
+        type=int,
+        help="The most calls to make, judge included. Shows what that many cases can do.",
+    )
+
+
+def _call_plan(args: argparse.Namespace) -> CallPlan | None:
+    """The calls each case takes, or None when no cost option was given."""
+    saved = getattr(args, "saved_baseline", None)
+    options = (
+        args.repeats,
+        args.judge_calls,
+        args.price_per_call,
+        args.judge_price_per_call,
+        args.budget,
+        args.max_calls,
+    )
+    if not saved and all(option is None for option in options):
+        return None
+    return CallPlan(
+        repeats=1 if args.repeats is None else args.repeats,
+        versions=2 if saved is False else 1,
+        judge_calls=args.judge_calls or 0,
+        price_per_call=args.price_per_call,
+        judge_price_per_call=args.judge_price_per_call,
+        budget=args.budget,
+        max_calls=args.max_calls,
+    )
+
+
+def _affordable_reach(args: argparse.Namespace, cases: int) -> tuple[float | None, str]:
+    """What a plan of this kind can do with `cases` cases: the number and the sentence."""
+    if args.plan_kind == "zero-failure":
+        bound = failure_rate_upper_bound(0, cases, args.confidence).upper
+        return bound, f"zero failures would bound the failure rate at {bound:.1%}"
+    if args.plan_kind == "pass-rate":
+        interval = wilson_interval(round(args.expected * cases), cases, args.confidence)
+        half_width = (interval.upper - interval.lower) / 2
+        return half_width, f"the interval would be about +/-{half_width * 100:.1f} points"
+    if _too_few_to_repeat(args, cases):
+        return None, _REPEATS_NEED_CASES
+    if args.plan_kind == "paired" and args.margin is not None:
+        margin = smallest_checkable_margin(
+            cases, args.discordant_rate, args.difference, args.power, args.confidence
+        )
+        if margin is None:
+            return None, "no margin can be checked reliably"
+        return margin, (
+            f"the smallest margin you can check at {args.power:.0%} power is about "
+            f"{margin * 100:.1f} points"
+        )
+    difference = detectable_paired_difference(
+        cases, args.discordant_rate, args.power, args.confidence
+    )
+    if difference is None:
+        return None, f"no difference is reliably detectable at {args.power:.0%} power"
+    return difference, (
+        f"improvements of about {difference * 100:.1f} points or more are detectable at "
+        f"{args.power:.0%} power"
+    )
+
+
+_REPEATS_NEED_CASES = (
+    f"no verdict is possible: a comparison of repeated runs needs at least "
+    f"{MINIMUM_REPEATED_CASES} cases"
+)
+
+
+def _too_few_to_repeat(args: argparse.Namespace, cases: int) -> bool:
+    """Whether `compare --repeated` would refuse a verdict on this many cases."""
+    compares = args.plan_kind in ("paired", "detectable")
+    return compares and (args.repeats or 1) > 1 and cases < MINIMUM_REPEATED_CASES
+
+
+_PLAN_MEASURES = {
+    "zero-failure": "failure_rate_bound",
+    "pass-rate": "interval_half_width",
+    "detectable": "detectable_difference",
+}
+
+
+def _plan_cost(args: argparse.Namespace, cases: int, calls: CallPlan) -> tuple[PlanCost, list[str]]:
+    """The cost of `cases` cases and the lines that explain it."""
+    outputs = cases * calls.outputs_per_case
+    judge = outputs * calls.judge_calls
+    try:
+        total = None if calls.cost_per_case is None else float(calls.cost_per_case * cases)
+    except OverflowError:
+        raise ValueError("The total cost is too large to show. Check the prices.") from None
+    lines = [
+        f"Calls: {outputs + judge:,} ({cases:,} cases x {calls.repeats} "
+        f"run{'s' if calls.repeats > 1 else ''} x {calls.versions} "
+        f"version{'s' if calls.versions > 1 else ''}"
+        + (f" = {outputs:,} model calls, plus {judge:,} judge calls" if judge else "")
+        + "). Retries aren't counted."
+    ]
+    if total is not None:
+        lines.append(f"Cost: about {_amount(total)}, in the currency of your prices.")
+    if calls.repeats > 1:
+        lines.append(
+            "The case count is for one run per case. Repeats don't count as extra cases; for "
+            "the same calls, more cases usually tell you more."
+        )
+    if _too_few_to_repeat(args, cases):
+        lines.append(f"With {cases} cases, {_REPEATS_NEED_CASES}.")
+    affordable = calls.affordable_cases
+    covers = None if affordable is None else affordable >= cases
+    value: float | None = None
+    if covers:
+        lines.append("Your limit covers this plan.")
+    elif affordable == 0:
+        lines.append("Your limit doesn't cover one case.")
+    elif affordable is not None:
+        value, reach = _affordable_reach(args, affordable)
+        noun = "case" if affordable == 1 else "cases"
+        lines.append(f"Your limit covers {affordable:,} {noun}. With that many, {reach}.")
+    measure = _PLAN_MEASURES.get(args.plan_kind) or (
+        "detectable_difference" if args.margin is None else "checkable_margin"
+    )
+    return (
+        PlanCost(
+            model_calls=outputs,
+            judge_calls=judge,
+            total_calls=outputs + judge,
+            total_cost=total,
+            affordable_cases=affordable,
+            covers_plan=covers,
+            affordable_measure=measure,
+            affordable_value=value,
+        ),
+        lines,
+    )
+
+
+def _amount(cost: float) -> str:
+    """A cost to two decimals, or two significant digits when that would show 0.00."""
+    return f"{cost:,.2f}" if cost == 0 or cost >= 0.01 else f"{cost:.2g}"
+
+
 def _plan(args: argparse.Namespace) -> int:
+    calls = _call_plan(args)
+    cases, result, lines = _planned_cases(args)
+    if calls is not None:
+        cost, cost_lines = _plan_cost(args, cases, calls)
+        result["cost"] = cost
+        lines += cost_lines
+    _keep(args, result)
+    for line in lines:
+        _say(line, sys.stdout)
+    return 0
+
+
+def _planned_cases(args: argparse.Namespace) -> tuple[int, dict[str, object], list[str]]:
+    """The plan's case count, its JSON result and the lines that explain it."""
     if args.plan_kind == "zero-failure":
         cases = cases_for_zero_failure_claim(args.max_rate, args.confidence)
-        _keep(args, {"cases": cases, "max_rate": args.max_rate, "confidence": args.confidence})
-        _say(
-            f"{cases} cases with zero failures bound the failure rate at or below "
-            f"{args.max_rate:.1%} with {confidence_text(args.confidence)} confidence "
-            "(exact one-sided).",
-            sys.stdout,
+        return (
+            cases,
+            {"cases": cases, "max_rate": args.max_rate, "confidence": args.confidence},
+            [
+                f"{cases} cases with zero failures bound the failure rate at or below "
+                f"{args.max_rate:.1%} with {confidence_text(args.confidence)} confidence "
+                "(exact one-sided)."
+            ],
         )
-    elif args.plan_kind == "pass-rate":
+    if args.plan_kind == "pass-rate":
         cases = cases_for_pass_rate_precision(args.expected, args.half_width, args.confidence)
-        _keep(
-            args,
+        return (
+            cases,
             {
                 "cases": cases,
                 "expected": args.expected,
                 "half_width": args.half_width,
                 "confidence": args.confidence,
             },
+            [
+                f"{cases} cases give a {confidence_text(args.confidence)} Wilson interval of "
+                f"about +/-{args.half_width * 100:.1f} points around a {args.expected:.0%} "
+                "pass rate."
+            ],
         )
-        _say(
-            f"{cases} cases give a {confidence_text(args.confidence)} Wilson interval of about "
-            f"+/-{args.half_width * 100:.1f} points around a {args.expected:.0%} pass rate.",
-            sys.stdout,
-        )
-    elif args.plan_kind == "paired":
-        result = paired_comparison_cases(
+    if args.plan_kind == "paired":
+        plan = paired_comparison_cases(
             args.discordant_rate, args.difference, args.margin, args.power, args.confidence
         )
-        _keep(args, result)
         goal = "non-inferiority" if args.margin is not None else "superiority"
-        _say(
-            f"{result.cases} cases for a paired {goal} check. Method: {result.method}.", sys.stdout
+        return (
+            plan.cases,
+            {"cases": plan.cases, "method": plan.method, "assumptions": plan.assumptions},
+            [
+                f"{plan.cases} cases for a paired {goal} check. Method: {plan.method}.",
+                "Assumes " + "; ".join(plan.assumptions) + ".",
+            ],
         )
-        _say("Assumes " + "; ".join(result.assumptions) + ".", sys.stdout)
-    else:
-        difference = detectable_paired_difference(
-            args.cases, args.discordant_rate, args.power, args.confidence
-        )
-        _keep(
-            args,
-            {
-                "cases": args.cases,
-                "discordant_rate": args.discordant_rate,
-                "power": args.power,
-                "confidence": args.confidence,
-                "detectable_difference": difference,
-            },
-        )
-        if difference is None:
-            _say(
-                f"With {args.cases} cases and a {args.discordant_rate:.0%} discordant rate, "
-                f"no difference is reliably detectable at {args.power:.0%} power. "
-                "Add cases or repeated runs.",
-                sys.stdout,
-            )
-        else:
-            _say(
-                f"With {args.cases} cases and a {args.discordant_rate:.0%} discordant rate, "
-                f"improvements of about {difference * 100:.1f} points or more are detectable "
-                f"at {args.power:.0%} power.",
-                sys.stdout,
-            )
-    return 0
+    difference = detectable_paired_difference(
+        args.cases, args.discordant_rate, args.power, args.confidence
+    )
+    suite = f"With {args.cases} cases and a {args.discordant_rate:.0%} discordant rate, "
+    return (
+        args.cases,
+        {
+            "cases": args.cases,
+            "discordant_rate": args.discordant_rate,
+            "power": args.power,
+            "confidence": args.confidence,
+            "detectable_difference": difference,
+        },
+        [
+            suite + f"no difference is reliably detectable at {args.power:.0%} power. Add cases."
+            if difference is None
+            else suite + f"improvements of about {difference * 100:.1f} points or more are "
+            f"detectable at {args.power:.0%} power."
+        ],
+    )
 
 
 if __name__ == "__main__":

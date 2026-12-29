@@ -32,6 +32,7 @@ One exception, on 2026-12-28: before publication, personal and private project n
 - [DR-0055: The gate blocks regressions and critical failures, and warns on inconclusive](DR-0055-gate-policy.md)
 - [DR-0056: Suites that change, accepted baselines and a wheel-based CI recipe](DR-0056-gate-in-a-real-pipeline.md)
 - [DR-0057: Limits on latency, cost and score in the gate](DR-0057-gate-limits.md)
+- [DR-0061: Calls and cost of a plan](DR-0061-calls-and-cost-of-a-plan.md)
 
 ## Classifiers and routers
 

@@ -4,6 +4,11 @@ All notable changes to evalid. The format follows [Keep a Changelog](https://kee
 
 ## [Unreleased]
 
+### Added
+
+- `evalid plan` shows the calls and cost of a study: `--repeats`, `--saved-baseline`, `--judge-calls`, `--price-per-call` and `--judge-price-per-call`. With `--budget` or `--max-calls`, it says how many cases fit and what they can detect (US-78, [DR-0061](docs/decisions/DR-0061-calls-and-cost-of-a-plan.md)).
+- A guide to [keeping evals in CI affordable](docs/runbooks/affordable-ci.md).
+
 ## [0.2.0] - 2026-12-29
 
 ### Changed

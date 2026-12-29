@@ -1764,3 +1764,26 @@ Scenario: Repeats saved as separate files
   Then they are read as repeats of one suite
   And files from another model, prompt or version of a case, or the same run twice, are refused
 ```
+
+## US-78 — Know what a study costs before running it (P1)
+
+**As someone paying per model call, or waiting on a local model, I need** a plan to show its calls and cost, **in order to** choose a suite I can afford and know what it can still detect.
+
+```gherkin
+Scenario: The cost of a plan
+  Given a plan, my repeats, judge calls per output and price per call
+  When I run evalid plan
+  Then it shows the model calls, the judge calls and the total cost
+  And a paired plan counts both versions, or one with a saved baseline
+
+Scenario: A budget smaller than the plan
+  Given a budget in money or in calls that doesn't cover the plan
+  When I run evalid plan
+  Then it says how many cases the budget covers
+  And what that many cases can detect, bound or estimate
+
+Scenario: A cost that would be understated
+  Given judge calls and a price, but no price for the judge
+  When I run evalid plan
+  Then it refuses and says which price is missing
+```

@@ -127,7 +127,8 @@ These make Evalid the referee an agent uses before it claims a change helped. It
 - **Partly measured repeats:** a case with latency or cost on only some of its repeats counts as measured.
 - **Unpriced models in `means`:** `means --metric cost` still reads the zero that Promptfoo exports for a model without a price as free.
 - **Repeats in several files:** warn when the matched files cover different cases, and refuse a copy of a Promptfoo export that has no `evalId` (US-77 review).
-- **Story map:** US-72 to US-77 aren't on it yet.
+- **Story map:** US-72 to US-78 aren't on it yet.
+- **Stop a run early when the answer is clear:** could save many calls, but needs a sequential design that keeps false positives at their stated rate (DR-0061).
 - **Tail latency in the gate:** the latency limit covers the typical case, so a slowdown in a few cases can read as within it ([DR-0057](../decisions/DR-0057-gate-limits.md)).
 - **MCP writes through a swapped parent folder:** place reports with directory handles where the system offers them, closing the last check-then-write gap ([DR-0045](../decisions/DR-0045-local-mcp-server.md)).
 - **Declared classes under the label rule:** check `--classes` and the reject and unknown labels with the shared label rule, so a class no input could match is refused up front ([DR-0047](../decisions/DR-0047-jsonl-and-inspect-inputs.md)).

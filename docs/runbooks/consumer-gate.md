@@ -50,7 +50,8 @@ limit, the gate blocks. If the runs don't settle it, the gate warns, or blocks i
 
 Choose the margin from what matters to the people affected, not from the results. Use
 `evalid plan detectable --cases N --discordant-rate R` first to see whether the suite
-is large enough to decide anything at that margin.
+is large enough to decide anything at that margin. Add your price per call, and it also
+shows what the suite costs to run; see [keeping evals in CI affordable](affordable-ci.md).
 
 ## 3. Keep a baseline
 

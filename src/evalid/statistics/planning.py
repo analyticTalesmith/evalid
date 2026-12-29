@@ -126,6 +126,27 @@ def detectable_paired_difference(
     return high
 
 
+def smallest_checkable_margin(
+    cases: int,
+    discordant_rate: float,
+    expected_difference: float = 0.0,
+    power: float = 0.80,
+    confidence_level: float = 0.95,
+) -> float | None:
+    """Smallest non-inferiority margin the suite can check at the target power.
+
+    Inverts `paired_comparison_cases` with a margin. None if the margin would have to be 100
+    points or more. Zero when the expected gain alone is enough.
+    """
+    if cases < 1:
+        raise ValueError("Cases must be positive.")
+    _check_paired_inputs(discordant_rate, expected_difference, power, confidence_level)
+    z_total = NormalDist().inv_cdf(0.5 + confidence_level / 2) + NormalDist().inv_cdf(power)
+    spread = sqrt(max(0.0, discordant_rate - expected_difference**2) / cases)
+    margin = max(0.0, z_total * spread - expected_difference)
+    return margin if margin < 1 else None
+
+
 def _check_paired_inputs(
     discordant_rate: float, expected_difference: float, power: float, confidence_level: float
 ) -> None:

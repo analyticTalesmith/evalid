@@ -37,7 +37,7 @@
 | Promptfoo crashes | Doesn't run | Red |
 | Promptfoo stops early, such as on a bad API key | Refuses the partial run | Red |
 
-**A hosted model needs its key** in the suite step's `env`, from your repository's secrets. Pull requests from forks don't receive secrets. Every pull request then spends on model calls, so set a budget with the provider.
+**A hosted model needs its key** in the suite step's `env`, from your repository's secrets. Pull requests from forks don't receive secrets. Every pull request then spends on model calls: [work out the cost first](../../docs/runbooks/affordable-ci.md), and set a limit with the provider.
 
 **The comment** is written to `out/comment.md` and uploaded with the report. To post it, add a step with `gh pr comment --body-file out/comment.md`, which needs `pull-requests: write`.
 
