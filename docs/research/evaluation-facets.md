@@ -73,7 +73,7 @@ Status: **Have** (a command exists), **Partial** (a workaround or a subset), **G
 |---|---|---|---|
 | Is version B better than A, or not worse within a margin? (Opus 5.5 → 5.6) | Pass/fail | Exact McNemar, Newcombe interval, margin verdict (`compare`) | Have |
 | Same, with repeated runs per case | Pass/fail | Paired t interval on per-case pass rates (`compare --repeated`, [DR-0054](../decisions/DR-0054-paired-t-interval-for-repeated-runs.md)) | Have |
-| Same | Number | Paired t-test, Hedges' g (`means`) | Have, with a non-inferiority verdict (`--margin`, DR-0037); two-sided equivalence (TOST): **Gap**, US-44 |
+| Same | Number | Paired t-test, Hedges' g (`means`) | Have, with a non-inferiority verdict (`--margin`, DR-0037); and two-sided equivalence from the same interval (DR-0062); TOST p-values: **Gap**, US-44 |
 | Same | Class label | Paired accuracy comparison by declared task with a margin (`classification compare`, DR-0032) | Have; how predictions moved between classes: **Gap**, US-49 |
 | Same | Probability, ranking | Paired AUC test (DeLong), paired Brier difference | **Gap**, US-48 |
 | Do **three or more** models or versions differ? (3 vendors + a local model on one suite) | Pass/fail | Cochran's Q, then pairwise McNemar with Holm | Have (`repeated-measures`, DR-0035, 2026-12-15) |

@@ -89,7 +89,7 @@ def test_svg_badge_is_well_formed_and_accessible(
 
 
 def test_every_verdict_color_meets_wcag_aa_with_white_text() -> None:
-    assert set(VERDICT_COLORS) == {"improved", "not_worse", "inconclusive", "worse"}
+    assert set(VERDICT_COLORS) == {"improved", "equivalent", "not_worse", "inconclusive", "worse"}
     for verdict, color in VERDICT_COLORS.items():
         assert contrast_ratio(color, "#ffffff") >= 4.5, verdict
     assert contrast_ratio("#ffffff", "#000000") == pytest.approx(21.0)
@@ -125,12 +125,12 @@ def test_svg_escapes_text_from_the_data(tmp_path: Path, capsys: pytest.CaptureFi
     ("change", "message"),
     [
         ({"verdict": None}, "no verdict"),
-        ({"schema": "evalid.result.v2"}, "evalid.result.v1"),
+        ({"schema": "evalid.result.v9"}, "evalid.result.v2"),
         ({"verdict": "great"}, "verdict"),
         ({"error": {"kind": "refused_input", "message": "x"}}, "failed"),
     ],
 )
-def test_a_badge_needs_a_directional_v1_result(
+def test_a_badge_needs_a_directional_result(
     tmp_path: Path, capsys: pytest.CaptureFixture[str], change: dict[str, object], message: str
 ) -> None:
     data = _envelope(_compare_result(tmp_path, capsys))
@@ -178,7 +178,7 @@ def test_comment_leads_with_the_verdict_and_reading(
     assert "60 paired cases" in text
     assert "95% interval" in text
     assert f"**Decision:** {data['result']['decision']['explanation']}" in text
-    assert "evalid.result.v1" in text
+    assert "evalid.result.v2" in text
 
 
 def test_comment_for_a_result_without_a_verdict_lists_its_readings(

@@ -9,9 +9,7 @@ from evalid.domain.gate import (
     GateOutcome,
     check_critical_cases,
     check_suite_changes,
-    count_gaps_as_failures,
     decide_gate,
-    missing_runs,
     model_changes,
 )
 from evalid.domain.ports import (
@@ -22,6 +20,7 @@ from evalid.domain.ports import (
     GateSummaryRenderer,
     LimitAnalyzer,
 )
+from evalid.domain.recount import count_gaps_as_failures, missing_runs
 from evalid.domain.suite_changes import require_whole_run, shared_cases
 
 

@@ -1,15 +1,15 @@
 """A consumer's declared gate settings, the gate's policy and its outcome (DR-0007, DR-0055)."""
 
-from collections import Counter, defaultdict
+from collections import defaultdict
 from collections.abc import Sequence
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
 from evalid.domain.analysis import ComparisonResult, MarginDecision
 from evalid.domain.baseline import BaselineRecord
 from evalid.domain.critical_checks import CriticalCheckResult, critical_check_reason
-from evalid.domain.evaluation import CaseResult, EvaluationRun, ResultStatus
+from evalid.domain.evaluation import EvaluationRun, ResultStatus
 from evalid.domain.gate_limits import (
     GateLimit,
     LimitCheck,
@@ -17,6 +17,7 @@ from evalid.domain.gate_limits import (
     unsettled_reasons,
 )
 from evalid.domain.interpretation import confidence_text
+from evalid.domain.recount import Recount, missing_runs
 from evalid.domain.suite_changes import SuiteChanges
 
 BlockOn = Literal["regression", "not_shown_safe"]
@@ -120,28 +121,6 @@ class GateOutcome:
         return self.status != "blocked"
 
 
-@dataclass(frozen=True, slots=True)
-class Recount:
-    """The candidate with its new errors and missing runs counted as failures."""
-
-    run: EvaluationRun
-    new_errors: int
-    missing_runs: int
-
-
-def missing_runs(
-    baseline: EvaluationRun, candidate: EvaluationRun, candidate_repeats: int | None
-) -> Counter[str]:
-    """How many runs each case lacks in the candidate, such as runs that crashed before they
-    were saved. A case should have as many runs as in the baseline, or `candidate_repeats` if
-    the config declares fewer."""
-    expected = Counter(case.case_id for case in baseline.cases)
-    if candidate_repeats is not None:
-        for case_id, runs in expected.items():
-            expected[case_id] = min(runs, candidate_repeats)
-    return expected - Counter(case.case_id for case in candidate.cases)
-
-
 def check_critical_cases(
     baseline: EvaluationRun,
     candidate: EvaluationRun,
@@ -186,46 +165,6 @@ def _statuses(run: EvaluationRun) -> dict[str, set[ResultStatus]]:
     for case in run.cases:
         statuses[case.case_id].add(case.status)
     return dict(statuses)
-
-
-def count_gaps_as_failures(
-    baseline: EvaluationRun, candidate: EvaluationRun, candidate_repeats: int | None
-) -> Recount:
-    """Count the candidate's new errors and missing runs as failures: those beyond what the
-    baseline's error rate on the same case accounts for."""
-    gaps = missing_runs(baseline, candidate, candidate_repeats)
-    allowance = _expected_errors(baseline, candidate, gaps)
-    new_errors = 0
-    cases: list[CaseResult] = []
-    for case in candidate.cases:
-        if case.status == "error" and case.case_id in allowance:
-            if allowance[case.case_id]:
-                allowance[case.case_id] -= 1
-            else:
-                new_errors += 1
-                case = replace(case, status="fail")
-        cases.append(case)
-    new_gaps = 0
-    for case_id, missing in gaps.items():
-        new = max(0, missing - allowance[case_id]) if case_id in allowance else 0
-        new_gaps += new
-        cases.extend([CaseResult(case_id, "fail", None)] * new)
-    return Recount(replace(candidate, cases=tuple(cases)), new_errors, new_gaps)
-
-
-def _expected_errors(
-    baseline: EvaluationRun, candidate: EvaluationRun, gaps: Counter[str]
-) -> dict[str, int]:
-    """For each case the baseline evaluated, how many of the candidate's runs could error at
-    the baseline's rate, rounded up, always leaving one that should have been evaluated."""
-    runs = Counter(case.case_id for case in baseline.cases)
-    errors = Counter(case.case_id for case in baseline.cases if case.status == "error")
-    after = Counter(case.case_id for case in candidate.cases) + gaps
-    return {
-        case_id: min(-(-errors[case_id] * after[case_id] // total), after[case_id] - 1)
-        for case_id, total in runs.items()
-        if errors[case_id] < total
-    }
 
 
 def decide_gate(

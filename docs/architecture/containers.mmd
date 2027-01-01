@@ -1,20 +1,24 @@
 ```mermaid
 C4Container
-  title Evalid: local containers
-  Person(builder, "Builder", "Runs evals and reviews reports")
-  Container(cli, "CLI", "Python", "Run, generic compare, and classification compare; composition root")
-  Container(app, "Application services", "Python modular monolith", "Loads runs, invokes selected analyzer, requests report")
-  Container(analyzer, "Statistics analyzers", "Python", "Pass rates, paired tests, confusion matrices, and per-class SDT")
-  Container(promptfoo, "Promptfoo adapters", "Node/Python", "Runs local suite and reads JSON exports")
-  Container(report, "Markdown adapters", "Python", "Writes aggregate reports locally")
-  ContainerDb(files, "Local files", "JSON and Markdown", "Ignored full exports and user-selected reports")
-  Rel(builder, cli, "Runs")
-  Rel(cli, app, "Composes and calls")
-  Rel(app, promptfoo, "Reads through a port")
-  Rel(app, analyzer, "Analyzes through a port")
-  Rel(app, report, "Writes through a port")
-  Rel(promptfoo, files, "Reads/writes")
-  Rel(report, files, "Writes")
+  title Evalid: parts
+  Person(user, "Builder or CI job")
+  Person(rater, "Rater")
+  System_Ext(agent, "AI agent")
+  System_Boundary(evalid, "Evalid") {
+    Container(cli, "CLI", "Python, argparse", "Every command; exit codes")
+    Container(mcp, "MCP server", "Python, stdio", "The analysis commands as tools; writes only inside its folder")
+    Container(label, "Labeling tool", "FastAPI and React", "Local page on 127.0.0.1")
+    Container(core, "Application, domain and statistics", "Python standard library", "Comparison, gate, holdout, drift, planning, agreement and the other analyses")
+  }
+  ContainerDb(files, "Local files", "JSON, JSONL, CSV, TOML, Markdown", "Results, baselines, holdout manifests, labels and reports")
+  Rel(user, cli, "Runs")
+  Rel(agent, mcp, "Calls tools")
+  Rel(rater, label, "Labels")
+  Rel(mcp, cli, "Runs the same commands in-process")
+  Rel(cli, label, "Starts")
+  Rel(cli, core, "Composes and calls")
+  Rel(core, files, "Reads and writes through adapters")
+  Rel(label, files, "Reads items, saves labels")
 ```
 
-All adapters are local. Full Promptfoo exports may contain prompt and response content and are kept in the ignored `evals/runs/` directory by default.
+`gate`, `baseline accept` and `holdout split` aren't MCP tools: they are a person's or CI's to run. Result files can hold prompts and outputs; reports, baselines and manifests don't. The items file for hand review does hold outputs.

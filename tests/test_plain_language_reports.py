@@ -173,15 +173,15 @@ def test_without_a_margin_a_decline_is_a_degradation(tmp_path: Path) -> None:
     assert "**Evidence of degradation: candidate is worse than baseline on accuracy" in report
 
 
-def test_a_margin_wider_than_the_worst_decline_reads_not_worse(tmp_path: Path) -> None:
+def test_a_margin_wider_than_the_worst_decline_reads_about_the_same(tmp_path: Path) -> None:
     code, report = _compare(tmp_path, "--margin", "0.10")
 
     assert code == 0
     assert (
-        "**Not worse by more than the margin: candidate is at most 7.8 percentage points worse"
-        in report
+        "**About the same: candidate and baseline differ on accuracy by less than the "
+        "predeclared margin of 10.0 percentage points" in report
     )
-    assert "predeclared margin of 10.0 percentage points" in report
+    assert "there is a decline, but smaller than the margin" in report
     assert "**Margin:** 10.0 percentage points" in report
 
 
@@ -201,7 +201,7 @@ def test_the_margin_must_be_a_fraction(tmp_path: Path) -> None:
 def test_the_cli_prints_the_verdict(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     _compare(tmp_path, "--margin", "0.10")
 
-    assert "Verdict: non_inferior." in capsys.readouterr().out
+    assert "Verdict: equivalent." in capsys.readouterr().out
 
 
 # --- review findings ------------------------------------------------------------------

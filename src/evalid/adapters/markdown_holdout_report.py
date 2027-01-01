@@ -10,6 +10,7 @@ from evalid.domain.interpretation import confidence_text
 
 _WORDS = {
     "improved": "Improved",
+    "equivalent": "Equivalent",
     "non_inferior": "Non-inferior",
     "regressed": "Worse",
     "inconclusive": "Inconclusive",

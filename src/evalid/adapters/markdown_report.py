@@ -18,6 +18,7 @@ from evalid.domain.interpretation import confidence_text
 
 _VERDICT_LABELS = {
     "improved": "Improved",
+    "equivalent": "Equivalent (within the margin either way)",
     "non_inferior": "Not worse (within the margin)",
     "regressed": "Regressed",
     "inconclusive": "Inconclusive",
@@ -36,6 +37,7 @@ class MarkdownReportWriter:
             f"**Candidate:** {escape_cell(result.candidate.label)}",
             "",
             *decision_lines(result.decision),
+            *_warning_lines(result),
             "## Pass rates",
             "",
             "| Run | Passes | Failures | Errors | Evaluated | Pass rate | Wilson interval |",
@@ -204,6 +206,11 @@ def decision_lines(decision: MarginDecision) -> list[str]:
         f"- {decision.explanation}",
         "",
     ]
+
+
+def _warning_lines(result: ComparisonResult) -> list[str]:
+    lines = [f"- **Warning:** {warning}" for warning in result.warnings]
+    return [*lines, ""] if lines else []
 
 
 def _failure_bound_lines(bound: FailureBound, repeated: bool) -> list[str]:

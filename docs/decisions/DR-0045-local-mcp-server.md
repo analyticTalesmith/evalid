@@ -75,3 +75,6 @@ A placement that fails is no longer a refusal. The command has already run, and 
 
 **Rejected:** keeping the refusal for every command but holdout verdicts (two rules for one failure); leaving the report under its staging name (the reply would have to name it, which the earlier amendment rules out).
 
+## Amendment, 2026-12-31: what `compare` covers
+
+`compare` with a margin applies the gate's rules to new errors, edited cases and stopped runs ([DR-0062](DR-0062-compare-follows-the-gate.md)). It doesn't check critical cases, critical checks or limits, and only warns about missing repeats, so its verdict can differ from the gate's.

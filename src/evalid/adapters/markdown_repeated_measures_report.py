@@ -113,8 +113,9 @@ _ABOUT = {
 
 def _about(result: RepeatedResult) -> str:
     caution = (
-        " 'Not worse' readings use each pair's unadjusted interval, so with several pairs the "
-        "chance that at least one of them is wrong is higher than the stated level."
+        " 'Not worse' and 'about the same' readings use each pair's unadjusted interval, so "
+        "with several pairs the chance that at least one of them is wrong is higher than "
+        "the stated level."
         if result.setup.margin is not None and len(result.pairwise) > 1
         else ""
     )

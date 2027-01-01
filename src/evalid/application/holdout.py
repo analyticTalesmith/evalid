@@ -7,7 +7,7 @@ from datetime import datetime
 from fractions import Fraction
 from pathlib import Path
 
-from evalid.domain.analysis import ComparisonResult
+from evalid.domain.analysis import SHOWN_SAFE, ComparisonResult
 from evalid.domain.evaluation import EvaluationRun
 from evalid.domain.holdout import (
     WITHHELD,
@@ -223,7 +223,7 @@ def verdict_levels(
     def rejects(hypothesis: int, share: Fraction) -> bool:
         verdict = compare_at(hypothesis % count, 1 - float(share) * alpha).decision.verdict
         if has_margin and hypothesis < count:  # non-inferiority
-            return verdict in ("improved", "non_inferior")
+            return verdict in SHOWN_SAFE
         return verdict == "improved"
 
     outcome = graphical_procedure(graph, rejects)
@@ -329,7 +329,8 @@ def _notes(
                 f"by {procedure}, so the chance that any of them is falsely shown "
                 f"{'better' if margin is None else 'better or not worse'} stays within it "
                 "(nominal). Each candidate is shown at the confidence it was finally tested at, so "
-                "the intervals are not simultaneous, and a worse reading is descriptive. The "
+                "the intervals are not simultaneous, and a worse reading is descriptive, as is the "
+                "upper side of an equivalent one. The "
                 "candidates were not compared with each other, so this does not show which one "
                 "is best."
             )

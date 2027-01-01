@@ -134,7 +134,9 @@ class Drilldown:
     by_tag: tuple[TagChange, ...]
 
 
-Verdict = Literal["improved", "non_inferior", "regressed", "inconclusive"]
+Verdict = Literal["improved", "equivalent", "non_inferior", "regressed", "inconclusive"]
+SHOWN_SAFE: frozenset[Verdict] = frozenset({"improved", "equivalent", "non_inferior"})
+"""The verdicts that rule out a decline as large as the margin, or show an improvement."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -147,6 +149,15 @@ class MarginDecision:
     explanation: str
     no_verdict: bool = False
     """Inconclusive because the data can't support any verdict, whatever the interval says."""
+
+
+@dataclass(frozen=True, slots=True)
+class NewErrors:
+    """The candidate's errors beyond the baseline's rate, and the decision if they are counted
+    as failures (DR-0062)."""
+
+    count: int
+    decision: MarginDecision
 
 
 @dataclass(frozen=True, slots=True)
@@ -163,6 +174,46 @@ class ComparisonResult:
     score_unavailable_reason: str | None
     repeats: RepeatSummary | None = None
     drilldown: Drilldown | None = None
+    new_errors: NewErrors | None = None
+    """Set by `compare`. The gate has its own recount, which also covers missing runs."""
+    unchecked_for_edits: int = 0
+    """Cases whose candidate lacks the definition the baseline records. Set by `compare`."""
+    missing_runs: int = 0
+    """Repeats the baseline has and the candidate doesn't. Set by `compare`, which only warns."""
+
+    @property
+    def shown_safe(self) -> bool:
+        """Whether the decision clears the margin, also with new errors counted as failures."""
+        decisions = [self.decision, *([self.new_errors.decision] if self.new_errors else [])]
+        return all(decision.verdict in SHOWN_SAFE for decision in decisions)
+
+    @property
+    def warnings(self) -> tuple[str, ...]:
+        """What the verdict leaves out, to show beside it."""
+        errors: list[str] = []
+        if left_out := self.excluded_error_pairs:
+            verb = "case was" if left_out == 1 else "cases were"
+            errors.append(f"{left_out} {verb} left out because of errors.")
+        if self.new_errors is not None:
+            count = self.new_errors.count
+            errors.append(
+                f"Counting the candidate's {count} new error{'' if count == 1 else 's'} as "
+                f"failures, the verdict is {self.new_errors.decision.verdict}."
+            )
+        found = [" ".join(errors)] if errors else []
+        if missing := self.missing_runs:
+            found.append(
+                f"The candidate has {missing} fewer run{'' if missing == 1 else 's'} than the "
+                "baseline on the same cases. If you didn't plan that, some may have crashed "
+                "before they were saved; only `evalid gate` counts them as failures."
+            )
+        if unchecked := self.unchecked_for_edits:
+            found.append(
+                f"{unchecked} case{'' if unchecked == 1 else 's'} couldn't be checked for "
+                "edits: the baseline records what each asked or expected, and the candidate "
+                "doesn't in the same form."
+            )
+        return tuple(found)
 
 
 @dataclass(frozen=True, slots=True)

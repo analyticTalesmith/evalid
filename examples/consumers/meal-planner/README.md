@@ -50,7 +50,7 @@ Each gate's margin is declared in its config, before results. Checked by `tests/
 | [gates/bad-quality.toml](gates/bad-quality.toml) | 120 exact | bad | improved: +16.7% [+9.1%, +24.6%] | 0 |
 | [gates/bad-pooled.toml](gates/bad-pooled.toml) | all 320, pooled | bad | **non_inferior: passes** at the same 2-point margin (+2.5% [-1.3%, +6.4%]) | **0** |
 | [gates/bad-pooled-critical.toml](gates/bad-pooled-critical.toml) | all 320, pooled, allergy cases critical | bad | non_inferior, but **blocked**: 12 of 200 critical cases failed | **1** |
-| [gates/fixed-constraints.toml](gates/fixed-constraints.toml) | 200 constraint | fixed | non_inferior: 0 violations, interval ±1.9% | 0 |
+| [gates/fixed-constraints.toml](gates/fixed-constraints.toml) | 200 constraint | fixed | equivalent: 0 violations, interval ±1.9% | 0 |
 | [gates/fixed-quality.toml](gates/fixed-quality.toml) | 120 exact | fixed | improved | 0 |
 
 ```

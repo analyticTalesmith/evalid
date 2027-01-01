@@ -34,7 +34,7 @@ uv run evalid --help
 
 The repository's own Promptfoo suite (`evalid run`) also needs Node.js 24.15 or later and `npm ci`; it uses a deterministic fake model, so it needs no network or API key. Every analysis command works without Node.
 
-**From a wheel:** download it from the [latest release](https://github.com/analyticTalesmith/evalid/releases/latest) and install the file with a tool such as `pipx install <path-to-wheel>`. To build one yourself from a checkout, build the labeling page first, with Node.js, so the wheel can carry it; the wheel lands in `dist/`:
+**From a wheel:** download it from the [latest release](https://github.com/analyticTalesmith/evalid/releases/latest) and install the file with a tool such as `pipx install <path-to-wheel>`. This page describes the current source, which is ahead of the 0.2.0 wheel. The [changelog](CHANGELOG.md) lists what isn't released yet, including stricter `compare --gate` rules. To build one yourself from a checkout, build the labeling page first, with Node.js, so the wheel can carry it; the wheel lands in `dist/`:
 
 ```powershell
 npm ci --prefix labelling-ui
@@ -70,7 +70,7 @@ uv run evalid plan detectable --cases 60 --discordant-rate 0.2
 With 60 cases and a 20% discordant rate, improvements of about 15.9 points or more are detectable at 80% power.
 ```
 
-Add your repeats and price per call, and `plan` also shows the calls, the cost and what a smaller budget could detect. See [keeping evals in CI affordable](docs/runbooks/affordable-ci.md).
+Add your repeats and price per call, and `plan` also shows the calls, the cost and what a smaller budget could detect. These cost options are newer than the 0.2.0 wheel, so they need an install from source for now. See [keeping evals in CI affordable](docs/runbooks/affordable-ci.md).
 
 The walkthrough also covers writing the cases, running both versions with Promptfoo, finding where version 1 went wrong with `classification report`, and gating the change.
 
@@ -79,7 +79,7 @@ The walkthrough also covers writing the cases, running both versions with Prompt
 Run `evalid <command> --help` for every option. Each linked example has its data, the exact commands and how to read the output.
 
 **Two versions on the same cases**
-- `compare`: is B better than A, or not worse within a margin declared in advance? ([getting started](examples/getting-started/README.md))
+- `compare`: is B better than A, about the same, or not worse within a margin declared in advance? ([getting started](examples/getting-started/README.md))
 - `plan`: how many cases a study needs, or the smallest change a suite can detect. ([getting started, step 6](examples/getting-started/README.md#6-was-the-suite-big-enough))
 
 **Scores, latency and cost**
@@ -123,13 +123,13 @@ Run `evalid <command> --help` for every option. Each linked example has its data
 
 Every report states its method, its sample size and its limits. Main estimates carry an interval with the method named; where one has none, the report says so. Reports contain case IDs, tags and numbers, never prompts or outputs.
 
-- **Comparison verdicts** are `improved`, `regressed`, `non_inferior` (not worse by more than the declared margin) or `inconclusive`. `fairness` reads `within_margin`, `beyond_margin` or `inconclusive`. Descriptive reports such as `validity` give no verdict.
+- **Comparison verdicts** are `improved`, `regressed`, `equivalent` (within the declared margin both ways), `non_inferior` (not worse by more than the margin) or `inconclusive`. `fairness` reads `within_margin`, `beyond_margin` or `inconclusive`. Descriptive reports such as `validity` give no verdict.
 - **"No difference was detected" never means "the versions are the same".** Showing that a change is not worse needs a margin declared before the results are seen.
 - **Intervals and p-values are nominal:** they hold under each method's stated assumptions, such as cases being independent. Repeated runs of one case are never counted as extra cases (`--repeated`).
 
-**When Evalid refuses.** It stops with exit code 2 rather than guess: when an input can't be read, when a required declaration is missing (classification needs `--classes`; classes are never inferred from the data), or when the data can't support the method, such as no case that pairs across the two runs or too few pairs for a test. The message says why. Some reports also mark a result as under-powered instead of naming a winner. `inconclusive` is not a refusal: the analysis ran, but the interval doesn't settle the question.
+**When Evalid refuses.** It stops with exit code 2 rather than guess: when an input can't be read, when a required declaration is missing (classification needs `--classes`; classes are never inferred from the data), or when the data can't support the method, such as no case that pairs across the two runs, too few pairs for a test, or a case whose inputs or checks changed between them. The message says why. Some reports also mark a result as under-powered instead of naming a winner. `inconclusive` is not a refusal: the analysis ran, but the interval doesn't settle the question.
 
-**Machine-readable results.** The analysis commands take `--json PATH`, or `--json -` for standard output, using the versioned `evalid.result.v1` schema ([DR-0044](docs/decisions/DR-0044-json-results.md)).
+**Machine-readable results.** The analysis commands take `--json PATH`, or `--json -` for standard output, using the versioned `evalid.result.v2` schema ([DR-0044](docs/decisions/DR-0044-json-results.md)).
 
 ### Exit codes
 
@@ -155,11 +155,14 @@ uv run evalid gate --config eval-gate.toml
 | `regressed` | Blocked | Blocked |
 | Latency, cost or score shown to be worse than a limit you set | Blocked | Blocked |
 | `inconclusive`, or a limit the runs can't settle | Passes with a warning | Blocked |
-| `non_inferior` or `improved` | Passes | Passes |
+| `non_inferior`, `equivalent` or `improved` | Passes | Passes |
+| A critical case, or one that ran a `critical_checks` check, is deleted with `allow_case_changes` on (otherwise the run is refused) | Blocked | Blocked |
 
 `evalid baseline accept` makes a run the baseline, without storing prompts or outputs, and the [CI recipe](examples/ci/README.md) gates another repository's pull requests. The [runbook](docs/runbooks/consumer-gate.md) covers what happens as a suite changes.
 
-The gate exits 0 when it passes and 1 when it blocks. A warning says how large a decline can't be ruled out; it doesn't mean the change is safe. Two results block even then: new errors or missing repeats that amount to a regression when counted as failures, and repeated runs that can't support a verdict but fell by at least the margin. On a small suite the default lets many real declines through with only a warning, so check what yours can detect with `evalid plan detectable`, and use the strict mode before a release ([DR-0055](docs/decisions/DR-0055-gate-policy.md)). A reusable GitHub Actions workflow is in [`.github/workflows/eval-gate.yml`](.github/workflows/eval-gate.yml); see the [consumer gate runbook](docs/runbooks/consumer-gate.md) and the [meal planner example](examples/consumers/meal-planner/README.md), where a change that improves plans but drops an allergy rule is caught.
+The gate exits 0 when it passes and 1 when it blocks. A warning says how large a decline can't be ruled out; it doesn't mean the change is safe. Two results block even then: new errors or missing repeats that amount to a regression when counted as failures, and repeated runs that can't support a verdict but fell by at least the margin. On a small suite the default lets many real declines through with only a warning, so check what yours can detect with `evalid plan detectable`, and use the strict mode before a release ([DR-0055](docs/decisions/DR-0055-gate-policy.md)). A reusable GitHub Actions workflow is in [`.github/workflows/eval-gate.yml`](.github/workflows/eval-gate.yml). It is tested locally but hasn't run on GitHub from another repository yet; see the [consumer gate runbook](docs/runbooks/consumer-gate.md) and the [meal planner example](examples/consumers/meal-planner/README.md), where a change that improves plans but drops an allergy rule is caught.
+
+**`compare --gate`** needs no config file. It exits 1 unless the change is shown to be no worse than the margin, also with new errors counted as failures, and it refuses edited cases. It doesn't check critical cases, critical checks or limits, and it only warns about missing repeats ([DR-0062](docs/decisions/DR-0062-compare-follows-the-gate.md)).
 
 **Badge and comment.** `badge` and `comment` turn a result saved with `--json` into an SVG or text badge and a pull-request comment ([DR-0046](docs/decisions/DR-0046-verdict-badge-and-comment.md)). The comment's first line is `<!-- evalid:comment -->`, so a workflow can find and update it.
 
@@ -179,7 +182,8 @@ claude mcp add evalid -- uv run --project <path-to-evalid-checkout> evalid mcp
 
 ## Privacy and security
 
-- **It never needs prompt or output text.** The analyses work on case IDs, outcomes, scores and labels. Reports carry case IDs, tags and numbers; text from input files is escaped before it reaches a report.
+- **The analysis commands don't need prompt or output text.** They work on case IDs, outcomes, scores and labels. Reports carry case IDs, tags and numbers; text from input files is escaped before it reaches a report.
+- **Hand review does read outputs.** `review prepare` and `label` show a person the outputs to judge, and the items file that `review prepare` writes (`--cases`) holds them in full. Keep that file as private as the outputs themselves.
 - **Local only.** No Evalid command sends data off your machine. The bundled `run` uses a fake model and turns off Promptfoo's telemetry, sharing and update checks; when you run Promptfoo yourself, set the same options, as the [getting-started example](examples/getting-started/README.md#2-run-both-versions) shows.
 - **Labeling tool.** `evalid label` serves a page on 127.0.0.1 for one local user, with no login.
 - **Checks.** ruff's security rules run with the lint; `scripts/security_scan.py` runs Semgrep, zizmor, pip-audit and npm audit. See the [threat model](docs/security/stride.md).

@@ -39,16 +39,20 @@ from evalid.domain.means import MeanResult
 from evalid.domain.repeatability import RepeatabilityResult
 from evalid.domain.results_table import RepeatedResult
 
-SCHEMA = "evalid.result.v1"
+SCHEMA = "evalid.result.v2"
+READABLE_SCHEMAS = ("evalid.result.v1", SCHEMA)
+"""Saved results a badge or comment can be made from. v1 had no `equivalent` verdict and no
+`warnings`, and is otherwise the same (DR-0062)."""
 
 VERDICT_WORDS = {
     "improved": "improved",
+    "equivalent": "equivalent",
     "non_inferior": "not_worse",
     "regressed": "worse",
     "inconclusive": "inconclusive",
     "borderline": "inconclusive",
 }
-"""The four user-facing verdict words, from the domain's decision and reading values."""
+"""The user-facing verdict words, from the domain's decision and reading values."""
 
 
 def to_jsonable(value: object) -> Any:
@@ -105,7 +109,7 @@ def readings_for(result: object) -> list[PlainLanguage]:
 
 
 def verdict_for(result: object, readings: list[PlainLanguage]) -> str | None:
-    """One of the four verdict words for a directional comparison, otherwise None.
+    """One of the verdict words for a directional comparison, otherwise None.
 
     A margin decision wins (`compare`, `gate`, `classification compare`). Otherwise only a
     two-condition comparison with a declared better direction gets a word, from its single
@@ -126,8 +130,16 @@ def verdict_for(result: object, readings: list[PlainLanguage]) -> str | None:
     return None
 
 
+def warnings_for(result: object) -> list[str]:
+    """What the result's report warns of, in one place for every command that has warnings."""
+    if isinstance(result, GateOutcome):
+        return list(result.reasons) if result.status == "warning" else []
+    found: object = getattr(result, "warnings", ())
+    return [str(item) for item in cast(Iterable[object], found)]
+
+
 def envelope(command: str, version: str, exit_code: int, result: object) -> dict[str, Any]:
-    """The `evalid.result.v1` envelope for a command that produced a result."""
+    """The `evalid.result.v2` envelope for a command that produced a result."""
     readings = readings_for(result)
     return {
         "schema": SCHEMA,
@@ -135,6 +147,7 @@ def envelope(command: str, version: str, exit_code: int, result: object) -> dict
         "command": command,
         "exit_code": exit_code,
         "verdict": verdict_for(result, readings),
+        "warnings": warnings_for(result),
         "readings": [
             {
                 "reading": item.verdict,
@@ -158,6 +171,7 @@ def error_envelope(
         "command": command,
         "exit_code": exit_code,
         "verdict": None,
+        "warnings": [],
         "readings": [],
         "error": {"kind": kind, "message": message},
     }
@@ -175,14 +189,16 @@ def is_result_file(text: str) -> bool:
         data: object = json.loads(text)
     except json.JSONDecodeError:
         return False
-    return isinstance(data, dict) and cast(dict[str, object], data).get("schema") == SCHEMA
+    return (
+        isinstance(data, dict) and cast(dict[str, object], data).get("schema") in READABLE_SCHEMAS
+    )
 
 
 def _holdout_verdict(result: HoldoutResult) -> str:
-    """The best candidate's word: improved if any candidate is, not_worse if any is
-    non-inferior, worse only if every candidate is worse (DR-0053)."""
+    """The best candidate's word: improved if any candidate is, then equivalent, then
+    not_worse, and worse only if every candidate is worse (DR-0053)."""
     words = {VERDICT_WORDS[c.comparison.decision.verdict] for c in result.candidates}
-    for word in ("improved", "not_worse", "inconclusive"):
+    for word in ("improved", "equivalent", "not_worse", "inconclusive"):
         if word in words:
             return word
     return "worse"

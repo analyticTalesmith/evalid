@@ -33,7 +33,7 @@ on:
         required: true
     outputs:
       verdict:
-        description: improved, non_inferior, regressed or inconclusive.
+        description: improved, equivalent, non_inferior, regressed or inconclusive.
         value: ${{ jobs.gate.outputs.verdict }}
       passed:
         description: true unless the gate blocked. A warning also gives true; read status.

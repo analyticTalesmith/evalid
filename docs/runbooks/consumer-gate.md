@@ -80,7 +80,7 @@ shows it, and warns when the baseline and candidate ran on different models.
 |---|---|
 | Cases added | Compares the shared cases, and warns if an added case failed. |
 | Cases removed or edited | Refuses. Run the baseline version on the new suite and accept that run, or set `allow_case_changes = true` to leave them out: a warning at best, and a block in strict mode. |
-| A critical case removed or edited | Blocks, even with `allow_case_changes`. |
+| A critical case removed or edited, or a case that ran a critical check removed | Blocks, even with `allow_case_changes`. |
 
 An edit is a change to a Promptfoo test's `vars`, `assert`, `threshold`, `options` or
 `providerOutput`, or to a JSONL row's `case_version` or `expected`. Not noticed: edits inside a file
@@ -95,7 +95,7 @@ uv run --project <path-to-evalid> evalid gate --config eval-gate.toml
 
 | Exit code | Meaning |
 |---:|---|
-| 0 | Passed (`improved` or `non_inferior`: not worse by more than the margin), or passed with a warning: `inconclusive` (not shown safe, and not shown worse), a limit the runs can't settle, or something the comparison doesn't cover, such as removed, edited or failing added cases, or cached responses. |
+| 0 | Passed (`improved`, `equivalent`: within the margin both ways, or `non_inferior`: not worse by more than the margin), or passed with a warning: `inconclusive` (not shown safe, and not shown worse), a limit the runs can't settle, or something the comparison doesn't cover, such as removed, edited or failing added cases, or cached responses. |
 | 1 | Blocked: `regressed`, a critical case failed, errored, is missing a repeat, or was removed, edited or not checkable for edits, new candidate errors or missing repeats that amount to a regression when counted as failures, repeated runs that support no verdict but fell by at least the margin, a latency, cost or score limit shown to be exceeded, or, with `block_on = "not_shown_safe"`, `inconclusive` (a limit included) or baseline cases that were left out or couldn't be checked for edits. |
 | 2 | Invalid input: config or export problem. Nothing is written; the message says what to fix. |
 
@@ -106,7 +106,7 @@ time, and 91% on 200 cases ([DR-0055](../decisions/DR-0055-gate-policy.md)). Bef
 use `block_on = "not_shown_safe"` on a larger suite.
 
 **Critical checks** block on any failure of a named check, even in a case that passed, and when the
-check gave no result or was removed. The names are your Promptfoo assertions' `metric`, or JSONL's
+check gave no result or was removed, including by deleting the case. The names are your Promptfoo assertions' `metric`, or JSONL's
 `checks`. Use them only for rules that hold every time: a check that fails once in 200 cases would
 block about 63% of runs of a 200-case suite ([DR-0059](../decisions/DR-0059-fit-a-real-consumer.md)).
 

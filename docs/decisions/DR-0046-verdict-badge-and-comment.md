@@ -42,3 +42,7 @@ A hosted Evalid exists (live badges), or a workflow needs the comment posted by 
 ## Amendment, 2026-12-25
 
 For a `gate` result, the comment opens with the gate's status when it is `blocked` or `warning`, and names the comparison's verdict below it. A blocked gate's badge reads "blocked" in the `worse` color, so a change stopped by a critical case never shows as "improved" ([DR-0055](DR-0055-gate-policy.md)). Other badges and comments are unchanged.
+
+## Amendment, 2026-12-31: new errors and warnings
+
+Badges and comments read v1 and v2 results ([DR-0062](DR-0062-compare-follows-the-gate.md)). `equivalent` has the color of `not_worse`. When `compare` found new errors, the sample says how many, and the comment shows the result's warnings.

@@ -362,9 +362,9 @@ def test_repeated_comparison_averages_cases_and_reports_every_unit() -> None:
     )
     assert "paired t interval" in interval.method
     assert "21 df" in interval.method
-    # The declared margin reaches the verdict: with it the interval is non-inferior.
+    # The declared margin reaches the verdict: with it the interval shows equivalence.
     assert result.decision.margin == 0.9
-    assert result.decision.verdict == "non_inferior"
+    assert result.decision.verdict == "equivalent"
     assert not result.decision.explanation.startswith("No verdict")
     # Per-observation Wilson intervals would treat repeats as independent, so none is given.
     assert result.baseline.pass_rate is None
@@ -517,7 +517,7 @@ def test_repeated_comparison_without_a_margin_stays_inconclusive_where_one_would
     )
     undeclared = ANALYZER.compare(baseline, candidate, CONFIDENCE, ITERATIONS, SEED, repeated=True)
 
-    assert declared.decision.verdict == "non_inferior"
+    assert declared.decision.verdict == "equivalent"
     assert undeclared.decision.margin is None
     assert undeclared.decision.verdict == "inconclusive"
 

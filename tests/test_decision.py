@@ -130,7 +130,10 @@ def _interval(lower: float, upper: float) -> DifferenceInterval:
     [
         (0.02, 0.30, 0.05, "improved"),
         (-0.03, 0.20, 0.05, "non_inferior"),
-        (-0.04, -0.01, 0.05, "non_inferior"),
+        (-0.04, -0.01, 0.05, "equivalent"),
+        (-0.03, 0.04, 0.05, "equivalent"),
+        (0.01, 0.04, 0.05, "improved"),
+        (-0.01, 0.01, None, "inconclusive"),
         (-0.20, -0.01, 0.05, "regressed"),
         (-0.20, 0.10, 0.05, "inconclusive"),
         (0.02, 0.30, None, "improved"),
@@ -164,7 +167,7 @@ def test_inconclusive_verdict_does_not_claim_no_effect() -> None:
 def test_small_real_decline_within_margin_is_called_out() -> None:
     decision = margin_verdict(_interval(-0.04, -0.01), 0.05)
 
-    assert decision.verdict == "non_inferior"
+    assert decision.verdict == "equivalent"
     assert "smaller than the margin" in decision.explanation
 
 

@@ -21,22 +21,23 @@ The voice is the one the reports already use, written down so it stays consisten
 
 - **Precise:** every number has its n and an interval; terms match R and SPSS ([terminology](../terminology.md)).
 - **Plain:** every report opens with what it means for a non-statistician ([DR-0037](../decisions/DR-0037-plain-language-reading.md)).
-- **Honest about uncertainty:** "no difference was detected", never "they're the same"; "not worse by more than the margin", never "equivalent".
+- **Honest about uncertainty:** "no difference was detected", never "they're the same"; "not worse by more than the margin" when only a decline is ruled out, and "equivalent" only when a gain of that size is ruled out too.
 - **Refuses with a way forward:** a refusal always says what to do instead.
 - **No hype:** no "AI-powered", no "accuracy guaranteed".
 
 ### The verdict
 
-Evalid's recognizable output is its verdict. Use the same four words everywhere: CLI, reports, MCP tools, PR comments and badges.
+Evalid's recognizable output is its verdict. Use the same five words everywhere: CLI, reports, MCP tools, PR comments and badges.
 
 | Verdict | Meaning | Color role |
 |---|---|---|
 | **improved** | The interval is entirely above zero | positive |
+| **equivalent** | The interval is inside the declared margin on both sides | neutral-positive |
 | **not worse** | The interval is above minus the declared margin | neutral-positive |
 | **inconclusive** | Not enough evidence either way | neutral |
 | **worse** | Evidence the candidate is worse | negative |
 
-The exact rules differ by command and are set in each command's decision record; this table is the shared vocabulary, not a new rule. Today the code uses `improved`, `non_inferior`, `regressed`, `inconclusive`, and `borderline` (when the exact test and the interval disagree). The rename should show users these four words, keep `borderline` as a qualifier, and keep the precise terms in the methods docs.
+The exact rules differ by command and are set in each command's decision record; this table is the shared vocabulary, not a new rule. Today the code uses `improved`, `equivalent`, `non_inferior`, `regressed`, `inconclusive`, and `borderline` (when the exact test and the interval disagree). The rename should show users these five words, keep `borderline` as a qualifier, and keep the precise terms in the methods docs.
 
 **The verdict badge** is the main brand asset: a one-line, shareable result for PRs and READMEs:
 
@@ -103,7 +104,7 @@ These make Evalid the referee an agent uses before it claims a change helped. It
 **Evalid 1.0 is complete when:**
 
 1. **Renamed:** package, command and import are `evalid`; reports and docs use the name.
-2. **Machine-readable:** every command can emit JSON with a stable, versioned schema and the four verdict words.
+2. **Machine-readable:** every command can emit JSON with a stable, versioned schema and the five verdict words.
 3. **Agent-ready:** a local MCP server exposes the main commands.
 4. **Does it still hold:** US-20 (a model gateway, so one suite runs across models), US-45 (run-to-run repeatability), US-46 (drift over time) and US-47 (asset × model consistency), so "does my skill still help on the new model?" has one command.
 5. **Agent integrity:** sealed holdout and attempt counting. Built (US-71, US-72, `evalid holdout`).
@@ -119,8 +120,10 @@ These make Evalid the referee an agent uses before it claims a change helped. It
 ## 4. Ticketed follow-ups
 
 - **Graded Inspect scores in `drift --add-run`:** the run reader needs a pass or fail, so `--metric score` refuses them ([DR-0058](../decisions/DR-0058-drift-alerts.md)).
+- **npm advisories, 2026-12-31:** `npm audit` reports 6 (one high, in `ws`) in packages Promptfoo brings in for development, such as `minimatch`, `mongoose` and `ws`. None is in the wheel. `npm audit fix` updates the lock file; rerun the bundled suite afterward.
 - **A smallest step for scores and costs in drift alerts:** a baseline that hardly varies alerts on tiny changes. Consider a declared minimum change.
-- **Edited cases outside the gate:** `compare`, `holdout` and the other paired commands don't notice a case whose definition changed under the same ID ([DR-0056](../decisions/DR-0056-gate-in-a-real-pipeline.md)).
+- **Edited cases outside the gate and `compare`:** `holdout` and the other paired commands don't notice a case whose definition changed under the same ID ([DR-0062](../decisions/DR-0062-compare-follows-the-gate.md)).
+- **Judge calibration and the gate:** decide whether an uncalibrated or poor judge, or the corrected pass rate, should warn or block, once a judge has been calibrated on real labels ([DR-0062](../decisions/DR-0062-compare-follows-the-gate.md)).
 - **Refusals in the job summary:** when the gate refuses a run (exit 2), the reason is only in the step log.
 - **Repeats and suite changes:** the gate refuses `repeated = true` when only added cases repeat, reports a lost repeat of a case with several definitions as an edit, and doesn't check added cases for missing repeats.
 - **Unmeasurable limits hide other blocks:** a limit that can't be checked refuses the run (exit 2), so critical failures in the same run aren't reported. Decide whether to report both ([DR-0057](../decisions/DR-0057-gate-limits.md)).
@@ -144,4 +147,4 @@ These make Evalid the referee an agent uses before it claims a change helped. It
 - **A `--design same|different` flag for `consistency`**, to override the detected design when case ids coincide by accident; a warning covers it for now ([DR-0051](../decisions/DR-0051-asset-effect-consistency-across-models.md)).
 - **Provider ids with `@` or several `/`** (`vertex:claude-3-5-sonnet-v2@20241022`, `fireworks:accounts/fireworks/models/…`, `cloudflare-ai:chat:@cf/…`, `ollama:chat:hf.co/…`) are refused unless labeled; allow them without letting `user:pass@host` through ([DR-0050](../decisions/DR-0050-run-the-matrix-elsewhere.md)).
 - **REML τ² and the Knapp-Hartung adjustment** for consistency studies with very few models ([DR-0051](../decisions/DR-0051-asset-effect-consistency-across-models.md)).
-- **MCP `outputSchema`:** declare the `evalid.result.v1` schema on every tool, so 2025-06-18 clients can validate `structuredContent`.
+- **MCP `outputSchema`:** declare the `evalid.result.v2` schema on every tool, so 2025-06-18 clients can validate `structuredContent`.

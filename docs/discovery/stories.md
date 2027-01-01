@@ -708,6 +708,8 @@ Scenario: A margin is required
   And when a margin is given, the report records whether it came from a configuration file or the command line, so a reader can judge whether it was declared in advance
 ```
 
+**Partly built 2026-12-31:** `compare`, `gate` and `classification compare` say `equivalent` when the interval lies inside the margin on both sides ([DR-0062](../decisions/DR-0062-compare-follows-the-gate.md)), and `means --better --margin` reads "About the same". The word is `equivalent`, not "within margin". Still open: TOST p-values, independent pass/fail groups, and the planning estimate for an inconclusive result.
+
 ## US-45 — Measure run-to-run repeatability of one configuration (P1)
 
 **As a builder whose model calls are not deterministic, I need** a report of how much one fixed configuration's outcomes vary across repeated runs of the same cases, **in order to** know which cases are unstable and how much of an observed change could be run-to-run noise.
@@ -1786,4 +1788,32 @@ Scenario: A cost that would be understated
   Given judge calls and a price, but no price for the judge
   When I run evalid plan
   Then it refuses and says which price is missing
+```
+
+## US-79 — Trust a quick comparison as much as the gate (P1)
+
+**As a builder or agent checking a change with `compare`, I need** it to catch what the gate would catch in the same two runs, and to say when two versions are about the same, **in order to** not report a change as safe when it isn't.
+
+```gherkin
+Scenario: The candidate crashes on cases the baseline passed
+  Given new errors that amount to a regression when counted as failures
+  When I run evalid compare with a margin and --gate
+  Then it exits 1
+  And the report, the JSON and the badge show the new errors beside the verdict
+
+Scenario: A case was edited between the runs
+  Given a case whose inputs or checks changed under the same ID
+  When I run evalid compare
+  Then it refuses and says how many cases were edited, without showing their content
+
+Scenario: The two versions are about the same
+  Given an interval that lies inside the margin on both sides
+  When I read the result
+  Then the verdict is equivalent
+  And a decline shown inside the margin is still mentioned
+
+Scenario: A guardrail case is deleted
+  Given a case that ran a critical check in the baseline
+  When the candidate's suite no longer has it, even with case changes allowed
+  Then the gate blocks
 ```

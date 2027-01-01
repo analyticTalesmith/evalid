@@ -50,3 +50,7 @@ The gate's statistics were sound, but ordinary pipelines broke around them: any 
 ## Amendment, 2026-12-25: latency and cost in accepted baselines
 
 An accepted baseline also keeps each run's `latency_ms` and `cost`, except from cached responses, for the limits in [DR-0057](DR-0057-gate-limits.md).
+
+## Amendment, 2026-12-31: `compare` checks for edited cases
+
+`compare` now refuses cases edited under the same ID, by item 4's definition ([DR-0062](DR-0062-compare-follows-the-gate.md)). `holdout` and the other paired commands still don't.

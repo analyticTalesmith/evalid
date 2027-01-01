@@ -12,7 +12,7 @@ from evalid.adapters.gate_outputs import annotation
 from evalid.adapters.share_outputs import VERDICT_COLORS
 from evalid.cli import main
 from evalid.domain.evaluation import CaseResult, EvaluationRun, ResultStatus
-from evalid.domain.gate import count_gaps_as_failures
+from evalid.domain.recount import count_gaps_as_failures
 from promptfoo_fixtures import row, write_export
 from workflow_yaml import mapping
 
@@ -191,9 +191,9 @@ def test_errors_the_baseline_shares_do_not_block(tmp_path: Path) -> None:
 
 
 def test_errors_cannot_hide_a_decline_behind_a_passing_verdict(tmp_path: Path) -> None:
-    """The evaluated cases alone read as non-inferior; the errors make it worse."""
+    """The evaluated cases alone read as equivalent; the errors make it worse."""
     assert _gate(tmp_path, _rows("p" * 200), _rows("p" * 150 + "e" * 50)) == 1
-    assert _summary(tmp_path)["verdict"] == "non_inferior"
+    assert _summary(tmp_path)["verdict"] == "equivalent"
 
 
 def test_a_uniform_collapse_in_repeated_runs_is_blocked(tmp_path: Path) -> None:
@@ -223,7 +223,7 @@ def test_new_errors_that_unsettle_a_passing_verdict_are_never_a_clean_pass(
 ) -> None:
     assert _gate(tmp_path, _rows("p" * 100), _rows("p" * 97 + "e" * 3), settings) == code
     summary = _summary(tmp_path)
-    assert (summary["verdict"], summary["status"]) == ("non_inferior", status)
+    assert (summary["verdict"], summary["status"]) == ("equivalent", status)
     assert "3 new errors" in " ".join(summary["reasons"])
 
 

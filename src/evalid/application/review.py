@@ -23,10 +23,10 @@ class ReviewService:
     def runs(
         self, ratings: Path, key: Path, baseline: Path, candidate: Path, rules: VerdictRules
     ) -> Verdicts:
-        """Write one run file per version, or nothing when any item cannot be decided."""
+        """Write one new run file per version, or nothing when any item cannot be decided or
+        either file exists."""
         verdicts = decide_verdicts(
             self._ratings.read(ratings).ratings, self._store.read_key(key), rules
         )
-        self._store.write_run(baseline, verdicts.baseline)
-        self._store.write_run(candidate, verdicts.candidate)
+        self._store.write_runs({baseline: verdicts.baseline, candidate: verdicts.candidate})
         return verdicts

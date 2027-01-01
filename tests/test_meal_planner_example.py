@@ -42,7 +42,7 @@ def consumer(tmp_path: Path) -> Path:
         ("gates/bad-quality.toml", "improved", 0),
         ("gates/bad-pooled.toml", "non_inferior", 0),
         ("gates/bad-pooled-critical.toml", "non_inferior", 1),
-        ("gates/fixed-constraints.toml", "non_inferior", 0),
+        ("gates/fixed-constraints.toml", "equivalent", 0),
         ("gates/fixed-quality.toml", "improved", 0),
     ],
 )

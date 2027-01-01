@@ -383,8 +383,8 @@ class ReviewStore(Protocol):
 
     def read_key(self, source: Path) -> tuple[KeyEntry, ...]: ...
 
-    def write_run(self, target: Path, outcomes: dict[str, str]) -> None:
-        """Write one version's verdicts as a run file."""
+    def write_runs(self, runs: Mapping[Path, Mapping[str, str]]) -> None:
+        """Write each version's verdicts as a run file, never over an existing one."""
         ...
 
 

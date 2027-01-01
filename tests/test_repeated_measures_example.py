@@ -37,6 +37,17 @@ def test_pass_fail_from_four_exports() -> None:
     )
 
 
+def test_an_about_the_same_reading_carries_the_several_pairs_caution(tmp_path: Path) -> None:
+    service = create_repeated_measures_service()
+    setup = RepeatedSetup(("model",), "opus-5-5", better="higher", margin=0.05)
+    result = service.analyze_csv(EXAMPLE / "quality.csv", "number", "rubric score", setup)
+    service.write_report(result, tmp_path / "report.md")
+
+    report = (tmp_path / "report.md").read_text("utf-8")
+    assert "About the same: opus-5-6 and opus-5-5" in report
+    assert "'Not worse' and 'about the same' readings use each pair's unadjusted" in report
+
+
 def test_rubric_score_from_the_csv() -> None:
     result = create_repeated_measures_service().analyze_csv(
         EXAMPLE / "quality.csv", "number", "rubric score", RepeatedSetup(("model",), "opus-5-5")

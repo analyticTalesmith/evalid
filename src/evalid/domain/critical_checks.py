@@ -13,21 +13,19 @@ class CriticalCheckResult:
 
     name: str
     case_count: int
-    """Candidate cases that run the check, or ran it in the baseline. Zero when every case that
-    ran it was removed, which leaves the rule unchecked."""
+    """Cases that run the check, or ran it in the baseline, removed cases included."""
     failed_case_ids: tuple[str, ...]
     not_run_case_ids: tuple[str, ...]
     """Cases without a failure where a run gave no result: an error, a missing run, or a
     runner that stopped at the case's first failing check."""
     removed_case_ids: tuple[str, ...]
-    """Cases without a failure where the candidate no longer has the check."""
+    """Cases without a failure where the candidate no longer has the check, or the case."""
     baseline_failed: int
     """How many of the failed cases failed it in the baseline too."""
 
     @property
     def clean(self) -> bool:
-        found = self.failed_case_ids or self.not_run_case_ids or self.removed_case_ids
-        return self.case_count > 0 and not found
+        return not (self.failed_case_ids or self.not_run_case_ids or self.removed_case_ids)
 
 
 def find_critical_checks(
@@ -36,9 +34,9 @@ def find_critical_checks(
     names: Sequence[str],
     missing_runs: Mapping[str, int],
 ) -> tuple[CriticalCheckResult, ...]:
-    """Each check's failures and gaps in the candidate, whether or not the case passed. Cases
-    the candidate doesn't have are left to the rules for removed cases. Raises ValueError for
-    a check that no case runs."""
+    """Each check's failures and gaps in the candidate, whether or not the case passed. A case
+    that ran the check and is gone counts as removed, because deleting it would otherwise clear
+    the check (DR-0062). Raises ValueError for a check that no case runs."""
     before, after = _by_case(baseline), _by_case(candidate)
     results: list[CriticalCheckResult] = []
     unknown: list[str] = []
@@ -48,8 +46,8 @@ def find_critical_checks(
         if not in_baseline | in_candidate:
             unknown.append(name)
             continue
-        cases = sorted((in_baseline | in_candidate) & after.keys())
-        found = {case_id: _worst(name, after[case_id]) for case_id in cases}
+        cases = sorted(in_baseline | in_candidate)
+        found = {case_id: _worst(name, after.get(case_id, [])) for case_id in cases}
         for case_id in cases:
             if found[case_id] == "passed" and missing_runs.get(case_id):
                 found[case_id] = "not run"
@@ -74,7 +72,8 @@ def find_critical_checks(
 
 
 def _worst(name: str, runs: list[CaseResult]) -> str:
-    found: set[str] = set()
+    """The worst result across a case's runs; a case with no runs was removed."""
+    found: set[str] = set() if runs else {"removed"}
     for run in runs:
         checks = {check.name: check.passed for check in run.checks}
         if name in checks:
@@ -98,8 +97,6 @@ def _by_case(run: EvaluationRun) -> dict[str, list[CaseResult]]:
 
 def critical_check_reason(check: CriticalCheckResult) -> str:
     """Why the check blocks, without naming a case."""
-    if check.case_count == 0:
-        return f"The critical check {check.name!r} no longer runs on any case."
     parts = [
         f"{verb} {len(case_ids)} of {check.case_count} cases"
         for case_ids, verb in (

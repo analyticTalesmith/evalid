@@ -58,3 +58,7 @@ An outside consumer needs a formal JSON Schema, or a domain refactor would renam
 ## Revision (2026-12-22, same day, before any release)
 
 A fresh review of the first version found that `--json -` broke on Windows pipes, that `classification compare` could give a verdict different from the one it printed, and that `null` versus `inconclusive` depended on the data. The rules above were revised in place, before anything relied on them: the verdict rule, ASCII on standard output, the error kinds and the path guards. The first version is commit d9a0190.
+
+## Amendment, 2026-12-31: schema v2
+
+[DR-0062](DR-0062-compare-follows-the-gate.md) adds the verdict word `equivalent`, so the schema is now `evalid.result.v2`. It also adds a top-level `warnings` list: what the verdict leaves out, for every command whose report has warnings. Nothing else changed. The same stability rule now applies within v2.

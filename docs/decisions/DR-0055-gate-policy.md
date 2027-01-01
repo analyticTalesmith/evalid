@@ -57,3 +57,7 @@ This replaces the last item under Consequences, and refines Decision 4.
 ## Amendment, 2026-12-25: more reasons to warn
 
 [DR-0056](DR-0056-gate-in-a-real-pipeline.md) adds warnings for added cases that don't pass, allowed removals and edits, and cached responses. Added cases and cached responses warn in both modes. Removed and edited cases that the config allows warn by default and block with `not_shown_safe`. So do cases that couldn't be checked for edits though the baseline allows it. A critical case that was removed, edited or couldn't be checked always blocks. This replaces the end of Decision 3: a case missing from the candidate is still refused by default, but one missing from the baseline is not.
+
+## Amendment, 2026-12-31: `equivalent`, and `compare --gate`
+
+`equivalent` passes wherever `non_inferior` does, here and in `holdout verdict --gate`. `compare --gate` now also needs a passing verdict with new errors counted as failures, which changes item 7 ([DR-0062](DR-0062-compare-follows-the-gate.md)).

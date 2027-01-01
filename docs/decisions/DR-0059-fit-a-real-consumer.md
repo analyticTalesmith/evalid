@@ -50,3 +50,7 @@ Listing files needs an edit for each run, and a folder would have to skip files 
 - A model is known only if the provider records it. Evalid can't tell whether the name is true.
 - A baseline accepted before this change has no checks and may name the provider instead of the model. Until it is accepted again, the gate may warn that the model changed, and can't notice a removed check unless the case's definition shows it.
 - A provider that picks among several models can record a different set each night, and then `drift` refuses the run.
+
+## Amendment, 2026-12-31: a removed case blocks
+
+[DR-0062](DR-0062-compare-follows-the-gate.md) reverses item 4. Deleting a case that ran a critical check now blocks, even with `allow_case_changes`. Otherwise a change could break a case and delete it, with only a warning. The cost item 4 named is accepted: where a critical check runs on every case, removing any case needs a new accepted baseline.

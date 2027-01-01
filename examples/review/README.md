@@ -10,7 +10,7 @@ Twelve support questions, answered by two made-up versions of an assistant. You 
 uv run evalid review prepare --baseline examples/review/baseline.csv --candidate examples/review/candidate.csv --cases reports/review/cases.csv --key reports/review/key.csv
 ```
 
-`cases.csv` holds the outputs in a shuffled order under IDs such as `item-001`. When both versions gave the same output for a case, it appears once. `key.csv` records what each item is: **don't show it, or the two input files, to the people labeling.** The command refuses to replace either file, so a key can't be swapped out from under labels already made.
+`cases.csv` holds the outputs in a shuffled order under IDs such as `item-001`. When both versions gave the same output for a case, it appears once. `key.csv` records what each item is: **don't show it, or the two input files, to the people labeling.** The command refuses to replace either file, so a key can't be swapped out from under labels already made. `review runs` in step 3 doesn't overwrite files either.
 
 ## 2. Label
 

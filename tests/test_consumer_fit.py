@@ -567,7 +567,7 @@ def test_a_critical_check_that_no_case_runs_any_more_blocks(tmp_path: Path) -> N
     for found in baseline[2:]:
         del found["testCase"]["assert"][0]
     assert _gate(tmp_path, baseline, baseline[2:], SAFE + ALLOW) == 1
-    assert "'safe' no longer runs on any case" in _reasons(tmp_path)
+    assert "'safe' was removed from 2 of 2 cases" in _reasons(tmp_path)
     assert "all 0 cases" not in (tmp_path / "out/report.md").read_text("utf-8")
 
 

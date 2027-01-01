@@ -12,8 +12,17 @@ from evalid.adapters.json_results import to_jsonable
 ROOT = Path(__file__).resolve().parents[1]
 GETTING_STARTED = ROOT / "examples" / "getting-started"
 MEANS = ROOT / "examples" / "means"
-VERDICTS = {"improved", "not_worse", "worse", "inconclusive", None}
-TOP_LEVEL = {"schema", "evalid_version", "command", "exit_code", "verdict", "readings", "result"}
+VERDICTS = {"improved", "equivalent", "not_worse", "worse", "inconclusive", None}
+TOP_LEVEL = {
+    "schema",
+    "evalid_version",
+    "command",
+    "exit_code",
+    "verdict",
+    "warnings",
+    "readings",
+    "result",
+}
 
 
 @pytest.fixture(autouse=True)
@@ -54,7 +63,7 @@ def test_compare_writes_the_envelope_to_a_file(
     assert "Verdict: improved" in out
     data = json.loads(target.read_text(encoding="utf-8"))
     assert set(data) == TOP_LEVEL
-    assert data["schema"] == "evalid.result.v1"
+    assert data["schema"] == "evalid.result.v2"
     assert data["command"] == "compare"
     assert data["exit_code"] == 0
     assert data["verdict"] == "improved"
@@ -73,7 +82,7 @@ def test_json_to_stdout_keeps_stdout_parseable(
     assert "Verdict: improved" in err
 
 
-def test_a_margin_decision_reads_not_worse(
+def test_a_margin_decision_reads_equivalent(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     same = str(GETTING_STARTED / "results-v2.json")
@@ -82,8 +91,8 @@ def test_a_margin_decision_reads_not_worse(
     code, out, _ = _run(argv, capsys)
     assert code == 0
     data = json.loads(out)
-    assert data["result"]["decision"]["verdict"] == "non_inferior"
-    assert data["verdict"] == "not_worse"
+    assert data["result"]["decision"]["verdict"] == "equivalent"
+    assert data["verdict"] == "equivalent"
 
 
 def test_means_verdict_comes_from_the_report_reading(
@@ -243,8 +252,8 @@ def test_every_example_command_writes_strict_json(
         assert "result" in data
 
 
-def test_v1_result_fields_are_pinned(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    """Within evalid.result.v1 fields are only added (DR-0044): a removal or rename fails here."""
+def test_v2_result_fields_are_pinned(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Within evalid.result.v2 fields are only added (DR-0044): a removal or rename fails here."""
     _, out, _ = _run(_compare(tmp_path, "--json", "-"), capsys)
     compare = set(json.loads(out)["result"])
     assert compare >= {

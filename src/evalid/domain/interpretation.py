@@ -16,6 +16,7 @@ Better = Literal["higher", "lower"]
 Reading = Literal[
     "improved",
     "regressed",
+    "equivalent",
     "non_inferior",
     "inconclusive",
     "higher",
@@ -121,6 +122,17 @@ def interpret_difference(
             if found and gain_high < 0
             else ""
         )
+        if gain_high < margin:
+            return PlainLanguage(
+                "equivalent",
+                f"About the same: {d.subject} and {d.reference} differ on {d.quantity} by less "
+                f"than the predeclared margin of {fmt(margin)} ({level} interval "
+                f"{interval}).{decline}",
+                "A change as large as the margin you said would matter is ruled out in both "
+                "directions at this confidence level.",
+                "It does not show the two are exactly the same, and it relies on the margin "
+                f"having been declared before looking at the results.{adjusted_note} {_SCOPE}",
+            )
         loss = f"at most {fmt(-gain_low)} worse" if gain_low < 0 else "no worse"
         return PlainLanguage(
             "non_inferior",

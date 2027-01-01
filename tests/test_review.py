@@ -199,6 +199,20 @@ def test_preparing_again_never_replaces_the_key_to_existing_labels(tmp_path: Pat
     assert (tmp_path / "key.csv").read_bytes() == key
 
 
+@pytest.mark.parametrize("taken", ["a.jsonl", "b.jsonl"])
+def test_runs_never_replaces_either_file_and_writes_neither(
+    tmp_path: Path, taken: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _prepare(tmp_path, BASELINE, CANDIDATE)
+    _label(tmp_path, {"ann": ALL_LABELS})
+    (tmp_path / taken).write_text("mine", encoding="utf-8")
+
+    assert _runs(tmp_path) == 2
+    assert "already exists" in capsys.readouterr().err
+    assert (tmp_path / taken).read_text("utf-8") == "mine"
+    assert sorted(p.name for p in tmp_path.glob("?.jsonl")) == [taken]
+
+
 def test_ratings_of_items_the_key_does_not_know_are_refused(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

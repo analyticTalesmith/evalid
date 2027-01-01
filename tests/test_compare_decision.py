@@ -69,14 +69,14 @@ def test_report_states_the_margin_was_not_declared(tmp_path: Path) -> None:
     assert "Inconclusive" in report
 
 
-def test_large_sample_with_one_flip_is_non_inferior_at_a_generous_margin(tmp_path: Path) -> None:
+def test_large_sample_with_one_flip_is_equivalent_at_a_generous_margin(tmp_path: Path) -> None:
     baseline_passes = [True] * 380 + [False] * 20
     candidate_passes = [True] * 379 + [False] * 21
     baseline, candidate = _exports(tmp_path, baseline_passes, candidate_passes)
 
     result = _service().compare(baseline, candidate, bootstrap_iterations=50, margin=0.05)
 
-    assert result.decision.verdict == "non_inferior"
+    assert result.decision.verdict == "equivalent"
 
 
 @pytest.mark.parametrize(

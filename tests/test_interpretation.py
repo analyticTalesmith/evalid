@@ -98,15 +98,29 @@ def test_an_interval_spanning_zero_is_inconclusive_and_never_no_effect() -> None
 
 
 def test_a_margin_allows_a_not_worse_reading() -> None:
-    reading = _read(0.01, -0.02, 0.04, margin=0.05)
+    reading = _read(0.01, -0.02, 0.08, margin=0.05)
 
     assert reading.verdict == "non_inferior"
     assert "0.05" in reading.headline
     assert "not show" in reading.does_not_mean and "better" in reading.does_not_mean
 
 
+def test_an_interval_inside_the_margin_both_ways_reads_as_equivalent() -> None:
+    reading = _read(0.01, -0.02, 0.04, margin=0.05)
+
+    assert reading.verdict == "equivalent"
+    assert reading.headline.startswith("About the same")
+    assert "0.05" in reading.headline
+    assert "exactly the same" in reading.does_not_mean
+    assert _read(0.01, -0.02, 0.05, margin=0.05).verdict == "non_inferior"
+    assert _read(0.02, 0.01, 0.04, margin=0.05).verdict == "improved"
+    assert _read(-0.02, -0.04, -0.01, margin=0.05).verdict == "equivalent"
+    assert "there is a decline" in _read(-0.02, -0.04, -0.01, margin=0.05).headline
+
+
 def test_a_margin_for_lower_is_better_bounds_the_increase() -> None:
-    assert _read(5.0, -10.0, 20.0, better="lower", margin=30.0).verdict == "non_inferior"
+    assert _read(5.0, -40.0, 20.0, better="lower", margin=30.0).verdict == "non_inferior"
+    assert _read(5.0, -10.0, 20.0, better="lower", margin=30.0).verdict == "equivalent"
     assert _read(5.0, -10.0, 40.0, better="lower", margin=30.0).verdict == "inconclusive"
 
 

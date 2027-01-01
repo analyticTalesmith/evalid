@@ -168,7 +168,7 @@ def test_a_margin_tests_non_inferiority_before_improvement(
     words = {
         c["name"]: c["comparison"]["decision"]["verdict"] for c in data["result"]["candidates"]
     }
-    assert words == {"same.jsonl": "non_inferior", "strong.jsonl": "improved"}
+    assert words == {"same.jsonl": "equivalent", "strong.jsonl": "improved"}
 
 
 # Review additions (DR-0053)

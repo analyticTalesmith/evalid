@@ -32,3 +32,7 @@ Each case still gives one outcome per version, so `compare`'s paired analysis ap
 
 - People want scores rather than pass/fail compared (feed `means`).
 - More than two versions need labeling at once.
+
+## Amendment, 2026-12-31: `review runs` never overwrites
+
+`review runs` refuses to replace an existing file, and then writes neither ([DR-0062](DR-0062-compare-follows-the-gate.md)).

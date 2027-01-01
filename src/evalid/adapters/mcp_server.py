@@ -1,6 +1,6 @@
 """A local MCP server over stdio: JSON-RPC 2.0, one tool per command (DR-0045).
 
-Each tool call runs the command with `--json -` and returns its `evalid.result.v1` envelope
+Each tool call runs the command with `--json -` and returns its `evalid.result.v2` envelope
 (DR-0044) as both text and structured content. The server writes nothing but protocol
 messages to its output stream.
 """
@@ -248,9 +248,9 @@ def _initialize(params: Mapping[str, object], version: str) -> dict[str, Any]:
         "capabilities": {"tools": {"listChanged": False}},
         "serverInfo": {"name": "evalid", "version": version},
         "instructions": (
-            "Evalid's statistics for LLM evals. Each tool returns an evalid.result.v1 "
-            "envelope; read its verdict (improved, not_worse, worse, inconclusive or null) "
-            "and readings before claiming a change helped. If the envelope has "
+            "Evalid's statistics for LLM evals. Each tool returns an evalid.result.v2 "
+            "envelope; read its verdict (improved, equivalent, not_worse, worse, inconclusive or "
+            "null), warnings and readings before claiming a change helped. If the envelope has "
             "`report_not_written`, no report was written; don't cite its path. Start with "
             "`advise` when unsure which analysis fits."
         ),

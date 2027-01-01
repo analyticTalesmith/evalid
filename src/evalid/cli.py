@@ -48,6 +48,7 @@ from evalid.composition import (
     serve_labelling,
 )
 from evalid.domain.agreement import SCALES
+from evalid.domain.analysis import SHOWN_SAFE
 from evalid.domain.anova import AnovaSetup
 from evalid.domain.bias import (
     CentralTendencyResult,
@@ -348,16 +349,15 @@ _NOT_RESULTS = (
     "review runs",
 )
 """Commands that run a suite, serve something, prepare files, present a saved result or keep a
-baseline, so
-have no result of their own to write as JSON. They are not MCP tools either: an agent that
-could accept a baseline could make its own regression the standard (DR-0056)."""
+baseline, so have no result of their own to write as JSON. They are not MCP tools either: an
+agent that could accept a baseline could make its own regression the standard (DR-0056)."""
 
 
 _NOT_MCP_TOOLS = (*_NOT_RESULTS, "gate", "holdout split")
 """`gate` writes the paths its config names and the CI's output files, so it is not offered to
-agents; `compare` with a margin gives the same verdict (DR-0045 amendment). `holdout split`
-is the person's to run once: an agent that could split again could redraw the holdout
-(DR-0052)."""
+agents. `compare` with a margin applies the same rules to new errors, edited cases and
+stopped runs (DR-0062), but not critical cases, limits or missing repeats. `holdout split` is
+the person's to run once: an agent that could split again could redraw the holdout (DR-0052)."""
 
 
 def _add_json_options(parser: argparse.ArgumentParser) -> None:
@@ -371,7 +371,7 @@ def _add_json_option(parser: argparse.ArgumentParser, path: str) -> None:
     parser.add_argument(
         "--json",
         metavar="PATH",
-        help="Also write the result as JSON (schema evalid.result.v1); '-' writes it to "
+        help="Also write the result as JSON (schema evalid.result.v2); '-' writes it to "
         "standard output and sends the usual lines to standard error.",
     )
     parser.set_defaults(json_command=path)
@@ -635,7 +635,9 @@ def build_parser() -> argparse.ArgumentParser:
     compare.add_argument(
         "--gate",
         action="store_true",
-        help="Exit 1 unless the verdict is improved or non-inferior.",
+        help="Exit 1 unless the verdict is improved, equivalent or non-inferior, and stays so "
+        "with the candidate's new errors counted as failures. Only `evalid gate` checks "
+        "critical cases, critical checks and limits, and counts missing repeats.",
     )
 
     holdout = commands.add_parser(
@@ -727,7 +729,7 @@ def build_parser() -> argparse.ArgumentParser:
             use.add_argument(
                 "--gate",
                 action="store_true",
-                help="Exit 1 unless a candidate is improved or non-inferior.",
+                help="Exit 1 unless a candidate is improved, equivalent or non-inferior.",
             )
 
     classification = commands.add_parser(
@@ -1396,7 +1398,7 @@ def build_parser() -> argparse.ArgumentParser:
             f"--{version}",
             required=True,
             type=Path,
-            help=f"JSONL file to write for the {version} version.",
+            help=f"New JSONL file to write for the {version} version.",
         )
     runs.add_argument(
         "--pass",
@@ -1554,7 +1556,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="Serve the commands as MCP tools over standard input and output (DR-0045).",
         description=(
             "Run a local MCP server over stdio for agents such as Claude Code. Each tool runs "
-            "one command and returns its evalid.result.v1 JSON. Configure your MCP client to "
+            "one command and returns its evalid.result.v2 JSON. Configure your MCP client to "
             "start `evalid mcp` in the folder your eval files are in."
         ),
     )
@@ -1603,7 +1605,9 @@ def _compare_runs(args: argparse.Namespace) -> int:
     _keep(args, result)
     _say(f"Wrote local report to {args.output}.", sys.stdout)
     _say(f"Verdict: {result.decision.verdict}. {result.decision.explanation}", sys.stdout)
-    if args.gate and result.decision.verdict not in ("improved", "non_inferior"):
+    for warning in result.warnings:
+        _say(f"Warning: {warning}", sys.stdout)
+    if args.gate and not result.shown_safe:
         _say("Gate: blocked.", sys.stderr)
         return 1
     return 0
@@ -1667,7 +1671,7 @@ def _holdout(args: argparse.Namespace) -> int:
     else:
         shown = "; ".join(f"{c.name}: {c.comparison.decision.verdict}" for c in result.candidates)
         _say(f"Holdout verdict {result.number} of {result.allowed}: {shown}.", sys.stdout)
-    if args.gate and not {"improved", "non_inferior"} & set(words):
+    if args.gate and not SHOWN_SAFE & set(words):
         _say("Gate: blocked.", sys.stderr)
         return 1
     return 0

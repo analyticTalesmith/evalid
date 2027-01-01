@@ -128,7 +128,13 @@ def test_a_lower_limit_exactly_at_the_negative_margin_has_not_cleared_the_margin
     assert margin_verdict(_interval(-0.05, -0.01), 0.05).verdict == "regressed"
 
 
-def test_non_inferior_explanation_mentions_a_decline_only_when_the_interval_excludes_zero() -> None:
+def test_an_upper_limit_exactly_at_the_margin_has_not_shown_equivalence() -> None:
+    assert margin_verdict(_interval(-0.02, 0.05), 0.05).verdict == "non_inferior"
+    assert margin_verdict(_interval(-0.02, 0.0499), 0.05).verdict == "equivalent"
+    assert margin_verdict(_interval(-0.05, 0.02), 0.05).verdict == "inconclusive"
+
+
+def test_a_passing_explanation_mentions_a_decline_only_when_the_interval_excludes_zero() -> None:
     spans_zero = margin_verdict(_interval(-0.03, 0.2), 0.05)
     touches_zero = margin_verdict(_interval(-0.03, 0.0), 0.05)
     below_zero = margin_verdict(_interval(-0.04, -0.01), 0.05)
@@ -136,9 +142,12 @@ def test_non_inferior_explanation_mentions_a_decline_only_when_the_interval_excl
     assert "excludes no change" not in spans_zero.explanation
     assert "excludes no change" not in touches_zero.explanation
     assert "excludes no change" in below_zero.explanation
+    assert spans_zero.verdict == "non_inferior"
+    assert "rules out a decline larger than the predeclared margin" in spans_zero.explanation
+    for decision in (touches_zero, below_zero):
+        assert decision.verdict == "equivalent"
+        assert "rules out a change, up or down, as large as" in decision.explanation
     for decision in (spans_zero, touches_zero, below_zero):
-        assert decision.verdict == "non_inferior"
-        assert "rules out a decline larger than the predeclared margin" in decision.explanation
         assert "5.0 percentage points" in decision.explanation
 
 

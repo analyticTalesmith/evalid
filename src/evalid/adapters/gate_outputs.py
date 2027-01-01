@@ -202,11 +202,6 @@ def _critical_check_lines(outcome: GateOutcome) -> list[str]:
         for check in checks
         if check.clean
     ]
-    lines += [
-        f"- {escape_cell(check.name)}: no longer runs on any case."
-        for check in checks
-        if check.case_count == 0
-    ]
     rows = [
         f"| {escape_cell(check.name)} | {escape_cell(case_id)} | {result} |"
         for check in checks

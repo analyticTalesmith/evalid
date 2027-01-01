@@ -79,7 +79,7 @@ def test_calling_compare_returns_the_json_envelope(
     result = replies[1]["result"]
     assert result["isError"] is False
     envelope = result["structuredContent"]
-    assert envelope["schema"] == "evalid.result.v1"
+    assert envelope["schema"] == "evalid.result.v2"
     assert envelope["verdict"] == "improved"
     assert json.loads(result["content"][0]["text"]) == envelope
     assert (tmp_path / "compare.md").exists()
@@ -315,7 +315,7 @@ def test_a_blocked_gate_is_a_result_and_an_internal_error_is_an_error(
 
     tool = Tool("t", ("t",), "test", ())
     for code, printed, is_error, kind in [
-        (1, '{"schema": "evalid.result.v1", "verdict": "worse"}', False, None),
+        (1, '{"schema": "evalid.result.v2", "verdict": "worse"}', False, None),
         (3, "", True, "internal_error"),
         (2, "", True, "refused_input"),
     ]:
@@ -351,7 +351,7 @@ def test_every_tool_answers_with_an_envelope_never_the_fallback(tmp_path: Path) 
             [_, reply] = _session([_init(), _call(request_id, tool.name, arguments)])
             assert "result" in reply, (tool.name, reply)
             envelope = reply["result"]["structuredContent"]
-            assert envelope["schema"] == "evalid.result.v1", tool.name
+            assert envelope["schema"] == "evalid.result.v2", tool.name
             assert envelope["command"] == " ".join(tool.command), tool.name
             message = envelope.get("error", {}).get("message", "")
             assert "wrote no result" not in message, (tool.name, message)

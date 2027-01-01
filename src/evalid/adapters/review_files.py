@@ -3,7 +3,7 @@
 import csv
 import io
 import json
-from collections.abc import Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
 
 from evalid.domain.labelling import LabelCase
@@ -18,9 +18,7 @@ class ReviewFiles:
     ) -> None:
         """Write both files, never over existing ones: replacing a key would unlink the
         labels already made from the outputs they describe."""
-        for path in (cases, key):
-            if path.exists() or path.is_symlink():
-                raise ValueError(f"{path} already exists; choose new file names.")
+        _require_new((cases, key))
         columns = ["case_id", "content"]
         if any(item.case_type for item in items):
             columns.append("case_type")
@@ -49,13 +47,22 @@ class ReviewFiles:
             raise ValueError(f"{source.name} has no entries.")
         return tuple(entries)
 
-    def write_run(self, target: Path, outcomes: dict[str, str]) -> None:
-        """One JSON line per case, in the format `compare` reads (DR-0047)."""
-        lines = [
-            json.dumps({"case_id": case_id, "outcome": outcome})
-            for case_id, outcome in outcomes.items()
-        ]
-        _write(target, "".join(f"{line}\n" for line in lines))
+    def write_runs(self, runs: Mapping[Path, Mapping[str, str]]) -> None:
+        """One JSON line per case, in the format `compare` reads (DR-0047). Like
+        `write_items`, never over an existing file, and then neither is written."""
+        _require_new(runs)
+        for target, outcomes in runs.items():
+            lines = [
+                json.dumps({"case_id": case_id, "outcome": outcome})
+                for case_id, outcome in outcomes.items()
+            ]
+            _write(target, "".join(f"{line}\n" for line in lines))
+
+
+def _require_new(paths: Iterable[Path]) -> None:
+    for path in paths:
+        if path.exists() or path.is_symlink():
+            raise ValueError(f"{path} already exists; choose new file names.")
 
 
 def _write_csv(target: Path, header: Sequence[str], rows: Sequence[Sequence[str]]) -> None:

@@ -39,19 +39,8 @@ def shared_cases(baseline: EvaluationRun, candidate: EvaluationRun) -> SharedCas
     """Both runs cut down to the cases that can be compared: in both, with an unchanged
     definition. Raises ValueError if there are none."""
     before, after = _by_case(baseline), _by_case(candidate)
-    both = before.keys() & after.keys()
-    edited: set[str] = set()
-    unchecked: set[str] = set()
-    lost: set[str] = set()
-    for case_id in both:
-        old, new = _parts(before[case_id]), _parts(after[case_id])
-        if any(old[name] != new[name] for name in old.keys() & new.keys()):
-            edited.add(case_id)
-        elif not old or old.keys() - new.keys():
-            unchecked.add(case_id)
-            if old:
-                lost.add(case_id)
-    kept = both - edited
+    edited, unchecked, lost = _definition_changes(before, after)
+    kept = (before.keys() & after.keys()) - edited
     added = after.keys() - before.keys()
     changes = SuiteChanges(
         added=len(added),
@@ -77,6 +66,23 @@ def shared_cases(baseline: EvaluationRun, candidate: EvaluationRun) -> SharedCas
     )
 
 
+def require_unedited(baseline: EvaluationRun, candidate: EvaluationRun) -> int:
+    """Refuse two runs of the same cases if any case's definition differs, as far as both
+    record it (DR-0062). Returns how many cases couldn't be checked because the candidate
+    lacks what the baseline records."""
+    edited, _, lost = _definition_changes(_by_case(baseline), _by_case(candidate))
+    if edited:
+        total = len({case.case_id for case in baseline.cases})
+        raise ValueError(
+            f"{len(edited)} of {total} cases {'was' if len(edited) == 1 else 'were'} edited: "
+            "the same case ID, with different inputs or checks. Comparing them would mix the "
+            "change under test with a change of suite. Run the baseline again on the new suite. "
+            "If the prompt or setting you are testing is in the test's `vars`, move it to the "
+            "prompt or the provider."
+        )
+    return len(lost)
+
+
 def require_whole_run(run: EvaluationRun, role: str) -> None:
     """Refuse a run that its runner cut short: the cases it never reached would look removed,
     or not be noticed at all (DR-0056)."""
@@ -85,6 +91,25 @@ def require_whole_run(run: EvaluationRun, role: str) -> None:
             f"The {role} run stopped early at HTTP {run.stopped_at_http_status}, so it doesn't "
             "have every case. Check the provider's key and model name, and run the suite again."
         )
+
+
+def _definition_changes(
+    before: dict[str, list[CaseResult]], after: dict[str, list[CaseResult]]
+) -> tuple[set[str], set[str], set[str]]:
+    """Shared cases that were edited; that couldn't be checked; and, of those, the ones whose
+    candidate lacks what the baseline records."""
+    edited: set[str] = set()
+    unchecked: set[str] = set()
+    lost: set[str] = set()
+    for case_id in before.keys() & after.keys():
+        old, new = _parts(before[case_id]), _parts(after[case_id])
+        if any(old[name] != new[name] for name in old.keys() & new.keys()):
+            edited.add(case_id)
+        elif not old or old.keys() - new.keys():
+            unchecked.add(case_id)
+            if old:
+                lost.add(case_id)
+    return edited, unchecked, lost
 
 
 def _by_case(run: EvaluationRun) -> dict[str, list[CaseResult]]:

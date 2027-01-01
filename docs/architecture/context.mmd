@@ -1,13 +1,17 @@
 ```mermaid
 C4Context
-  title Evalid: local context
-  Person(builder, "Builder", "Runs local evaluations and reviews evidence")
-  Person(reviewer, "Reviewer", "Reads an aggregate report and its limitations")
-  System(platform, "evalid", "Runs and analyzes evaluations locally")
-  System_Ext(promptfoo, "Promptfoo package", "Runs the bundled deterministic suite and exports JSON")
-  Rel(builder, platform, "Runs and compares")
-  Rel(platform, promptfoo, "Invokes from the local installation")
-  Rel(platform, reviewer, "Writes a local Markdown report")
+  title Evalid: context
+  Person(builder, "Builder", "Compares versions, gates changes, reads reports")
+  Person(rater, "Rater", "Labels outputs by hand")
+  System_Ext(agent, "AI agent", "Any MCP client")
+  System(evalid, "Evalid", "Reads saved eval results; writes verdicts with their uncertainty")
+  System_Ext(runner, "Eval runner", "Promptfoo, Inspect AI or the project's own harness")
+  System_Ext(ci, "CI job", "Runs the gate or the nightly drift check")
+  Rel(runner, evalid, "Result files")
+  Rel(builder, evalid, "Runs commands")
+  Rel(rater, evalid, "Labels in a local page")
+  Rel(agent, evalid, "Calls analysis tools", "MCP over stdio")
+  Rel(ci, evalid, "Runs; reads the exit code and job summary")
 ```
 
-The local slice has no hosted model provider, external report destination, or remote repository.
+No Evalid command calls a model or sends anything off the machine. The bundled suite (`evalid run`) starts a local Promptfoo with a fake model. The separate, optional `evalid-demo` calls a local Ollama model.

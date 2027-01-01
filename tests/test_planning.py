@@ -88,7 +88,7 @@ def _simulated_power(
                 candidate.append(both_pass)
         interval = newcombe_paired_difference(tuple(baseline), tuple(candidate), 0.95)
         verdict = margin_verdict(interval, margin).verdict
-        wanted = ("improved",) if margin is None else ("improved", "non_inferior")
+        wanted = ("improved",) if margin is None else ("improved", "equivalent", "non_inferior")
         successes += verdict in wanted
     return successes / simulations
 

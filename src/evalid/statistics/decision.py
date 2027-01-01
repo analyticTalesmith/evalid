@@ -2,7 +2,7 @@
 
 from math import sqrt
 
-from evalid.domain.analysis import DifferenceInterval, MarginDecision
+from evalid.domain.analysis import DifferenceInterval, MarginDecision, Verdict
 from evalid.domain.interpretation import confidence_text
 from evalid.statistics.pass_rate import wilson_interval
 
@@ -103,6 +103,9 @@ def margin_verdict(interval: DifferenceInterval, margin: float | None) -> Margin
     - non_inferior: the interval's lower limit lies strictly above minus the margin, so it
       rules out a decline as large as the margin (the usual non-inferiority test, whose null
       hypothesis is a decline of the margin or more).
+    - equivalent: the whole interval lies strictly within the margin on both sides, so it rules
+      out a change of the margin or more in either direction (two one-sided tests, each at
+      half the interval's alpha). An interval entirely above zero is still `improved`.
     - regressed: the whole interval is below zero and a decline of the margin or more is
       still possible.
 
@@ -123,17 +126,21 @@ def margin_verdict(interval: DifferenceInterval, margin: float | None) -> Margin
             "candidate is better.",
         )
     if margin is not None and interval.lower > -margin:
+        points = f"{margin * 100:.1f} percentage points"
+        verdict: Verdict = "equivalent" if interval.upper < margin else "non_inferior"
         explanation = (
-            f"The {level} interval rules out a decline larger than the predeclared margin "
-            f"of {margin * 100:.1f} percentage points: the candidate is not worse by more "
-            "than the margin."
+            f"The {level} interval rules out a change, up or down, as large as the predeclared "
+            f"margin of {points}: the two are about the same, to within the margin."
+            if verdict == "equivalent"
+            else f"The {level} interval rules out a decline larger than the predeclared margin "
+            f"of {points}: the candidate is not worse by more than the margin."
         )
         if interval.upper < 0:
             explanation += (
                 " The interval also excludes no change, which indicates a decline, but one "
                 "smaller than the margin you said would matter."
             )
-        return MarginDecision("non_inferior", margin, interval, explanation)
+        return MarginDecision(verdict, margin, interval, explanation)
     if interval.upper < 0:
         return MarginDecision(
             "regressed",

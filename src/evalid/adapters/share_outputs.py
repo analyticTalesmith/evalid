@@ -1,6 +1,6 @@
 """The verdict badge and the pull-request comment, made from a saved result (DR-0046).
 
-Both read an `evalid.result.v1` envelope (DR-0044), so they work the same for every command,
+Both read an `evalid.result.v2` or v1 envelope (DR-0044), so they work the same for every command,
 for the MCP server and for CI. They show only what the envelope holds: aggregate numbers,
 verdicts and plain-language readings, never prompt or output text (DR-0002).
 """
@@ -11,12 +11,14 @@ import math
 from dataclasses import dataclass
 from typing import Any, cast
 
-from evalid.adapters.json_results import SCHEMA
+from evalid.adapters.json_results import READABLE_SCHEMAS, SCHEMA
+from evalid.adapters.markdown_text import escape_cell
 from evalid.domain.gate import GATE_RESULTS
 from evalid.domain.interpretation import confidence_text
 
 VERDICT_COLORS = {
     "improved": "#005f99",
+    "equivalent": "#2e6b4f",
     "not_worse": "#2e6b4f",
     "inconclusive": "#5c5c5c",
     "worse": "#b03a12",
@@ -55,6 +57,8 @@ class Facts:
     gate: GateFacts | None
     decision: str | None
     """The margin decision's explanation, for commands that make one."""
+    blocked: bool = False
+    """`gate` or `compare --gate` stopped the change."""
 
 
 def load_result(text: str) -> dict[str, Any]:
@@ -66,13 +70,13 @@ def load_result(text: str) -> dict[str, Any]:
     if not isinstance(data, dict):
         raise ShareRefused("the result is not a JSON object.")
     envelope = cast(dict[str, Any], data)
-    if envelope.get("schema") != SCHEMA:
+    if envelope.get("schema") not in READABLE_SCHEMAS:
         raise ShareRefused(f"the result is not an {SCHEMA} file from `--json`.")
     if "error" in envelope:
         raise ShareRefused("the result records a command that failed; there is nothing to share.")
     verdict = envelope.get("verdict")
     if verdict is not None and verdict not in VERDICT_COLORS:
-        raise ShareRefused(f"the result's verdict {verdict!r} is not one of the four words.")
+        raise ShareRefused(f"the result's verdict {verdict!r} is not a verdict word.")
     if not isinstance(envelope.get("command"), str) or not isinstance(
         envelope.get("readings"), list
     ):
@@ -92,7 +96,11 @@ def facts_for(envelope: dict[str, Any]) -> Facts:
     explanation = _dict(result.get("decision")).get("explanation")
     decision = explanation if isinstance(explanation, str) else None
     verdict = envelope.get("verdict")
-    return Facts(envelope["command"], verdict, estimate, sample, level, gate, decision)
+    command = envelope["command"]
+    blocked = (gate is not None and gate.status == "blocked") or (
+        command == "compare" and envelope.get("exit_code") == 1
+    )
+    return Facts(command, verdict, estimate, sample, level, gate, decision, blocked)
 
 
 def _gate_facts(result: dict[str, Any], exited_zero: bool) -> GateFacts:
@@ -108,8 +116,8 @@ def _gate_facts(result: dict[str, Any], exited_zero: bool) -> GateFacts:
 
 
 def _headline(facts: Facts) -> str | None:
-    """The word a badge leads with. A blocked gate says so, whatever its comparison found."""
-    if facts.gate is not None and facts.gate.status == "blocked":
+    """The word a badge leads with. A blocked change says so, whatever its comparison found."""
+    if facts.blocked:
         return "blocked"
     return _verdict_text(facts.verdict) if facts.verdict else None
 
@@ -123,7 +131,11 @@ def _proportion_difference(
     if not interval or not isinstance(paired, int):
         return None
     estimate = _triple(interval, 100, 1, "pts")
-    return estimate, _number(interval.get("confidence_level")), f"n={paired} paired"
+    sample = f"n={paired} paired"
+    count = _dict(result.get("new_errors")).get("count")
+    if isinstance(count, int):
+        sample += f", {count} new error{'' if count == 1 else 's'}"
+    return estimate, _number(interval.get("confidence_level")), sample
 
 
 def _mean_difference(result: dict[str, Any]) -> tuple[str | None, float | None, str | None]:
@@ -252,12 +264,15 @@ def render_comment(envelope: dict[str, Any], facts: Facts) -> str:
         lines += [f"- {_safe(reason)}" for reason in gate.reasons]
         if gate.reasons:
             lines.append("")
-        if facts.verdict:
-            lines += [f"Comparison: {_verdict_text(facts.verdict)}.", ""]
+    if facts.verdict and (facts.gate is not None or facts.blocked):
+        lines += [f"Comparison: {_verdict_text(facts.verdict)}.", ""]
     if facts.estimate:
         lines += ["| Estimate and interval |", "|---|", f"| {_cell(facts.estimate)} |", ""]
     if facts.decision:
         lines += [f"**Decision:** {_safe(facts.decision)}", ""]
+    if facts.gate is None:  # a gate's are its reasons, shown above
+        for warning in cast(list[object], envelope.get("warnings") or []):
+            lines += [f"**Warning:** {escape_cell(str(warning))}", ""]
     for raw in cast(list[object], envelope["readings"]):
         reading = _dict(raw)
         for key, prefix in (("headline", "**Reading:** "), ("means", ""), ("does_not_mean", "")):
@@ -266,7 +281,7 @@ def render_comment(envelope: dict[str, Any], facts: Facts) -> str:
                 wrapped = f"<sub>{_safe(text)}</sub>" if key == "does_not_mean" else _safe(text)
                 lines += [prefix + wrapped, ""]
     version = _safe(str(envelope.get("evalid_version", "")))
-    lines.append(f"<sub>evalid {version} · {SCHEMA}</sub>")
+    lines.append(f"<sub>evalid {version} · {_safe(envelope['schema'])}</sub>")
     return "\n".join(lines) + "\n"
 
 
