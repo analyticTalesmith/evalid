@@ -120,7 +120,7 @@ These make Evalid the referee an agent uses before it claims a change helped. It
 ## 4. Ticketed follow-ups
 
 - **Graded Inspect scores in `drift --add-run`:** the run reader needs a pass or fail, so `--metric score` refuses them ([DR-0058](../decisions/DR-0058-drift-alerts.md)).
-- **npm advisories, 2026-12-31:** `npm audit` reports 6 (one high, in `ws`) in packages Promptfoo brings in for development, such as `minimatch`, `mongoose` and `ws`. None is in the wheel. `npm audit fix` updates the lock file; rerun the bundled suite afterward.
+- **Two `glob` advisories (one moderate, one low), open since 2026-12-31:** the fix is in `glob` 15, and Promptfoo needs 14, even in its newest version (0.128.0). Update when Promptfoo does. It is a development dependency, not in the wheel.
 - **A smallest step for scores and costs in drift alerts:** a baseline that hardly varies alerts on tiny changes. Consider a declared minimum change.
 - **Edited cases outside the gate and `compare`:** `holdout` and the other paired commands don't notice a case whose definition changed under the same ID ([DR-0062](../decisions/DR-0062-compare-follows-the-gate.md)).
 - **Judge calibration and the gate:** decide whether an uncalibrated or poor judge, or the corrected pass rate, should warn or block, once a judge has been calibrated on real labels ([DR-0062](../decisions/DR-0062-compare-follows-the-gate.md)).
