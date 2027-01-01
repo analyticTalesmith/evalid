@@ -34,7 +34,7 @@ uv run evalid --help
 
 The repository's own Promptfoo suite (`evalid run`) also needs Node.js 24.15 or later and `npm ci`; it uses a deterministic fake model, so it needs no network or API key. Every analysis command works without Node.
 
-**From a wheel:** download it from the [latest release](https://github.com/analyticTalesmith/evalid/releases/latest) and install the file with a tool such as `pipx install <path-to-wheel>`. This page describes the current source, which is ahead of the 0.2.0 wheel. The [changelog](CHANGELOG.md) lists what isn't released yet, including stricter `compare --gate` rules. To build one yourself from a checkout, build the labeling page first, with Node.js, so the wheel can carry it; the wheel lands in `dist/`:
+**From a wheel:** download it from the [latest release](https://github.com/analyticTalesmith/evalid/releases/latest) and install the file with a tool such as `pipx install <path-to-wheel>`. The [changelog](CHANGELOG.md) lists any changes here that aren't released yet. To build one yourself from a checkout, build the labeling page first, with Node.js, so the wheel can carry it; the wheel lands in `dist/`:
 
 ```powershell
 npm ci --prefix labelling-ui
@@ -70,7 +70,7 @@ uv run evalid plan detectable --cases 60 --discordant-rate 0.2
 With 60 cases and a 20% discordant rate, improvements of about 15.9 points or more are detectable at 80% power.
 ```
 
-Add your repeats and price per call, and `plan` also shows the calls, the cost and what a smaller budget could detect. These cost options are newer than the 0.2.0 wheel, so they need an install from source for now. See [keeping evals in CI affordable](docs/runbooks/affordable-ci.md).
+Add your repeats and price per call, and `plan` also shows the calls, the cost and what a smaller budget could detect. See [keeping evals in CI affordable](docs/runbooks/affordable-ci.md).
 
 The walkthrough also covers writing the cases, running both versions with Promptfoo, finding where version 1 went wrong with `classification report`, and gating the change.
 
@@ -196,7 +196,7 @@ Each statistic is tested against a published worked example (for example NIST's 
 
 ## Project status
 
-Evalid is pre-1.0 (version 0.2.0). Commands, options and the report layout may still change; the JSON schema is versioned so that changes to it are visible.
+Evalid is pre-1.0 (version 0.3.0). Commands, options and the report layout may still change; the JSON schema is versioned so that changes to it are visible.
 
 **Project documents**
 - [Decision records](docs/decisions/README.md): each method's choices and rejected alternatives

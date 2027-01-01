@@ -4,12 +4,14 @@ All notable changes to evalid. The format follows [Keep a Changelog](https://kee
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-31
+
 ### Changed
 
+- **Breaking for scripts that read the JSON:** `--json` writes `evalid.result.v2`, which has the new verdict `equivalent` and a `warnings` list. `badge` and `comment` still read v1 files.
 - `compare` counts the candidate's new errors as failures in a second verdict, shown as a warning. `--gate` exits 1 unless both verdicts pass. It used to pass a candidate whose errors amounted to a regression (US-79, [DR-0062](docs/decisions/DR-0062-compare-follows-the-gate.md)).
 - `compare` refuses cases edited under the same ID and runs that stopped early, as `gate` does, and warns when the candidate has fewer runs than the baseline. A blocked `compare --gate` makes a badge that says "blocked".
 - A new verdict, `equivalent`: the interval lies within the margin on both sides. Results that read `non_inferior` or `not_worse` may now read `equivalent`; the gate passes both.
-- `--json` writes `evalid.result.v2`, which has the new word and a `warnings` list. `badge` and `comment` still read v1 files.
 - `gate` blocks when a case that ran a critical check is deleted, even with `allow_case_changes`.
 - `review runs` refuses to overwrite existing files.
 
